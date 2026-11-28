@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { parseInline, pricingTotals, typingFrame } from "../../templates/launch/lib/launch-utils";
+import { capacityCurves, hash01, parseInline, pricingTotals, scrollStep, typingFrame } from "../../templates/launch/lib/launch-utils";
 
 describe("parseInline", () => {
   it("splits bold, italic and tokens out of plain text", () => {
@@ -62,5 +62,52 @@ describe("pricingTotals", () => {
     expect(pricingTotals(98, addOns, new Set(["nope"]), 0)).toEqual({ list: 98, now: 98 });
     expect(pricingTotals(98, addOns, new Set(), 1.5)).toEqual({ list: 98, now: 0 });
     expect(pricingTotals(99, addOns, new Set(), 0.25)).toEqual({ list: 99, now: 74 });
+  });
+});
+
+describe("capacityCurves", () => {
+  const steps = [0.27, 0.57, 0.83];
+  const { traffic, capacity } = capacityCurves(200, steps);
+
+  it("samples both curves inside 0..1 and keeps capacity above traffic", () => {
+    expect(traffic).toHaveLength(200);
+    for (let i = 0; i < 200; i++) {
+      expect(traffic[i]).toBeGreaterThan(0);
+      expect(capacity[i]).toBeLessThanOrEqual(1);
+      expect(capacity[i]! - traffic[i]!).toBeGreaterThanOrEqual(0.06 - 1e-9);
+    }
+  });
+
+  it("steps capacity up across each milestone", () => {
+    for (const s of steps) {
+      const before = capacity[Math.round((s - 0.06) * 199)]!;
+      const after = capacity[Math.round((s + 0.06) * 199)]!;
+      expect(after - before).toBeGreaterThan(0.12);
+    }
+  });
+
+  it("draws the same curves for the same seed", () => {
+    expect(capacityCurves(50, steps, 3)).toEqual(capacityCurves(50, steps, 3));
+  });
+});
+
+describe("scrollStep", () => {
+  it("maps scroll progress to a tab and clamps both ends", () => {
+    expect(scrollStep(-0.4, 4)).toBe(0);
+    expect(scrollStep(Number.NaN, 4)).toBe(0);
+    expect(scrollStep(0.3, 4)).toBe(1);
+    expect(scrollStep(0.99, 4)).toBe(3);
+    expect(scrollStep(1.7, 4)).toBe(3);
+  });
+});
+
+describe("hash01", () => {
+  it("is stable and spreads over 0..1", () => {
+    expect(hash01(3, 9)).toBe(hash01(3, 9));
+    const values = Array.from({ length: 400 }, (_, i) => hash01(i % 20, Math.floor(i / 20)));
+    expect(Math.min(...values)).toBeGreaterThanOrEqual(0);
+    expect(Math.max(...values)).toBeLessThan(1);
+    expect(values.filter((v) => v < 0.5).length).toBeGreaterThan(150);
+    expect(values.filter((v) => v < 0.5).length).toBeLessThan(250);
   });
 });

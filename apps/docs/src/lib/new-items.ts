@@ -35,6 +35,7 @@ export const NEW_SINCE: Record<string, string> = {
   "/templates/dashboard-core": "2026-11-28",
   "/templates/dashboard-shell": "2026-11-28",
   "/templates/dashboard-home": "2026-11-28",
+  "/templates/launch-routing-page": "2026-11-28",
 };
 
 export function isNewPath(path: string, now: Date = new Date()): boolean {

@@ -109,3 +109,37 @@ export function pricingTotals(base: number, addOns: { id: string; price: number 
   const list = addOns.reduce((sum, a) => (on.has(a.id) ? sum + a.price : sum), base);
   return { list, now: Math.round(list * (1 - Math.min(1, Math.max(0, discount)))) };
 }
+
+/** A stable 0..1 number for a pair of integers, so a glyph or a gap keeps its place as it moves along a stream. */
+export function hash01(a: number, b: number) {
+  let h = Math.imul(a | 0, 73856093) ^ Math.imul(b | 0, 19349663);
+  h = Math.imul(h ^ (h >>> 13), 1274126177);
+  return ((h ^ (h >>> 16)) >>> 0) / 4294967296;
+}
+
+/** Which of `count` tabs a scroll-driven section shows at `progress` (0 at its top, 1 at its end). */
+export function scrollStep(progress: number, count: number) {
+  if (!(progress > 0)) return 0;
+  return Math.min(count - 1, Math.floor(progress * count));
+}
+
+/**
+ * The capacity chart's two curves, sampled at `n` points across the chart, each from 0 to 1 (bottom to top):
+ * the traffic rises with a little seeded noise, and the capacity line holds level, steps up around each
+ * milestone in `steps` (positions from 0 to 1) and always stays above the traffic.
+ */
+export function capacityCurves(n: number, steps: readonly number[], seed = 7) {
+  const rand = seeded(seed);
+  const traffic: number[] = [];
+  const capacity: number[] = [];
+  const lift = 0.6 / Math.max(1, steps.length);
+  for (let i = 0; i < n; i++) {
+    const x = n > 1 ? i / (n - 1) : 0;
+    const t = 0.08 + 0.7 * x ** 1.6 + 0.03 * Math.sin(x * 19) + 0.02 * Math.sin(x * 47 + 1.3) + (rand() - 0.5) * 0.02;
+    traffic.push(Math.min(0.9, Math.max(0.02, t)));
+    let level = 0.22 + 0.025 * Math.sin(x * 26);
+    for (const s of steps) level += lift / (1 + Math.exp(-(x - s) * 40));
+    capacity.push(Math.min(1, Math.max(level, traffic[i]! + 0.06)));
+  }
+  return { traffic, capacity };
+}

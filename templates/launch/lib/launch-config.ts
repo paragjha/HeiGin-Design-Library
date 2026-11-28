@@ -596,6 +596,106 @@ export const launchConfig = {
     ],
     legal: "HeiGin 2026",
   },
+
+  /**
+   * A cream routing page: channel streams flowing into a centred hero card, a launch banner, tabs that
+   * change as you scroll, a dark section where leads are scored against a bar and routed to agents, a
+   * conversation-volume chart with capacity milestones, a closing call to action, questions and a
+   * gradient footer. Logos name the services shown as integrations; every lead and number is sample data.
+   */
+  routingPage: {
+    nav: [
+      { label: "Product", href: "#product" },
+      { label: "Agents", href: "#agents" },
+      { label: "Pricing", href: "#pricing" },
+      { label: "Docs", href: "#docs" },
+      { label: "Customers", href: "#customers" },
+    ],
+    signIn: { label: "Sign in", href: "#signin" },
+    demo: { label: "Book a demo", href: "#demo" },
+    start: { label: "Start free", href: "#start" },
+    hero: {
+      eyebrow: "Built for teams that sell on chat",
+      /** Two lines; the second is set in the accent colour. */
+      title: ["Sales agents, tailored", "to how your team sells"],
+      /** Services drawn on the left (where conversations come from) and right (where the work lands). */
+      from: ["whatsapp", "gmail", "intercom", "zendesk"] as const,
+      to: ["hubspot", "googleCalendar", "stripe", "zapier", "slack"] as const,
+    },
+    news: {
+      name: "Call agent",
+      by: "by HeiGin",
+      rest: "is here.",
+      logos: ["whatsapp", "gmail", "slack", "intercom", "zendesk", "notion", "zapier"] as const,
+      note: "Seven agents to try.",
+      cta: { label: "See all agents", href: "#agents" },
+    },
+    built: {
+      title: ["HeiGin is built", "for how you sell."],
+      tabs: [
+        { label: "Every channel, one inbox", text: "WhatsApp, mail, chat and calls on one record per customer.", ui: "network" as const },
+        { label: "Approvals first", text: "Agents draft. Nothing goes out until someone says yes.", ui: "approval" as const },
+        { label: "Speaks like your customers", text: "Hinglish in, the right answer out, in the same thread.", ui: "inbox" as const },
+        { label: "Replies on time", text: "Set the bar for first replies. Agents hold it.", ui: "pulse" as const },
+      ],
+      network: { logos: ["whatsapp", "gmail", "slack", "intercom", "zendesk", "hubspot", "stripe", "zapier"] as const, more: "+ 12 more" },
+      pulse: { target: "Target · 5 min", value: "98%", label: "First replies under 5 min" },
+    },
+    routing: {
+      title: ["Routing that knows", "your pipeline."],
+      text: "Every lead scored on what the customer actually said, not on a generic script.",
+      link: { label: "How scoring works", href: "#scoring" },
+      stream: "Your inbox · 2,400 conversations a day",
+      words: ["price?", "demo kal?", "callback", "quote bhejo", "order status", "follow_up()", "invoice"],
+      card: "Scored on **your conversations**, not generic scripts",
+      /** Leads at or above the bar are routed; the rest stay with the team. */
+      bar: 0.7,
+      leads: [
+        { name: "Asha Rao", channel: "whatsapp" as const, score: 0.94, route: { task: "Book the demo", agent: "Sales agent" } },
+        { name: "Kabir Mehta", channel: "email" as const, score: 0.58 },
+        { name: "Lena Fischer", channel: "call" as const, score: 0.88, route: { task: "Call back today", agent: "Call agent" } },
+        { name: "Northwind", channel: "email" as const, score: 0.81, route: { task: "Brief the owner", agent: "Deal brief" } },
+        { name: "Ravi Iyer", channel: "missed_call" as const, score: 0.46 },
+        { name: "Meera Shah", channel: "web_form" as const, score: 0.77, route: { task: "Answer from docs", agent: "Documents Q&A" } },
+      ] as { name: string; channel: "whatsapp" | "email" | "sms" | "call" | "missed_call" | "web_form"; score: number; route?: { task: string; agent: string } }[],
+    },
+    capacity: {
+      title: ["Your next season,", "lined up."],
+      legend: { line: "Agent capacity", area: "Your conversations" },
+      /** `at` is where the step lands across the chart, from 0 to 1. */
+      milestones: [
+        { at: 0.27, tag: "01 Capacity steps up", text: "Festive season rush" },
+        { at: 0.57, tag: "02 Capacity steps up", text: "WhatsApp campaigns go live" },
+        { at: 0.83, tag: "03 Capacity steps up", text: "Opening a second city" },
+      ],
+    },
+    final: { title: ["Talk to us about", "your sales team."] },
+    faq: {
+      title: ["Questions teams", "ask first."],
+      aside: {
+        title: "Still have questions?",
+        text: "Talk it through with our team. 30 minutes, about your pipeline.",
+        cta: { label: "Book a call", href: "#contact" },
+      },
+      items: [
+        { q: "Is HeiGin right for our team?", a: "HeiGin is for teams that sell over WhatsApp, mail and calls and want one record per customer. If your deals start in conversations, it fits." },
+        { q: "What if an agent gets it wrong?", a: "Agents draft; they don't send. Every message, stage change or booking waits in one approval queue until someone on your team says yes, and each step is logged on the record." },
+        { q: "How soon will we see results?", a: "Connect your inbox and import your pipeline on day one. Agents start drafting on the conversations you already have, so the first follow-ups can go out the same week." },
+        { q: "What happens to our current CRM?", a: "Import your contacts and deals from a spreadsheet or your current tool, and run both side by side while your team moves over." },
+        { q: "Where does our data go?", a: "Your records stay in your workspace. Agents read only the conversations and documents you connect, and you can remove a connection at any time." },
+        { q: "What does it cost?", a: "Per seat, billed monthly or yearly. Agent runs and extra channels are add-ons, so you pay for what your team uses." },
+      ],
+      more: { label: "More answers in the docs", href: "#docs" },
+    },
+    footer: {
+      title: ["Make your sales", "work better."],
+      columns: [
+        { label: "Product", links: [{ label: "Inbox", href: "#inbox" }, { label: "Pipeline", href: "#pipeline" }, { label: "Agents", href: "#agents" }, { label: "Pricing", href: "#pricing" }] },
+        { label: "Resources", links: [{ label: "Docs", href: "#docs" }, { label: "Changelog", href: "#changelog" }, { label: "Templates", href: "#templates" }] },
+      ],
+      legal: "HeiGin 2026",
+    },
+  },
 };
 
 export type WaitlistIcon =

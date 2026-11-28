@@ -7,6 +7,7 @@ import { LaunchChangelog } from "@/components/launch/launch-changelog";
 import { LaunchCta } from "@/components/launch/launch-cta";
 import { LaunchHero } from "@/components/launch/launch-hero";
 import { LaunchPricing } from "@/components/launch/launch-pricing";
+import { LaunchRoutingPage } from "@/components/launch/launch-routing-page";
 import { LaunchWaitlist } from "@/components/launch/launch-waitlist";
 import { launchConfig } from "@/lib/launch-config";
 import "./launch.css";
@@ -56,6 +57,7 @@ const SECTIONS: Record<string, () => ReactElement> = {
   pricing: () => <LaunchPricing />,
   agents: () => <LaunchAgentsPage />,
   platform: () => <LaunchPlatformPage />,
+  routing: () => <LaunchRoutingPage />,
 };
 
 function Preview() {
@@ -71,6 +73,7 @@ function Preview() {
       <LaunchCareers />
       <LaunchAgentsPage />
       <LaunchPlatformPage />
+      <LaunchRoutingPage />
       <LaunchCta />
     </>
   );
