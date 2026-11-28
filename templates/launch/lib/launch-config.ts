@@ -612,7 +612,7 @@ export const launchConfig = {
       { label: "Customers", href: "#customers" },
     ],
     signIn: { label: "Sign in", href: "#signin" },
-    demo: { label: "Book a demo", href: "mailto:sales@heigin.com" },
+    demo: { label: "Book a demo", href: "#demo" },
     start: { label: "Start free", href: "#start" },
     hero: {
       eyebrow: "Built for teams that sell on chat",
@@ -675,7 +675,7 @@ export const launchConfig = {
       aside: {
         title: "Still have questions?",
         text: "Talk it through with our team. 30 minutes, about your pipeline.",
-        cta: { label: "Book a call", href: "mailto:sales@heigin.com" },
+        cta: { label: "Book a call", href: "#contact" },
       },
       items: [
         { q: "Is HeiGin right for our team?", a: "HeiGin is for teams that sell over WhatsApp, mail and calls and want one record per customer. If your deals start in conversations, it fits." },
