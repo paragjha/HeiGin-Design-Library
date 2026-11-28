@@ -2,7 +2,7 @@
   "$comment": "Launch pages family. scripts/build-registry.mjs turns every entry in `items` into a registry item at /r/<name>.json; apps/docs/scripts/build-catalog.mjs turns them into /templates/<name> pages. License tier per item lives in source/licenses.json.",
   "family": "launch",
   "title": "Launch pages",
-  "intro": "Eight pieces for putting a product in front of people, in HeiGin's voice: a cream waitlist page whose highlighted words swap when tapped, a changelog with dates that stay pinned while each release scrolls past, a blue closing call to action with pixel hearts rising from a photo, a clean hero whose prompt types itself over a landscape, a single-plan pricing page whose add-ons grow a pile of 3D icons, a dark careers page with stacking values, a crew grid and open roles, a dark agents landing page with live agent runs, and a light platform landing page with a self-advancing product tour. No animation library; each installs on its own.",
+  "intro": "Nine pieces for putting a product in front of people, in HeiGin's voice: a cream waitlist page whose highlighted words swap when tapped, a changelog with dates that stay pinned while each release scrolls past, a blue closing call to action with pixel hearts rising from a photo, a clean hero whose prompt types itself over a landscape, a single-plan pricing page whose add-ons grow a pile of 3D icons, a dark careers page with stacking values, a crew grid and open roles, a dark agents landing page with live agent runs, a light platform landing page with a self-advancing product tour, and a cream routing page where channel streams flow into the hero and leads are scored against a bar. No animation library; each installs on its own.",
   "sourceRoot": "templates/launch",
   "liveDemo": null,
   "previewBase": "/preview/launch/index.html",
@@ -19,7 +19,7 @@
   "setup": [
     "Install the item with the shadcn CLI. It adds the files listed above plus launch-core, which every piece shares.",
     "Import the stylesheet once in your global CSS, after Tailwind and the HeiGin tokens: @import \"tailwindcss\"; @import \"@heigin/ui/styles.css\"; @import \"@heigin/ui/tailwind.css\"; @import \"./launch.css\";",
-    "Load the display faces from Google Fonts in your document head: Figtree (waitlist), Newsreader and Geist Mono (hero), Instrument Serif (call to action), Geist (open roles), Inter 300 (the pricing headline) and Caveat (the waitlist's handwritten label). Without them the stacks in launch.css fall back to system faces.",
+    "Load the display faces from Google Fonts in your document head: Figtree (waitlist), Newsreader and Geist Mono (hero), Instrument Serif (call to action), Geist (open roles and the routing page), Hanken Grotesk 400 and 500 (the routing page's headings), Inter 300 (the pricing headline) and Caveat (the waitlist's handwritten label). Without them the stacks in launch.css fall back to system faces.",
     "Edit lib/launch-config.ts: brand, copy, links, sample records and your images all live there."
   ],
   "items": [
@@ -186,6 +186,36 @@
       "replaceable": [
         "The testimonials are placeholders: replace them with quotes your customers have approved in writing.",
         "The agents, tour, slides and footer live in platformPage; the panel records are sample data in samples and changelog.panels."
+      ]
+    },
+    {
+      "name": "launch-routing-page",
+      "kind": "page",
+      "title": "Routing landing page",
+      "description": "A cream landing page with square blue buttons. Glyph streams flow from the edges into a centred hero card, with service tiles wired to it, and a launch banner follows with a stepped blue panel. Then four tabs that change as you scroll past them (pinned from 1024px): a ring of services around your mark, a live HeiGin approval card, the shared inbox and a pulse of first replies under a target line. A dark section scores six leads against a bar, fills each score as it scrolls in and routes the ones that clear it to an agent. A pixel chart of conversation volume rises under a capacity line that steps up at three milestones. A closing call to action with flowing lines, a question list and a gradient footer with a large wordmark round it off.",
+      "preview": "routing",
+      "client": true,
+      "files": [
+        "templates/launch/components/launch/launch-routing-page.tsx",
+        "templates/launch/components/launch/launch-panels.tsx",
+        "templates/launch/components/launch/launch-logos.tsx"
+      ],
+      "npmDependencies": [
+        "@heigin/ui",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "launch-core"
+      ],
+      "configKeys": [
+        "brand",
+        "routingPage",
+        "changelog"
+      ],
+      "responsive": "The service tiles show from 1024px, where the tabs also pin and follow the scroll; below that they are plain tabs over their panel. On phones the hero streams fall from the top and rise from the bottom, the banner stacks, the routes list under the score card, and the chart's milestones move below it.",
+      "replaceable": [
+        "Every lead, score, route and number is sample data in routingPage; the logos (Iconify, CC0) name services shown as integrations, so keep only the ones your product works with.",
+        "Copy, links, tabs, milestones and questions all live in routingPage; the approval card and inbox records come from changelog.panels."
       ]
     }
   ]
