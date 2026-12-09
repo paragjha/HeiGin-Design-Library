@@ -241,6 +241,24 @@ interface ChangelogEntry {
 const CHANGELOG: ChangelogEntry[] = [
   {
     pkg: "ui.heigin.com",
+    version: "2026.12.09.2",
+    name: "dither-and-heroes",
+    date: "Dec 9, 2026",
+    dateTime: "2026-12-09",
+    image: "hills",
+    preview: {
+      src: "hero-voice",
+      alt: "The sharp Swiss voice agent hero template: a 0px-cornered dark voice console framed by procedural blue Bayer-dithered pixel alpine mountains",
+      href: "/templates/hero-voice",
+    },
+    improvements: [
+      "Three new hero templates in Hero sections: AI finance intelligence (asymmetric light header over a rounded twilight mountain browser and interactive frosted Q&A card), AI workflow platform (Swiss-margin layout with dual light/dark cards floating over misty emerald hills), and Sharp Swiss voice agent (strict 0px square geometry throughout, backed by a procedural 3D alpine heightfield rendered in crisp blue 8×8 Bayer pixel dithering on a single canvas — no background image required).",
+      "Three new Data display components in @heigin/ui — Deploy status card (stacked dark terminal cards with an animated LED dot-matrix progress bar and crimson failure simulation), Segmented chart (glowing smooth spline curves with diamond milestones, hover date pill, and sharp-cornered click-and-drag range selection), and Workflow canvas (interactive dot-grid node graph with jagged magnetic electric snap arcs and border-beam pulses).",
+      "New component, Border beam: a mood-adaptive border beam with a 4×4 Bayer pixel-dither variant and a smooth glowing variant. Shifts colour, speed and dither scatter across five moods (or live from pointer dynamics when adaptive is on), disperses into fading sparks on completion, and works around dark prompt cards, capsules and standard HeiGin cards.",
+    ],
+  },
+  {
+    pkg: "ui.heigin.com",
     version: "2026.12.09",
     name: "glow-and-voice",
     date: "Dec 9, 2026",
@@ -248,9 +266,6 @@ const CHANGELOG: ChangelogEntry[] = [
     image: "ribbed-magenta",
     preview: { src: "glow-prompt", alt: "The glow prompt component: a dark prompt bar with a rainbow pixel equalizer along its lower edge, an agent at work with a stop button", href: "/components/glow-prompt" },
     improvements: [
-      "Three new Data display components — Deploy status card (stacked terminal cards with an LED dot-matrix progress bar and failure simulation), Segmented chart (glowing spline curves with diamond milestones and sharp-cornered drag range selection), and Workflow canvas (interactive dot-grid node graph with jagged magnetic electric snap arcs and border-beam pulses).",
-      "Three new hero templates in Hero sections (AI finance intelligence over twilight hills, AI workflow platform over misty emerald ridges, and a sharp 0px-cornered Swiss voice agent hero over alpine peaks), each wired with real editorial photography in the live preview.",
-      "New component, Border beam: a mood-adaptive border beam with a 4×4 pixel-dither variant and a smooth glowing variant. Shifts colour, speed and dither scatter across five moods (or live from pointer dynamics when adaptive is on), disperses into fading sparks on completion, and works around dark prompt cards, capsules and standard HeiGin cards.",
       "New component, Glow prompt: a dark prompt bar with a rainbow pixel equalizer glowing along its lower edge. It idles in a slow wave, jumps while you type and races while the agent works, when the send button turns into a stop button. Controls sit on the glow, and a hint strip tucks in underneath.",
       "New component, Dictation, in the same style: press the microphone and the equalizer follows your voice while the words appear. Each finished phrase is handed to your app. It uses the browser's speech recognition and says plainly when it's unavailable, blocked or offline.",
       "Both pause off screen and hold still under reduced motion. They ship in the next @heigin/ui release.",
