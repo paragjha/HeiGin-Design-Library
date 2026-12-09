@@ -1,0 +1,275 @@
+/* Dark dot-grid canvas on purpose: neon Bezier wires, electric snap arcs and node edge beams require a dark ground. */
+.root {
+  --wc-bg: #0e0f12;
+  --wc-node: #16171b;
+  --wc-node-border: rgb(255 255 255 / 0.09);
+  --wc-inset: #121317;
+  --wc-ink: #eceef2;
+  --wc-body: #c5c9d1;
+  --wc-muted: #8a8f9a;
+  --wc-faint: #626773;
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border: var(--hg-border-width) solid var(--wc-node-border);
+  border-radius: var(--hg-radius-xl);
+  background-color: var(--wc-bg);
+  background-image: radial-gradient(rgb(255 255 255 / 0.12) 1px, transparent 1px);
+  background-size: 20px 20px;
+  color: var(--wc-ink);
+  font-family: var(--hg-font-family-sans);
+  user-select: none;
+  touch-action: none;
+}
+
+.stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 440px;
+}
+
+.wires {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.node {
+  position: absolute;
+  z-index: 3;
+  box-sizing: border-box;
+  padding: 14px 16px 14px;
+  border: var(--hg-border-width) solid var(--wc-node-border);
+  border-radius: var(--hg-radius-xl);
+  background: var(--wc-node);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.04),
+    0 18px 36px -18px rgb(0 0 0 / 0.8);
+  transition:
+    border-color var(--hg-motion-duration-base) var(--hg-motion-ease-standard),
+    box-shadow var(--hg-motion-duration-slow) var(--hg-motion-ease-standard);
+}
+
+.node[data-dragging] {
+  z-index: 6;
+  border-color: rgb(255 255 255 / 0.22);
+  box-shadow: 0 26px 52px -18px rgb(0 0 0 / 0.92);
+}
+
+/* Luminous border-beam pulse sweeping the target node when a wire locks in */
+.nodePulse {
+  position: absolute;
+  inset: -2px;
+  border-radius: calc(var(--hg-radius-xl) + 2px);
+  pointer-events: none;
+  box-shadow:
+    inset 0 0 0 1.5px var(--wc-pulse-color, #a78bfa),
+    0 0 22px 2px var(--wc-pulse-color, #a78bfa);
+  animation: wcPulse 1.05s var(--hg-motion-ease-emphasized) forwards;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+  cursor: grab;
+}
+
+.header:active {
+  cursor: grabbing;
+}
+
+.titleWrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.nodeIcon {
+  display: inline-flex;
+  flex-shrink: 0;
+  color: var(--wc-muted);
+}
+
+.title {
+  margin: 0;
+  font-size: var(--hg-font-size-lg);
+  font-weight: var(--hg-font-weight-medium);
+  letter-spacing: var(--hg-font-tracking-tight);
+  color: var(--wc-ink);
+  white-space: nowrap;
+}
+
+.grip {
+  display: inline-flex;
+  flex-shrink: 0;
+  color: var(--wc-faint);
+}
+
+.promptBox {
+  margin: 0 0 14px;
+  padding: 10px 12px;
+  border: var(--hg-border-width) solid rgb(255 255 255 / 0.07);
+  border-radius: var(--hg-radius-lg);
+  background: var(--wc-inset);
+  color: var(--wc-body);
+  font-size: var(--hg-font-size-label);
+  line-height: 1.48;
+}
+
+.meta {
+  margin: 0 0 14px;
+  font-family: var(--hg-font-family-mono);
+  font-size: var(--hg-font-size-label);
+  font-variant-numeric: tabular-nums;
+  color: var(--wc-muted);
+}
+
+.ports {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.portRow {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 20px;
+  font-size: var(--hg-font-size-label);
+  color: var(--wc-muted);
+}
+
+.portRowOut {
+  justify-content: flex-end;
+}
+
+.portLabel {
+  color: var(--wc-muted);
+}
+
+.portCheck {
+  display: inline-flex;
+  margin-left: auto;
+}
+
+/* Circular port handle centered directly on the left/right card border edge */
+.portBtn {
+  position: absolute;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--hg-radius-full);
+  background: transparent;
+  cursor: crosshair;
+  transform: translateY(-50%);
+}
+
+.portBtnIn {
+  left: -28px;
+}
+
+.portBtnOut {
+  right: -28px;
+}
+
+.portBtn:focus-visible {
+  outline: var(--hg-focus-width) solid var(--hg-color-focus);
+  outline-offset: 0;
+}
+
+.portDot {
+  width: 9px;
+  height: 9px;
+  border-radius: var(--hg-radius-full);
+  background: #f4f4f5;
+  box-shadow: 0 0 0 2px var(--wc-bg);
+  transition:
+    transform var(--hg-motion-duration-fast) var(--hg-motion-ease-standard),
+    box-shadow var(--hg-motion-duration-fast) var(--hg-motion-ease-standard);
+}
+
+.portBtn:hover .portDot,
+.portBtn[data-selected] .portDot {
+  transform: scale(1.22);
+  box-shadow:
+    0 0 0 2px var(--wc-bg),
+    0 0 0 6px rgb(255 255 255 / 0.16);
+}
+
+.portBtn[data-snap] .portDot {
+  transform: scale(1.3);
+  box-shadow:
+    0 0 0 2px var(--wc-bg),
+    0 0 0 7px var(--wc-snap-ring, rgb(34 211 238 / 0.35)),
+    0 0 14px var(--wc-snap-color, #22d3ee);
+}
+
+.footerStatus {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 22px;
+  font-size: var(--hg-font-size-sm);
+  color: var(--wc-muted);
+}
+
+.statusDot {
+  width: 6px;
+  height: 6px;
+  border-radius: var(--hg-radius-full);
+  background: var(--wc-faint);
+  transition:
+    background-color var(--hg-motion-duration-slow) var(--hg-motion-ease-standard),
+    box-shadow var(--hg-motion-duration-slow) var(--hg-motion-ease-standard);
+}
+
+.statusDot[data-ready] {
+  background: #fafafa;
+  box-shadow: 0 0 10px 2px rgb(255 255 255 / 0.65);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@keyframes wcPulse {
+  0% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .node,
+  .portDot,
+  .statusDot {
+    transition: none;
+  }
+  .nodePulse {
+    animation: none;
+    opacity: 0.5;
+  }
+}

@@ -1,0 +1,310 @@
+/* Dark terminal surface on purpose: the LED dot-matrix progress bar and phase glow require a dark ground. */
+.root {
+  --dsc-surface: #0b0b0e;
+  --dsc-surface-top: #111115;
+  --dsc-well: #060608;
+  --dsc-border: #1e1e24;
+  --dsc-border-subtle: #17171c;
+  --dsc-ink: #f4f4f5;
+  --dsc-muted: #8b8b96;
+  --dsc-faint: #6b6b76;
+  --dsc-chip: #121216;
+  width: 100%;
+  max-width: 440px;
+  font-family: var(--hg-font-family-sans);
+  color: var(--dsc-ink);
+}
+
+.deck {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Completed ancestor cards peek out above the active foreground card, stepping narrower and dimmer. */
+.ancestors {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ancestor {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--hg-space-2);
+  height: 36px;
+  margin-bottom: -8px;
+  padding: 0 var(--hg-space-3_5, 14px) 6px;
+  box-sizing: border-box;
+  border: var(--hg-border-width) solid var(--dsc-border-subtle);
+  border-bottom: 0;
+  border-radius: var(--hg-radius-xl) var(--hg-radius-xl) 0 0;
+  background: linear-gradient(180deg, var(--dsc-surface-top) 0%, var(--dsc-surface) 100%);
+  color: var(--dsc-muted);
+  font-size: var(--hg-font-size-label);
+  transition:
+    width var(--hg-motion-duration-slow) var(--hg-motion-ease-emphasized),
+    opacity var(--hg-motion-duration-slow) var(--hg-motion-ease-emphasized),
+    transform var(--hg-motion-duration-slow) var(--hg-motion-ease-emphasized);
+}
+
+.ancestorLeft {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.ancestorIcon {
+  display: inline-flex;
+  flex-shrink: 0;
+  opacity: 0.75;
+}
+
+.ancestorLabel {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: var(--hg-font-weight-medium);
+}
+
+.ancestorDuration {
+  flex-shrink: 0;
+  font-family: var(--hg-font-family-mono);
+  font-size: var(--hg-font-size-xs);
+  font-variant-numeric: tabular-nums;
+  color: var(--dsc-faint);
+}
+
+/* Main foreground status card */
+.card {
+  position: relative;
+  z-index: 4;
+  width: 100%;
+  box-sizing: border-box;
+  padding: var(--hg-space-3) var(--hg-space-3_5, 14px);
+  border: var(--hg-border-width) solid var(--dsc-border);
+  border-radius: var(--hg-radius-xl);
+  background:
+    radial-gradient(65% 48% at 50% 0%, var(--dsc-phase-glow, rgb(255 255 255 / 0.04)), transparent 75%),
+    linear-gradient(180deg, var(--dsc-surface-top) 0%, var(--dsc-surface) 100%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.05),
+    0 18px 38px -20px rgb(0 0 0 / 0.85);
+  transition:
+    border-color var(--hg-motion-duration-slow) var(--hg-motion-ease-standard),
+    box-shadow var(--hg-motion-duration-slow) var(--hg-motion-ease-standard);
+}
+
+.card[data-failed] {
+  border-color: rgb(239 68 68 / 0.42);
+  box-shadow:
+    inset 0 1px 0 rgb(239 68 68 / 0.25),
+    0 0 28px -12px rgb(239 68 68 / 0.45),
+    0 18px 38px -20px rgb(0 0 0 / 0.85);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--hg-space-2);
+  margin-bottom: var(--hg-space-2_5);
+}
+
+.titleGroup {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.phaseIcon {
+  display: inline-flex;
+  flex-shrink: 0;
+  color: var(--dsc-phase-accent, #d4d4d8);
+}
+
+.doneBadge {
+  display: inline-grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  border-radius: var(--hg-radius-full);
+  background: #fafafa;
+  color: #09090b;
+}
+
+.title {
+  margin: 0;
+  font-size: var(--hg-font-size-md);
+  font-weight: var(--hg-font-weight-medium);
+  letter-spacing: var(--hg-font-tracking-tight);
+  color: var(--dsc-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.card[data-failed] .title {
+  color: #fca5a5;
+}
+
+.meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  flex-shrink: 0;
+}
+
+.timer {
+  font-family: var(--hg-font-family-mono);
+  font-size: var(--hg-font-size-xs);
+  font-variant-numeric: tabular-nums;
+  color: var(--dsc-muted);
+}
+
+.card[data-failed] .timer {
+  color: #f87171;
+}
+
+.ring {
+  width: 13px;
+  height: 13px;
+  border-radius: var(--hg-radius-full);
+  border: 1.5px solid rgb(255 255 255 / 0.14);
+  border-top-color: var(--dsc-phase-accent, #38bdf8);
+  box-sizing: border-box;
+  animation: dscSpin 0.9s linear infinite;
+}
+
+.failMark {
+  display: inline-flex;
+  color: #ef4444;
+}
+
+/* Recessed LED dot-matrix well */
+.well {
+  position: relative;
+  height: 54px;
+  overflow: hidden;
+  border: var(--hg-border-width) solid var(--dsc-border-subtle);
+  border-radius: var(--hg-radius-lg);
+  background: var(--dsc-well);
+  box-shadow: inset 0 1px 4px rgb(0 0 0 / 0.65);
+}
+
+.canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Summary pills shown in the Deployed state */
+.summaryRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 2px 0;
+  list-style: none;
+}
+
+.summaryPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 8px;
+  border: var(--hg-border-width) solid var(--dsc-border);
+  border-radius: var(--hg-radius-md);
+  background: var(--dsc-chip);
+  font-family: var(--hg-font-family-mono);
+  font-size: 10.5px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  color: #d4d4d8;
+}
+
+.summaryPillTime {
+  color: var(--dsc-muted);
+}
+
+/* Footer single-line monospace terminal log */
+.logRow {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: var(--hg-space-2_5) 0 0;
+  font-family: var(--hg-font-family-mono);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.logTime {
+  flex-shrink: 0;
+  color: #d4d4d8;
+}
+
+.logText {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--dsc-muted);
+}
+
+.card[data-failed] .logText {
+  color: #f87171;
+}
+
+/* Upcoming depth layers peeking underneath during early steps */
+.upcoming {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  pointer-events: none;
+}
+
+.upcomingLayer {
+  height: 7px;
+  margin-top: -2px;
+  box-sizing: border-box;
+  border: var(--hg-border-width) solid var(--dsc-border-subtle);
+  border-top: 0;
+  border-radius: 0 0 var(--hg-radius-xl) var(--hg-radius-xl);
+  background: var(--dsc-surface);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@keyframes dscSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ancestor,
+  .card {
+    transition: none;
+  }
+  .ring {
+    animation-duration: 2.4s;
+  }
+}

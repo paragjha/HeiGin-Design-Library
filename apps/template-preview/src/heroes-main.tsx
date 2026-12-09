@@ -1,17 +1,31 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { HeroArchive } from "@/components/heroes/hero-archive";
+import { HeroFinance } from "@/components/heroes/hero-finance";
 import { HeroTracer } from "@/components/heroes/hero-tracer";
+import { HeroVoice } from "@/components/heroes/hero-voice";
 import { HeroWall } from "@/components/heroes/hero-wall";
+import { HeroWorkflow } from "@/components/heroes/hero-workflow";
 import { heroesConfig } from "@/lib/heroes-config";
 import "./heroes.css";
 
-// The preview shows photo covers. They are set here, not in the template's config, so the
-// template download ships with gradient covers and no artwork of its own.
-heroesConfig.wall.covers = ["ember", "meadow", "aurora", "chair"].map((n) => `${import.meta.env.BASE_URL}covers/${n}.webp`);
+// The preview shows real photography. Paths are injected here rather than in the shipped config
+// so downloaded templates fall back cleanly to gradients until buyers plug in their own imagery.
+const cover = (file: string) => `${import.meta.env.BASE_URL}covers/${file}`;
+heroesConfig.wall.covers = ["ember.webp", "meadow.webp", "aurora.webp", "chair.webp"].map(cover);
+heroesConfig.finance.image = cover("twilight-ridge.jpg");
+heroesConfig.workflow.image = cover("hills.webp");
+heroesConfig.voice.image = cover("alpine-peaks.jpg");
 
-// ?section=wall | archive | tracer renders that hero; no parameter renders the wall.
-const HEROES = { wall: HeroWall, archive: HeroArchive, tracer: HeroTracer };
+// ?section=wall | archive | tracer | finance | workflow | voice renders that hero.
+const HEROES = {
+  wall: HeroWall,
+  archive: HeroArchive,
+  tracer: HeroTracer,
+  finance: HeroFinance,
+  workflow: HeroWorkflow,
+  voice: HeroVoice,
+};
 
 function Preview() {
   const section = new URLSearchParams(window.location.search).get("section") as keyof typeof HEROES | null;

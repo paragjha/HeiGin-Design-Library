@@ -70,6 +70,15 @@
       ]
     },
     {
+      "name": "deploy-status-card",
+      "category": "ui",
+      "client": true,
+      "internalDependencies": [],
+      "install": [
+        "lucide-react"
+      ]
+    },
+    {
       "name": "dialog",
       "category": "ui",
       "client": true,
@@ -243,6 +252,15 @@
       "install": []
     },
     {
+      "name": "segmented-chart",
+      "category": "ui",
+      "client": true,
+      "internalDependencies": [],
+      "install": [
+        "lucide-react"
+      ]
+    },
+    {
       "name": "select",
       "category": "ui",
       "client": true,
@@ -364,6 +382,15 @@
       "client": false,
       "internalDependencies": [],
       "install": []
+    },
+    {
+      "name": "workflow-canvas",
+      "category": "ui",
+      "client": true,
+      "internalDependencies": [],
+      "install": [
+        "lucide-react"
+      ]
     },
     {
       "name": "activity-timeline",

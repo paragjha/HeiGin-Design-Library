@@ -111,11 +111,27 @@
   mask: linear-gradient(90deg, #000, transparent 18%, transparent 82%, #000);
 }
 
+/* Crisp square audio bars for the sharp-cornered Swiss voice hero console. */
+@keyframes hero-voice-bar {
+  0%,
+  100% {
+    transform: scaleY(0.32);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+.hero-voice-bar {
+  transform-origin: bottom;
+  animation: hero-voice-bar 0.85s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hero-card-in,
   .hero-rise,
   .hero-bob,
-  .hero-row-in {
+  .hero-row-in,
+  .hero-voice-bar {
     animation: none;
   }
   .hero-pill {
