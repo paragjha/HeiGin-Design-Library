@@ -15,7 +15,6 @@ const cover = (file: string) => `${import.meta.env.BASE_URL}covers/${file}`;
 heroesConfig.wall.covers = ["ember.webp", "meadow.webp", "aurora.webp", "chair.webp"].map(cover);
 heroesConfig.finance.image = cover("twilight-ridge.jpg");
 heroesConfig.workflow.image = cover("hills.webp");
-heroesConfig.voice.image = cover("alpine-peaks.jpg");
 
 // ?section=wall | archive | tracer | finance | workflow | voice renders that hero.
 const HEROES = {

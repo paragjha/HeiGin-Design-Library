@@ -146,7 +146,7 @@ export const heroesConfig = {
     schemaTag: "Issue HG-402",
   },
 
-  /** Sharp-cornered (0px radius) Swiss-grid voice agent hero over sunlit alpine mountains. */
+  /** Sharp-cornered (0px radius) Swiss-grid voice agent hero over procedural blue Bayer-dithered pixel mountains. */
   voice: {
     nav: [
       { label: "Features", href: "#features" },
@@ -159,8 +159,6 @@ export const heroesConfig = {
     title: "Every Customer Call,\nHandled Perfectly.",
     subtitle:
       "AI voice agents that answer, qualify, book, support, and close conversations — 24/7, without hiring more people.",
-    /** Crisp sunlit snow-capped alpine peaks photo. Leave empty for an icy-blue gradient fallback. */
-    image: "" as string,
     voices: [
       { id: "sophie", region: "US", name: "Sophie" },
       { id: "arjun", region: "IN", name: "Arjun" },

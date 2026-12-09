@@ -2,7 +2,7 @@
   "$comment": "Hero sections family. scripts/build-registry.mjs turns every entry in `items` into a registry item at /r/<name>.json; apps/docs/scripts/build-catalog.mjs turns them into /templates/<name> pages. License tier per item lives in source/licenses.json.",
   "family": "heroes",
   "title": "Hero sections",
-  "intro": "Six hero sections with HeiGin's own brand: a studio portfolio wall, a light hero with a live agent panel, a dark dashboard that settles, an AI finance intelligence browser over twilight hills, a Swiss-margin workflow hero over misty green ridges, and a sharp-cornered Swiss voice agent hero over alpine peaks. Each installs on its own.",
+  "intro": "Six hero sections with HeiGin's own brand: a studio portfolio wall, a light hero with a live agent panel, a dark dashboard that settles, an AI finance intelligence browser over twilight hills, a Swiss-margin workflow hero over misty green ridges, and a sharp-cornered Swiss voice agent hero over procedural blue Bayer-dithered pixel mountains. Each installs on its own.",
   "sourceRoot": "templates/heroes",
   "liveDemo": null,
   "previewBase": "/preview/heroes/index.html",
@@ -184,7 +184,7 @@
       "name": "hero-voice",
       "kind": "section",
       "title": "Sharp Swiss voice agent hero",
-      "description": "An architectural Swiss-grid hero built strictly with sharp 0px corners throughout: full-width hairline header, crisp square eyebrow box, sunlit alpine mountain backdrop, interactive sharp-cornered dark voice-agent console with quick prompts, voice switcher and square play trigger, a five-column hairline trust grid, and an off-white integration statement block.",
+      "description": "An architectural Swiss-grid hero built strictly with sharp 0px corners throughout: full-width hairline header, crisp square eyebrow box, procedural blue 8×8 Bayer-dithered pixel alpine mountain scenery drawn on a single canvas (no background image), interactive sharp-cornered dark voice-agent console with quick prompts, voice switcher and square play trigger, a five-column hairline trust grid, and an off-white integration statement block.",
       "preview": "voice",
       "client": true,
       "files": [
@@ -200,9 +200,9 @@
       "configKeys": [
         "voice"
       ],
-      "responsive": "Preserves sharp 0px geometry and hairline grid borders at every width; the five-column trust strip wraps cleanly to two columns on tablets and one on phones.",
+      "responsive": "Preserves sharp 0px geometry and hairline grid borders at every width; the dithered mountain canvas rescales cleanly on resize and the five-column trust strip wraps to two columns on tablets and one on phones.",
       "replaceable": [
-        "Set voice.image to your own alpine or architectural backdrop; without one it falls back to an icy blue gradient.",
+        "The blue dithered alpine scenery is drawn procedurally on a single canvas (no image files required); it pauses off screen and paints a static frame under prefers-reduced-motion.",
         "Voice options, spoken sample presets, trust partners and the lower statement copy all live in voice."
       ]
     }
