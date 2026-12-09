@@ -30,6 +30,13 @@
       "install": []
     },
     {
+      "name": "border-beam",
+      "category": "ui",
+      "client": true,
+      "internalDependencies": [],
+      "install": []
+    },
+    {
       "name": "breadcrumb",
       "category": "ui",
       "client": false,

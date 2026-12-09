@@ -6,6 +6,7 @@ All notable changes to `@heigin/ui` are recorded here. This project follows [Sem
 
 ### Added — 2026-12-09
 
+- `BorderBeam` in `@heigin/ui` (Data display): a mood-adaptive border beam component with a 4×4 Bayer pixel-dither variant and a smooth luminous variant. Shifts colour, speed and dither scatter across five moods (`neutral`, `calm`, `focused`, `excited`, `frustrated`), optionally adapts live from pointer velocity, abrupt reversals and rapid clicks (`adaptive`), and disperses into fading pixel sparks when `state` switches to `completed`. Works as a wrapper or zero-footprint overlay, detects surface brightness and border radius automatically, pauses off screen and paints a still frame under reduced motion. Rebuilt from a vibrant.design reference by Jakub Antalik with zero extra dependencies.
 - `GlowPrompt` and `GlowPromptChip` in `@heigin/ui` (Forms): a dark prompt bar with a rainbow pixel equalizer along its lower edge that idles, jumps while you type and races while the agent works (send becomes stop), with controls on the glow and a hint strip underneath. Rebuilt from a vibrant.design reference in HeiGin's style.
 - `Dictation` in `@heigin/ui` (Forms): speech to text in the same glow-pixel style. The equalizer follows the microphone level while you talk, recognised words appear as you speak, and each finished phrase is passed to `onTranscript`. Uses the browser's speech recognition; explains when it's unavailable, blocked or offline.
 - Both share one canvas engine (`pixel-glow.ts`) and have docs pages with live examples and tests.

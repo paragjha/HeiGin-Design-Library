@@ -183,6 +183,123 @@
       "RefAttributes"
     ]
   },
+  "BorderBeam": {
+    "description": "Mood-adaptive border beam that traces any card, prompt box or pill with a dithered pixel matrix\n(or smooth luminous stroke). Shifts colour, speed and dither spread across emotional states —\neither controlled via `mood` and `intensity` or dynamically from pointer kinematics when `adaptive`\nis enabled — and disperses into fading pixel sparks when `state` switches to `completed`.\nPauses off screen and paints a crisp still frame under reduced motion.",
+    "props": [
+      {
+        "name": "adaptive",
+        "type": "boolean",
+        "required": false,
+        "defaultValue": "false",
+        "description": "Tracks pointer velocity, sharp direction reversals and rapid clicks to shift mood and intensity in real time."
+      },
+      {
+        "name": "beamCount",
+        "type": "1 | 2 | 3",
+        "required": false,
+        "defaultValue": "2",
+        "description": "Number of beam arcs orbiting the perimeter simultaneously."
+      },
+      {
+        "name": "borderWidth",
+        "type": "number",
+        "required": false,
+        "defaultValue": "2",
+        "description": "Core beam thickness scale in CSS pixels."
+      },
+      {
+        "name": "colors",
+        "type": "readonly string[]",
+        "required": false,
+        "defaultValue": null,
+        "description": "Custom CSS colour stops (hex, rgb, hsl or `var(--hg-…)`). Overrides the mood palette while keeping its motion."
+      },
+      {
+        "name": "inline",
+        "type": "boolean",
+        "required": false,
+        "defaultValue": "false",
+        "description": "Renders inline (`inline-flex`) to hug compact elements like pills and buttons instead of filling container width."
+      },
+      {
+        "name": "intensity",
+        "type": "number",
+        "required": false,
+        "defaultValue": null,
+        "description": "Beam intensity from `0` to `1` (brightness, spread and speed). Leave unset to follow the active mood."
+      },
+      {
+        "name": "mood",
+        "type": "\"neutral\" | \"calm\" | \"focused\" | \"excited\" | \"frustrated\"",
+        "required": false,
+        "defaultValue": "neutral",
+        "description": "Emotional palette and motion profile. Ignored while `adaptive` is tracking live interaction."
+      },
+      {
+        "name": "onMoodChange",
+        "type": "((reading: BorderBeamMoodReading) => void)",
+        "required": false,
+        "defaultValue": null,
+        "description": "Called when `adaptive` mode updates the detected mood or score (rounded to 2 decimals)."
+      },
+      {
+        "name": "paused",
+        "type": "boolean",
+        "required": false,
+        "defaultValue": "false",
+        "description": "Freeze the beam on its current frame."
+      },
+      {
+        "name": "pixelSize",
+        "type": "number",
+        "required": false,
+        "defaultValue": "2.5",
+        "description": "Dither square size in CSS pixels (only applies to the `dither` variant)."
+      },
+      {
+        "name": "radius",
+        "type": "number",
+        "required": false,
+        "defaultValue": null,
+        "description": "Corner radius in CSS pixels. When omitted, reads the computed border-radius of the wrapped element (or parent in overlay mode)."
+      },
+      {
+        "name": "speed",
+        "type": "number",
+        "required": false,
+        "defaultValue": "1",
+        "description": "Multiplier on the mood's orbit speed."
+      },
+      {
+        "name": "state",
+        "type": "\"active\" | \"idle\" | \"completed\"",
+        "required": false,
+        "defaultValue": "active",
+        "description": "Lifecycle state: `active` orbits the border, `idle` holds a quiet shimmer, `completed` disperses into fading dither sparks."
+      },
+      {
+        "name": "theme",
+        "type": "\"auto\" | \"light\" | \"dark\"",
+        "required": false,
+        "defaultValue": "auto",
+        "description": "Surface tone adaptation. `auto` inspects the wrapped surface so colours stay legible on both dark and light cards."
+      },
+      {
+        "name": "variant",
+        "type": "\"dither\" | \"smooth\"",
+        "required": false,
+        "defaultValue": "dither",
+        "description": "Visual style of the beam. `dither` draws a grid-aligned pixel matrix; `smooth` draws a continuous glowing stroke."
+      }
+    ],
+    "extends": [
+      "AriaAttributes",
+      "Attributes",
+      "DOMAttributes",
+      "HTMLAttributes",
+      "RefAttributes"
+    ]
+  },
   "Breadcrumb": {
     "description": "",
     "props": [
@@ -2798,7 +2915,7 @@
       },
       {
         "name": "rung",
-        "type": "0 | 2 | 3 | 1",
+        "type": "0 | 1 | 2 | 3",
         "required": false,
         "defaultValue": null,
         "description": "When the proposer is the AI agent, its trust rung."
@@ -3238,7 +3355,7 @@
       },
       {
         "name": "level",
-        "type": "2 | 1",
+        "type": "1 | 2",
         "required": false,
         "defaultValue": "1",
         "description": "Heading level. Pages use the default h1; pass 2 when embedding the header inside another page."
@@ -3290,7 +3407,7 @@
       },
       {
         "name": "level",
-        "type": "2 | 1",
+        "type": "1 | 2",
         "required": false,
         "defaultValue": "1",
         "description": "Heading level. Detail pages use the default h1; pass 2 when embedding."
@@ -3514,7 +3631,7 @@
     "props": [
       {
         "name": "rung",
-        "type": "0 | 2 | 3 | 1",
+        "type": "0 | 1 | 2 | 3",
         "required": true,
         "defaultValue": null,
         "description": ""

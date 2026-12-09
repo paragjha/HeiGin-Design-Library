@@ -248,6 +248,7 @@ const CHANGELOG: ChangelogEntry[] = [
     image: "ribbed-magenta",
     preview: { src: "glow-prompt", alt: "The glow prompt component: a dark prompt bar with a rainbow pixel equalizer along its lower edge, an agent at work with a stop button", href: "/components/glow-prompt" },
     improvements: [
+      "New component, Border beam: a mood-adaptive border beam with a 4×4 pixel-dither variant and a smooth glowing variant. Shifts colour, speed and dither scatter across five moods (or live from pointer dynamics when adaptive is on), disperses into fading sparks on completion, and works around dark prompt cards, capsules and standard HeiGin cards.",
       "New component, Glow prompt: a dark prompt bar with a rainbow pixel equalizer glowing along its lower edge. It idles in a slow wave, jumps while you type and races while the agent works, when the send button turns into a stop button. Controls sit on the glow, and a hint strip tucks in underneath.",
       "New component, Dictation, in the same style: press the microphone and the equalizer follows your voice while the words appear. Each finished phrase is handed to your app. It uses the browser's speech recognition and says plainly when it's unavailable, blocked or offline.",
       "Both pause off screen and hold still under reduced motion. They ship in the next @heigin/ui release.",
