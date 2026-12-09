@@ -36,7 +36,7 @@ export const NEW_SINCE: Record<string, string> = {
   "/templates/dashboard-shell": "2026-11-28",
   "/templates/dashboard-home": "2026-11-28",
   "/templates/launch-routing-page": "2026-11-28",
-  // 2026-12-09: GlowPrompt, Dictation, DeployStatusCard, SegmentedChart, WorkflowCanvas, 4 SaaS Hero templates
+  // 2026-12-09: GlowPrompt, Dictation, DeployStatusCard, SegmentedChart, WorkflowCanvas, 3 SaaS Hero templates
   "/components/glow-prompt": "2026-12-09",
   "/components/dictation": "2026-12-09",
   "/components/deploy-status-card": "2026-12-09",
@@ -44,7 +44,6 @@ export const NEW_SINCE: Record<string, string> = {
   "/components/workflow-canvas": "2026-12-09",
   "/templates/hero-finance": "2026-12-09",
   "/templates/hero-workflow": "2026-12-09",
-  "/templates/hero-brokerage": "2026-12-09",
   "/templates/hero-voice": "2026-12-09",
 };
 

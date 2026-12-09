@@ -111,13 +111,6 @@
   mask: linear-gradient(90deg, #000, transparent 18%, transparent 82%, #000);
 }
 
-/* Editorial italic serif accent used in the brokerage sky hero. */
-.hero-editorial-italic {
-  font-family: "Newsreader", "Instrument Serif", Georgia, "Times New Roman", serif;
-  font-style: italic;
-  font-weight: 400;
-}
-
 /* Crisp square audio bars for the sharp-cornered Swiss voice hero console. */
 @keyframes hero-voice-bar {
   0%,

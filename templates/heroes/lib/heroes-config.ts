@@ -146,33 +146,6 @@ export const heroesConfig = {
     schemaTag: "Issue HG-402",
   },
 
-  /** Airy pastel mint-sky editorial hero with italic serif accent and founder video player. */
-  brokerage: {
-    nav: [
-      { label: "For Buyers", href: "#buyers" },
-      { label: "For Sellers", href: "#sellers" },
-      { label: "Value My Store", href: "#valuation" },
-      { label: "Available Deals", href: "#deals" },
-    ],
-    signInLabel: "Buyer Sign in",
-    navCtaLabel: "Apply to Join",
-    badge: "#1 Chosen Advisory Desk",
-    titleLead: "Fast, Liquid Exits,\nWithout ",
-    titleAccent: "Complexity",
-    subtitle:
-      "HeiGin Advisory is the fastest private exit desk for founders seeking immediate liquidity. When a business passes our review, it moves decisively — often within days.",
-    primaryCta: "Get a Cash Valuation",
-    secondaryCta: "Speak with us",
-    partnersHeading: "Trusted by 30+ Partners",
-    partners: ["stripe", "hubspot", "notion", "slack"] as ServiceName[],
-    /** Daytime mint-tinted clouds sky photo. Leave empty for a mint gradient fallback. */
-    skyImage: "" as string,
-    /** Warm-lit studio founder portrait photo for the video showcase. Leave empty for a dark emerald backdrop. */
-    videoImage: "" as string,
-    videoBadge: "heigin partners",
-    videoCaption: "“We closed our valuation in 72 hours with full escrow transparency and zero broker friction.” — Rohan Mehta, Founder",
-  },
-
   /** Sharp-cornered (0px radius) Swiss-grid voice agent hero over sunlit alpine mountains. */
   voice: {
     nav: [

@@ -2,7 +2,7 @@
   "$comment": "Hero sections family. scripts/build-registry.mjs turns every entry in `items` into a registry item at /r/<name>.json; apps/docs/scripts/build-catalog.mjs turns them into /templates/<name> pages. License tier per item lives in source/licenses.json.",
   "family": "heroes",
   "title": "Hero sections",
-  "intro": "Seven hero sections with HeiGin's own brand: a studio portfolio wall, a light hero with a live agent panel, a dark dashboard that settles, an AI finance intelligence browser over twilight hills, a Swiss-margin workflow hero over misty green ridges, an airy mint-sky editorial hero with a founder video player, and a sharp-cornered Swiss voice agent hero over alpine peaks. Each installs on its own.",
+  "intro": "Six hero sections with HeiGin's own brand: a studio portfolio wall, a light hero with a live agent panel, a dark dashboard that settles, an AI finance intelligence browser over twilight hills, a Swiss-margin workflow hero over misty green ridges, and a sharp-cornered Swiss voice agent hero over alpine peaks. Each installs on its own.",
   "sourceRoot": "templates/heroes",
   "liveDemo": null,
   "previewBase": "/preview/heroes/index.html",
@@ -178,32 +178,6 @@
       "replaceable": [
         "Set workflow.image to your landscape photo; without one it falls back to a sage gradient.",
         "Model options, memory copy, YAML summary and integration marks live in workflow."
-      ]
-    },
-    {
-      "name": "hero-brokerage",
-      "kind": "section",
-      "title": "Editorial mint-sky video hero",
-      "description": "A bright pastel mint-sky hero over daytime cloud photography: a floating white pill navbar with an emerald CTA, a centered headline pairing Inter with an emerald italic serif accent, partner strip, and a rounded founder video showcase with a translucent circular play toggle.",
-      "preview": "brokerage",
-      "client": true,
-      "files": [
-        "templates/heroes/components/heroes/hero-brokerage.tsx"
-      ],
-      "npmDependencies": [
-        "@heigin/ui",
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "heroes-core"
-      ],
-      "configKeys": [
-        "brokerage"
-      ],
-      "responsive": "Centered vertical stack at every width; the pill navbar collapses its inner links below 768px while keeping the brand and primary CTA.",
-      "replaceable": [
-        "Set brokerage.skyImage and brokerage.videoImage to your own sky backdrop and founder video still; empty slots render mint and dark emerald gradients.",
-        "Replace the headline, caption and partner marks in brokerage."
       ]
     },
     {

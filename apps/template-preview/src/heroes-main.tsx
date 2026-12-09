@@ -1,7 +1,6 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { HeroArchive } from "@/components/heroes/hero-archive";
-import { HeroBrokerage } from "@/components/heroes/hero-brokerage";
 import { HeroFinance } from "@/components/heroes/hero-finance";
 import { HeroTracer } from "@/components/heroes/hero-tracer";
 import { HeroVoice } from "@/components/heroes/hero-voice";
@@ -16,18 +15,15 @@ const cover = (file: string) => `${import.meta.env.BASE_URL}covers/${file}`;
 heroesConfig.wall.covers = ["ember.webp", "meadow.webp", "aurora.webp", "chair.webp"].map(cover);
 heroesConfig.finance.image = cover("twilight-ridge.jpg");
 heroesConfig.workflow.image = cover("hills.webp");
-heroesConfig.brokerage.skyImage = cover("mint-clouds.jpg");
-heroesConfig.brokerage.videoImage = cover("founder-studio.jpg");
 heroesConfig.voice.image = cover("alpine-peaks.jpg");
 
-// ?section=wall | archive | tracer | finance | workflow | brokerage | voice renders that hero.
+// ?section=wall | archive | tracer | finance | workflow | voice renders that hero.
 const HEROES = {
   wall: HeroWall,
   archive: HeroArchive,
   tracer: HeroTracer,
   finance: HeroFinance,
   workflow: HeroWorkflow,
-  brokerage: HeroBrokerage,
   voice: HeroVoice,
 };
 
