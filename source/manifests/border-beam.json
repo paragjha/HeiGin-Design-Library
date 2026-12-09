@@ -1,0 +1,31 @@
+{
+  "name": "border-beam",
+  "category": "ui",
+  "entry": "components/ui/border-beam.tsx",
+  "description": "Mood-adaptive border beam that traces any card, prompt box or pill with a dithered pixel matrix (or smooth luminous stroke). Shifts colour, speed and dither spread across emotional states — either controlled via `mood` and `intensity` or dynamically from pointer kinematics when `adaptive` is enabled — and disperses into fading pixel sparks when `state` switches to `completed`. Pauses off screen and paints a crisp still frame under reduced motion.",
+  "exports": [
+    "BorderBeam"
+  ],
+  "types": [
+    "BorderBeamProps"
+  ],
+  "client": true,
+  "files": [
+    "packages/ui/src/components/ui/border-beam-engine.ts",
+    "packages/ui/src/components/ui/border-beam.module.css",
+    "packages/ui/src/components/ui/border-beam.tsx",
+    "packages/ui/src/lib/cn.ts"
+  ],
+  "styles": [
+    "packages/ui/src/styles/tokens.css"
+  ],
+  "internalDependencies": [],
+  "npmDependencies": {
+    "react": ">=18.2.0"
+  },
+  "peerDependencies": {
+    "react": ">=18.2.0"
+  },
+  "install": [],
+  "copyCommand": "node scripts/copy-component.mjs border-beam --dest <your-app>/components/heigin"
+}

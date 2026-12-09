@@ -1,0 +1,58 @@
+.root {
+  position: relative;
+  isolation: isolate;
+  display: block;
+  overflow: visible;
+}
+
+.inline {
+  display: inline-flex;
+  width: fit-content;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+
+/* Overhang matches BLEED (28px) in border-beam-engine.ts so outer dither sparks,
+   soft ambient glow and completion dispersal bursts never clip at the container edge. */
+.beam,
+.glow {
+  position: absolute;
+  inset: -28px;
+  width: calc(100% + 56px);
+  height: calc(100% + 56px);
+  pointer-events: none;
+}
+
+.glow {
+  z-index: 2;
+  filter: blur(10px) saturate(1.45);
+  opacity: 0.62;
+  transition: opacity var(--hg-motion-duration-slow) var(--hg-motion-ease-standard);
+}
+
+.beam {
+  z-index: 3;
+}
+
+.root[data-state="idle"] .glow,
+.overlay[data-state="idle"] .glow {
+  opacity: 0.34;
+}
+
+.glow[data-tone="light"],
+.root[data-theme-tone="light"] .glow,
+.overlay[data-theme-tone="light"] .glow {
+  opacity: 0.3;
+  filter: blur(8px) saturate(1.25);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glow {
+    transition: none;
+  }
+}

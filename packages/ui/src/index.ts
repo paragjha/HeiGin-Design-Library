@@ -31,6 +31,7 @@ export * from "./components/ui/section-index";
 // Data display
 export * from "./components/ui/avatar";
 export * from "./components/ui/badge";
+export * from "./components/ui/border-beam";
 export * from "./components/ui/card";
 export * from "./components/ui/empty-state";
 export * from "./components/ui/kbd";

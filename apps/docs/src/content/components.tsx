@@ -4,6 +4,7 @@ import {
   AlertDialog,
   Avatar,
   Badge,
+  BorderBeam,
   Breadcrumb,
   Button,
   Card,
@@ -50,6 +51,9 @@ import {
   WorkspaceSwitcher,
   useToast,
   type BadgeTone,
+  type BorderBeamMood,
+  type BorderBeamState,
+  type BorderBeamVariant,
   type ButtonSize,
   type ButtonVariant,
   type LoaderVariant,
@@ -1080,6 +1084,90 @@ export const componentDocs: ComponentDocEntry[] = [
       "Under prefers-reduced-motion, electric arc crackle and border pulse animations settle cleanly.",
     ],
     responsive: "Fixed-height scrollable canvas stage sized to fit desktop and tablet viewports; node positions clamp inside the stage bounds while dragging.",
+  },
+  {
+    slug: "border-beam",
+    title: "Border beam",
+    group: "Data display",
+    manifest: "border-beam",
+    propsFor: ["BorderBeam"],
+    description:
+      "A mood-adaptive border beam that traces any card, prompt box or pill with a dithered pixel matrix or smooth glowing arc. Shifts colour, speed and dither scatter across emotional states, optionally adapts live from pointer kinematics, and disperses into fading sparks on completion.",
+    evidence: "proposed",
+    evidenceNote:
+      "Not in the live CRM. Rebuilt from a vibrant.design reference by Jakub Antalik for AI prompt surfaces, generation status pills and live agent cards. Zero external dependencies.",
+    states: [
+      "dither variant (4x4 Bayer pixel matrix)",
+      "smooth variant (continuous glowing stroke)",
+      "moods (neutral, calm, focused, excited, frustrated)",
+      "adaptive pointer tracking",
+      "idle shimmer",
+      "completed dispersal burst",
+      "overlay mode (no children)",
+      "paused",
+      "reduced motion (still frame)",
+    ],
+    playground: definePlayground({
+      controls: {
+        variant: { type: "select", label: "Variant", options: ["dither", "smooth"], default: "dither" },
+        mood: { type: "select", label: "Mood", options: ["neutral", "calm", "focused", "excited", "frustrated"], default: "neutral" },
+        state: { type: "select", label: "State", options: ["active", "idle", "completed"], default: "active" },
+        paused: { type: "boolean", label: "Paused", default: false },
+      },
+      render: (v) => (
+        <div style={{ background: "#050507", padding: "36px 52px", minWidth: 280, borderRadius: 14, display: "grid", placeItems: "center" }}>
+          <BorderBeam
+            variant={v.variant as BorderBeamVariant}
+            mood={v.mood as BorderBeamMood}
+            state={v.state as BorderBeamState}
+            paused={Boolean(v.paused)}
+            radius={9999}
+            theme="dark"
+            inline
+          >
+            <span
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                height: 44,
+                padding: "0 26px",
+                borderRadius: 9999,
+                background: "#161618",
+                border: "1px solid rgb(255 255 255 / 0.08)",
+                color: "#f4f4f5",
+                fontSize: 14,
+                fontWeight: 500,
+              }}
+            >
+              {v.state === "completed" ? "Completed" : v.state === "idle" ? "Ready" : "Generating…"}
+            </span>
+          </BorderBeam>
+        </div>
+      ),
+      code: (v) =>
+        `import { BorderBeam } from "@heigin/ui";\n\n<BorderBeam${v.variant === "dither" ? "" : ` variant=${q(String(v.variant))}`}${v.mood === "neutral" ? "" : ` mood=${q(String(v.mood))}`}${v.state === "active" ? "" : ` state=${q(String(v.state))}`}${v.paused ? " paused" : ""} radius={9999} inline>\n  <button type="button">${v.state === "completed" ? "Completed" : v.state === "idle" ? "Ready" : "Generating…"}</button>\n</BorderBeam>`,
+    }),
+    examples: [
+      {
+        file: "adaptive",
+        title: "Mood-adaptive prompt card",
+        description:
+          "Shake your cursor or click rapidly to drive the live score from neutral toward frustrated, or pick a mood directly. Click Generating… to watch the beam disperse into dither sparks.",
+      },
+      {
+        file: "surfaces",
+        title: "Cards, pills and variants",
+        description:
+          "Wraps dark capsules and toolbars as well as standard light or dark HeiGin cards, reading each container's border radius and surface brightness automatically.",
+      },
+    ],
+    a11y: [
+      "Both canvases are decorative (aria-hidden) with pointer-events: none, so focus order, hover states and click targets inside the wrapped element are untouched.",
+      "When rendered without children (overlay mode), the root wrapper itself carries aria-hidden.",
+      "Do not rely on mood colour alone to communicate errors or progress; pair it with visible status text.",
+      "Pauses automatically when scrolled off screen or in a background tab, and paints a single crisp still frame under prefers-reduced-motion.",
+    ],
+    responsive: "Tracks its wrapped container via ResizeObserver, including expanding textareas and full-width cards. Use inline for pills and compact buttons.",
   },
 
   // ───────────── Overlays
