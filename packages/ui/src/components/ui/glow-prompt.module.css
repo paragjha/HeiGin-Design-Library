@@ -1,0 +1,238 @@
+/* A dark surface on purpose, in both themes: the rainbow glow needs a dark ground to read. */
+.root {
+  --gp-surface: #18181b;
+  --gp-strip: #111113;
+  --gp-line: rgb(255 255 255 / 0.08);
+  --gp-ink: #f4f4f5;
+  --gp-muted: #a1a1aa;
+  --gp-faint: #8b8b94;
+  --gp-chip: rgb(24 24 27 / 0.74);
+  --gp-chip-hover: rgb(39 39 42 / 0.9);
+  width: 100%;
+  font-family: var(--hg-font-family-sans);
+}
+
+.card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 14px 14px 10px 16px;
+  border: var(--hg-border-width) solid var(--gp-line);
+  border-radius: 18px;
+  background: var(--gp-surface);
+  color: var(--gp-ink);
+  box-shadow: 0 18px 40px -22px rgb(0 0 0 / 0.6);
+  transition: border-color var(--hg-motion-duration-slow) var(--hg-motion-ease-emphasized);
+}
+.card:focus-within {
+  border-color: rgb(255 255 255 / 0.2);
+}
+.card[data-disabled] {
+  opacity: 0.6;
+}
+
+/* The equalizer fills the lower edge, under the controls; the glow is a blurred copy behind it. */
+.pixels,
+.glow {
+  position: absolute;
+  z-index: 0;
+  inset: auto 0 0 0;
+  width: 100%;
+  height: 78px;
+  pointer-events: none;
+}
+.glow {
+  filter: blur(14px) saturate(1.4);
+  opacity: 0.85;
+  transition: opacity 0.4s ease;
+}
+.card[data-working] .glow {
+  opacity: 0.9;
+}
+
+.input {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  min-height: 24px;
+  max-height: 220px;
+  margin: 0;
+  padding: 2px 0;
+  overflow-y: auto;
+  border: 0;
+  outline: none;
+  resize: none;
+  background: transparent;
+  color: var(--gp-ink);
+  font: inherit;
+  font-size: 15px;
+  line-height: 1.5;
+}
+/* focus shows on the card's border (:focus-within) */
+.input:focus-visible {
+  outline: none;
+}
+.input::placeholder {
+  color: var(--gp-faint);
+  opacity: 1;
+}
+
+.bar {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 22px;
+}
+.side {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+/* trailing controls and send stay right-aligned when the bar wraps */
+.side:last-child {
+  justify-content: flex-end;
+  margin-left: auto;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 11px;
+  border: var(--hg-border-width) solid rgb(255 255 255 / 0.06);
+  border-radius: 9px;
+  background: var(--gp-chip);
+  color: #e4e4e7;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  transition: background-color var(--hg-motion-duration-base) var(--hg-motion-ease-standard);
+}
+.chip:hover {
+  background: var(--gp-chip-hover);
+}
+.chip[data-icon-only] {
+  justify-content: center;
+  width: 30px;
+  padding: 0;
+}
+.chip:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.chipIcon {
+  display: inline-flex;
+  color: var(--gp-muted);
+}
+.chipIcon svg {
+  width: 14px;
+  height: 14px;
+}
+
+.send {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 50%;
+  background: #fafafa;
+  color: #09090b;
+  cursor: pointer;
+  transition:
+    transform var(--hg-motion-duration-base) var(--hg-motion-ease-emphasized),
+    background-color var(--hg-motion-duration-base) var(--hg-motion-ease-standard);
+}
+.send:hover:not(:disabled) {
+  transform: scale(1.06);
+}
+.send:disabled {
+  background: rgb(255 255 255 / 0.1);
+  color: var(--gp-faint);
+  cursor: default;
+}
+
+.chip:focus-visible,
+.send:focus-visible {
+  outline: 2px solid #fafafa;
+  outline-offset: 2px;
+}
+
+/* The strip tucked under the card. */
+.hint {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 14px;
+  padding: 7px 8px 7px 12px;
+  border: var(--hg-border-width) solid var(--gp-line);
+  border-top: 0;
+  border-radius: 0 0 14px 14px;
+  background: var(--gp-strip);
+  color: var(--gp-muted);
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+.hintText {
+  min-width: 0;
+}
+.hintActions {
+  display: flex;
+  flex-shrink: 0;
+  gap: 2px;
+}
+.hintActions .chip {
+  height: 26px;
+  border-color: transparent;
+  background: transparent;
+}
+.hintActions .chip[data-icon-only] {
+  width: 26px;
+}
+.hintActions .chip:hover {
+  background: rgb(255 255 255 / 0.06);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 480px) {
+  .hint {
+    margin: 0 10px;
+  }
+  .chip {
+    padding: 0 9px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .glow,
+  .chip,
+  .send {
+    transition: none;
+  }
+  .send:hover:not(:disabled) {
+    transform: none;
+  }
+}
