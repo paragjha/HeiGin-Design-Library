@@ -2,7 +2,7 @@
   "$comment": "Hero sections family. scripts/build-registry.mjs turns every entry in `items` into a registry item at /r/<name>.json; apps/docs/scripts/build-catalog.mjs turns them into /templates/<name> pages. License tier per item lives in source/licenses.json.",
   "family": "heroes",
   "title": "Hero sections",
-  "intro": "Three hero sections with HeiGin's own brand: a studio portfolio wall of case studies, a light hero with a live agent panel, and a dark hero with a dashboard that settles into place. Each installs on its own.",
+  "intro": "Seven hero sections with HeiGin's own brand: a studio portfolio wall, a light hero with a live agent panel, a dark dashboard that settles, an AI finance intelligence browser over twilight hills, a Swiss-margin workflow hero over misty green ridges, an airy mint-sky editorial hero with a founder video player, and a sharp-cornered Swiss voice agent hero over alpine peaks. Each installs on its own.",
   "sourceRoot": "templates/heroes",
   "liveDemo": null,
   "previewBase": "/preview/heroes/index.html",
@@ -126,6 +126,110 @@
       "replaceable": [
         "Run titles, models, costs and timings are sample data in hero-tracer.tsx.",
         "Model and integration logos come from the config (tracer.models, tracer.worksWith)."
+      ]
+    },
+    {
+      "name": "hero-finance",
+      "kind": "section",
+      "title": "AI finance intelligence hero",
+      "description": "An asymmetric light hero framed by vertical guide lines: a display headline on the left, subcopy, pill CTA and monochrome partner row on the right, over a rounded browser frame backed by twilight mountain photography and an interactive frosted glassmorphic AI Q&A card.",
+      "preview": "finance",
+      "client": true,
+      "files": [
+        "templates/heroes/components/heroes/hero-finance.tsx"
+      ],
+      "npmDependencies": [
+        "@heigin/ui",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "heroes-core"
+      ],
+      "configKeys": [
+        "finance"
+      ],
+      "responsive": "Two-column split collapses to a single column below 768px; nav links hide on mobile while the frosted Q&A card scales cleanly inside the browser frame.",
+      "replaceable": [
+        "Set finance.image to your own twilight or editorial landscape photo; without one it draws a dusk gradient.",
+        "Questions, analysis text and context chips live in finance.prompts; partner marks come from finance.partners."
+      ]
+    },
+    {
+      "name": "hero-workflow",
+      "kind": "section",
+      "title": "AI workflow platform hero",
+      "description": "A light Swiss-margin hero with a centered floating pill navbar, eyebrow badge, asymmetric headline, dual pill CTAs and an eight-logo trust strip over misty emerald mountain photography floating a light knowledge-base card beside a dark monospace YAML schema card.",
+      "preview": "workflow",
+      "client": true,
+      "files": [
+        "templates/heroes/components/heroes/hero-workflow.tsx"
+      ],
+      "npmDependencies": [
+        "@heigin/ui",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "heroes-core"
+      ],
+      "configKeys": [
+        "workflow"
+      ],
+      "responsive": "The center pill nav hides below 1024px, the eight-logo strip wraps from eight columns to four to two, and the floating light/dark cards stack below 768px.",
+      "replaceable": [
+        "Set workflow.image to your landscape photo; without one it falls back to a sage gradient.",
+        "Model options, memory copy, YAML summary and integration marks live in workflow."
+      ]
+    },
+    {
+      "name": "hero-brokerage",
+      "kind": "section",
+      "title": "Editorial mint-sky video hero",
+      "description": "A bright pastel mint-sky hero over daytime cloud photography: a floating white pill navbar with an emerald CTA, a centered headline pairing Inter with an emerald italic serif accent, partner strip, and a rounded founder video showcase with a translucent circular play toggle.",
+      "preview": "brokerage",
+      "client": true,
+      "files": [
+        "templates/heroes/components/heroes/hero-brokerage.tsx"
+      ],
+      "npmDependencies": [
+        "@heigin/ui",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "heroes-core"
+      ],
+      "configKeys": [
+        "brokerage"
+      ],
+      "responsive": "Centered vertical stack at every width; the pill navbar collapses its inner links below 768px while keeping the brand and primary CTA.",
+      "replaceable": [
+        "Set brokerage.skyImage and brokerage.videoImage to your own sky backdrop and founder video still; empty slots render mint and dark emerald gradients.",
+        "Replace the headline, caption and partner marks in brokerage."
+      ]
+    },
+    {
+      "name": "hero-voice",
+      "kind": "section",
+      "title": "Sharp Swiss voice agent hero",
+      "description": "An architectural Swiss-grid hero built strictly with sharp 0px corners throughout: full-width hairline header, crisp square eyebrow box, sunlit alpine mountain backdrop, interactive sharp-cornered dark voice-agent console with quick prompts, voice switcher and square play trigger, a five-column hairline trust grid, and an off-white integration statement block.",
+      "preview": "voice",
+      "client": true,
+      "files": [
+        "templates/heroes/components/heroes/hero-voice.tsx"
+      ],
+      "npmDependencies": [
+        "@heigin/ui",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "heroes-core"
+      ],
+      "configKeys": [
+        "voice"
+      ],
+      "responsive": "Preserves sharp 0px geometry and hairline grid borders at every width; the five-column trust strip wraps cleanly to two columns on tablets and one on phones.",
+      "replaceable": [
+        "Set voice.image to your own alpine or architectural backdrop; without one it falls back to an icy blue gradient.",
+        "Voice options, spoken sample presets, trust partners and the lower statement copy all live in voice."
       ]
     }
   ]

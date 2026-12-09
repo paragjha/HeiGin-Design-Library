@@ -1,0 +1,38 @@
+{
+  "name": "segmented-chart",
+  "category": "ui",
+  "entry": "components/ui/segmented-chart.tsx",
+  "description": "Minimal dark time-series chart with glowing smooth spline curves, diamond-capped milestone lines, hover scrubbing with a bottom date pill, and sharp-cornered drag range selection that computes live percentage deltas. Supports keyboard navigation and reduced motion.",
+  "exports": [
+    "SegmentedChart",
+    "buildSplinePath",
+    "computeDeltaPercent"
+  ],
+  "types": [
+    "SegmentedChartPoint",
+    "SegmentedChartProps",
+    "SegmentedChartSelection",
+    "SegmentedChartSeries"
+  ],
+  "client": true,
+  "files": [
+    "packages/ui/src/components/ui/segmented-chart.module.css",
+    "packages/ui/src/components/ui/segmented-chart.tsx",
+    "packages/ui/src/lib/cn.ts"
+  ],
+  "styles": [
+    "packages/ui/src/styles/tokens.css"
+  ],
+  "internalDependencies": [],
+  "npmDependencies": {
+    "lucide-react": "^1.55.0",
+    "react": ">=18.2.0"
+  },
+  "peerDependencies": {
+    "react": ">=18.2.0"
+  },
+  "install": [
+    "lucide-react"
+  ],
+  "copyCommand": "node scripts/copy-component.mjs segmented-chart --dest <your-app>/components/heigin"
+}

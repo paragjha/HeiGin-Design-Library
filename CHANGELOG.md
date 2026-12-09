@@ -6,6 +6,10 @@ All notable changes to `@heigin/ui` are recorded here. This project follows [Sem
 
 ### Added — 2026-12-09
 
+- `DeployStatusCard` in `@heigin/ui` (Data display): stacked dark terminal deployment status cards with a 2D canvas LED dot-matrix progress bar, monospace build logs, crimson failure state, depth-layered ancestor strips and a `Deployed` duration summary. Rebuilt from a vibrant.design reference with zero extra dependencies.
+- `SegmentedChart` in `@heigin/ui` (Data display): minimal dark smooth-spline area/line chart with diamond-capped milestone markers, hover scrubbing with a floating white date pill, replay animation and sharp-cornered click-and-drag range selection computing live percentage deltas.
+- `WorkflowCanvas` in `@heigin/ui` (Data display): interactive dark dot-grid node-graph canvas with draggable nodes, cubic Bezier wires, jagged magnetic electric snap arcs, neon target border pulses, live input readiness and full keyboard wiring.
+- Four new hero sections in `templates/heroes` (`hero-finance`, `hero-workflow`, `hero-brokerage`, `hero-voice`) using real editorial photography matching the references and HeiGin's existing artwork, consistent HeiGin Inter typography, and strict `0px` sharp-cornered Swiss geometry on `hero-voice`. All four are tier `pro` and gated like the rest of the hero family.
 - `GlowPrompt` and `GlowPromptChip` in `@heigin/ui` (Forms): a dark prompt bar with a rainbow pixel equalizer along its lower edge that idles, jumps while you type and races while the agent works (send becomes stop), with controls on the glow and a hint strip underneath. Rebuilt from a vibrant.design reference in HeiGin's style.
 - `Dictation` in `@heigin/ui` (Forms): speech to text in the same glow-pixel style. The equalizer follows the microphone level while you talk, recognised words appear as you speak, and each finished phrase is passed to `onTranscript`. Uses the browser's speech recognition; explains when it's unavailable, blocked or offline.
 - Both share one canvas engine (`pixel-glow.ts`) and have docs pages with live examples and tests.

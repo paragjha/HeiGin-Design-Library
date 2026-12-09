@@ -1,0 +1,270 @@
+/* Dark obsidian chart frame on purpose: glowing spline curves and dashed selection overlays read cleanly on a dark ground. */
+.root {
+  --sc-bezel: #141417;
+  --sc-canvas: #0c0c0f;
+  --sc-border: #232329;
+  --sc-border-inner: #1b1b21;
+  --sc-ink: #f4f4f5;
+  --sc-muted: #9898a3;
+  --sc-faint: #676773;
+  width: 100%;
+  box-sizing: border-box;
+  padding: var(--hg-space-2);
+  border: var(--hg-border-width) solid var(--sc-border);
+  border-radius: var(--hg-radius-xl);
+  background: var(--sc-bezel);
+  color: var(--sc-ink);
+  font-family: var(--hg-font-family-sans);
+  box-shadow: 0 24px 56px -28px rgb(0 0 0 / 0.8);
+}
+
+.inner {
+  position: relative;
+  overflow: hidden;
+  border: var(--hg-border-width) solid var(--sc-border-inner);
+  border-radius: var(--hg-radius-lg);
+  background: radial-gradient(70% 80% at 50% 60%, #111116 0%, var(--sc-canvas) 100%);
+  padding: var(--hg-space-3) var(--hg-space-3) var(--hg-space-4);
+}
+
+.toolbar {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--hg-space-2);
+  margin-bottom: var(--hg-space-2);
+}
+
+.replayBtn {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: var(--hg-border-width) solid var(--sc-border);
+  border-radius: var(--hg-radius-md);
+  background: #17171c;
+  color: var(--sc-muted);
+  cursor: pointer;
+  transition:
+    background-color var(--hg-motion-duration-base) var(--hg-motion-ease-standard),
+    color var(--hg-motion-duration-base) var(--hg-motion-ease-standard);
+}
+
+.replayBtn:hover {
+  background: #222229;
+  color: var(--sc-ink);
+}
+
+.replayBtn:focus-visible {
+  outline: var(--hg-focus-width) solid var(--hg-color-focus);
+  outline-offset: var(--hg-focus-offset);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--hg-space-2);
+}
+
+.plot {
+  position: relative;
+  width: 100%;
+  user-select: none;
+  touch-action: pan-y;
+  cursor: crosshair;
+  outline: none;
+}
+
+.plot:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 1.5px var(--hg-color-focus);
+  border-radius: var(--hg-radius-md);
+}
+
+.svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+/* Curve draw-in animation on mount or replay */
+.curveReveal {
+  animation: scReveal 900ms var(--hg-motion-ease-emphasized) both;
+}
+
+/* Sharp 0px rectangular selection overlay matching the Bklit reference */
+.selectionBand {
+  position: absolute;
+  top: 24px;
+  bottom: 24px;
+  border-radius: 0;
+  pointer-events: none;
+}
+
+.selectionBand[data-trend="negative"] {
+  background: rgb(224 79 95 / 0.14);
+  border-left: 1px dashed rgb(224 79 95 / 0.78);
+  border-right: 1px dashed rgb(224 79 95 / 0.78);
+}
+
+.selectionBand[data-trend="positive"] {
+  background: rgb(34 197 94 / 0.14);
+  border-left: 1px dashed rgb(34 197 94 / 0.78);
+  border-right: 1px dashed rgb(34 197 94 / 0.78);
+}
+
+.deltaBadge {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 2px 7px;
+  border-radius: var(--hg-radius-sm);
+  font-size: var(--hg-font-size-xs);
+  font-weight: var(--hg-font-weight-semibold);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
+  white-space: nowrap;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgb(0 0 0 / 0.45);
+}
+
+.selectionBand[data-trend="negative"] .deltaBadge {
+  background: #e04f5f;
+}
+
+.selectionBand[data-trend="positive"] .deltaBadge {
+  background: #16a34a;
+}
+
+/* Floating hover tooltip */
+.tooltip {
+  position: absolute;
+  top: 32px;
+  z-index: 5;
+  min-width: 148px;
+  padding: 9px 11px;
+  border: var(--hg-border-width) solid #2b2b33;
+  border-radius: var(--hg-radius-lg);
+  background: rgb(20 20 24 / 0.92);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 14px 32px -10px rgb(0 0 0 / 0.8);
+  pointer-events: none;
+}
+
+.tooltipDate {
+  margin: 0 0 7px;
+  font-size: var(--hg-font-size-sm);
+  font-weight: var(--hg-font-weight-medium);
+  color: var(--sc-ink);
+  white-space: nowrap;
+}
+
+.tooltipDivider {
+  height: 1px;
+  margin: 6px 0;
+  background: rgb(255 255 255 / 0.08);
+}
+
+.tooltipRows {
+  display: grid;
+  gap: 5px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tooltipRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: var(--hg-font-size-sm);
+}
+
+.tooltipSeries {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--sc-muted);
+}
+
+.tooltipDot {
+  width: 6px;
+  height: 6px;
+  border-radius: var(--hg-radius-full);
+  flex-shrink: 0;
+}
+
+.tooltipVal {
+  font-weight: var(--hg-font-weight-medium);
+  font-variant-numeric: tabular-nums;
+  color: var(--sc-ink);
+}
+
+.tooltipEvent {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--hg-font-size-xs);
+  color: #d4d4d8;
+}
+
+.tooltipDiamond {
+  width: 6px;
+  height: 6px;
+  flex-shrink: 0;
+  transform: rotate(45deg);
+  background: var(--sc-muted);
+}
+
+/* White rounded date capsule anchored to the bottom of the hover crosshair */
+.datePill {
+  position: absolute;
+  bottom: 4px;
+  z-index: 4;
+  transform: translateX(-50%);
+  padding: 3px 10px;
+  border-radius: var(--hg-radius-full);
+  background: #fafafa;
+  color: #09090b;
+  font-size: var(--hg-font-size-xs);
+  font-weight: var(--hg-font-weight-semibold);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
+  white-space: nowrap;
+  box-shadow: 0 6px 18px rgb(0 0 0 / 0.65);
+  pointer-events: none;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@keyframes scReveal {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .curveReveal {
+    animation: none;
+  }
+  .replayBtn {
+    transition: none;
+  }
+}

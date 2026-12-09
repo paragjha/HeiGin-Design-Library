@@ -376,6 +376,72 @@
       "NonNativeButtonProps"
     ]
   },
+  "matrixNoise": {
+    "description": "Deterministic 0–1 hash for LED dot-matrix ambient flicker and failure glitch scatter.",
+    "props": [],
+    "extends": []
+  },
+  "DeployStatusCard": {
+    "description": "Stacked dark terminal deployment status card with an animated LED dot-matrix progress well,\nmonospace build log line, depth-layered ancestor cards and a completion duration summary.\nPauses off screen and paints a static dot-matrix bar under reduced motion.",
+    "props": [
+      {
+        "name": "steps",
+        "type": "readonly DeployStep[]",
+        "required": true,
+        "defaultValue": null,
+        "description": "Ordered pipeline steps. Completed steps stack above the active card; pending steps peek below."
+      },
+      {
+        "name": "completedDuration",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Total duration shown in the Deployed header, e.g. `\"15s\"`."
+      },
+      {
+        "name": "completedLog",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Final log message shown in the Deployed card, e.g. `\"Ready in 15s\"`."
+      },
+      {
+        "name": "completedTimestamp",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Timestamp shown in the Deployed log line."
+      },
+      {
+        "name": "completedTitle",
+        "type": "string",
+        "required": false,
+        "defaultValue": "Deployed",
+        "description": "Title shown once every step completes. Default `\"Deployed\"`."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": false,
+        "defaultValue": "Deployment status",
+        "description": "Accessible name for the deployment status region. Default `\"Deployment status\"`."
+      },
+      {
+        "name": "maxStacked",
+        "type": "number",
+        "required": false,
+        "defaultValue": "3",
+        "description": "Maximum number of completed ancestor strips (or pending depth layers) visible in the stack. Default `3`."
+      }
+    ],
+    "extends": [
+      "AriaAttributes",
+      "Attributes",
+      "DOMAttributes",
+      "HTMLAttributes",
+      "RefAttributes"
+    ]
+  },
   "DialogHeader": {
     "description": "",
     "props": [
@@ -1577,6 +1643,77 @@
     ],
     "extends": []
   },
+  "buildSplinePath": {
+    "description": "Builds a smooth Catmull-Rom cubic Bezier SVG path through `(x, y)` coordinates.",
+    "props": [],
+    "extends": []
+  },
+  "computeDeltaPercent": {
+    "description": "Computes percentage delta between two values, guarded against division by zero.",
+    "props": [],
+    "extends": []
+  },
+  "SegmentedChart": {
+    "description": "Minimal dark time-series chart with glowing smooth spline curves, diamond-capped milestone lines,\nhover scrubbing with a bottom date pill, and sharp-cornered drag range selection that computes\nlive percentage deltas. Supports keyboard navigation and reduced motion.",
+    "props": [
+      {
+        "name": "data",
+        "type": "readonly SegmentedChartPoint[]",
+        "required": true,
+        "defaultValue": null,
+        "description": "Ordered time-series data points."
+      },
+      {
+        "name": "series",
+        "type": "readonly SegmentedChartSeries[]",
+        "required": true,
+        "defaultValue": null,
+        "description": "Series definitions to plot. The first series drives the range-selection percentage delta."
+      },
+      {
+        "name": "actions",
+        "type": "ReactNode",
+        "required": false,
+        "defaultValue": null,
+        "description": "Optional controls placed at the top-right of the chart card (e.g. Docs / Open in Studio)."
+      },
+      {
+        "name": "formatValue",
+        "type": "((value: number, seriesId: string) => string)",
+        "required": false,
+        "defaultValue": "(value: number) => Math.round(value).toLocaleString(\"en-US\")",
+        "description": "Formats numeric values inside the tooltip. Defaults to locale-grouped integers."
+      },
+      {
+        "name": "height",
+        "type": "number",
+        "required": false,
+        "defaultValue": "220",
+        "description": "Plot SVG height in CSS pixels. Default `220`."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": false,
+        "defaultValue": "Segmented time-series chart",
+        "description": "Accessible name for the chart region. Default `\"Segmented time-series chart\"`."
+      },
+      {
+        "name": "onSelectionChange",
+        "type": "((selection: SegmentedChartSelection | null) => void)",
+        "required": false,
+        "defaultValue": null,
+        "description": "Called whenever a drag or keyboard selection changes or clears (`null`)."
+      }
+    ],
+    "extends": [
+      "AriaAttributes",
+      "Attributes",
+      "DOMAttributes",
+      "HTMLAttributes",
+      "RefAttributes"
+    ]
+  },
   "Select": {
     "description": "Single-value select with a custom listbox. Works inside a `Field` (label, description, error).\nFor long, searchable lists use a combobox instead.",
     "props": [
@@ -2352,6 +2489,84 @@
       "AriaAttributes",
       "DOMAttributes",
       "HTMLAttributes"
+    ]
+  },
+  "buildBezierWire": {
+    "description": "Smooth horizontal S-curve cubic Bezier SVG path connecting two canvas points.",
+    "props": [],
+    "extends": []
+  },
+  "buildElectricArc": {
+    "description": "Deterministic jagged electric/lightning arc polyline between two magnetic snap points.",
+    "props": [],
+    "extends": []
+  },
+  "WorkflowCanvas": {
+    "description": "Interactive dark dot-grid node-graph canvas for wiring AI pipelines. Drag output ports to input\nports to see a jagged magnetic electric arc snap and a neon border-beam sweep on the target node,\ndrag headers to reposition nodes, or click ports to wire and unwire with the keyboard.",
+    "props": [
+      {
+        "name": "nodes",
+        "type": "readonly WorkflowNode[]",
+        "required": true,
+        "defaultValue": null,
+        "description": "Initial node definitions and positions."
+      },
+      {
+        "name": "awaitingLabel",
+        "type": "string",
+        "required": false,
+        "defaultValue": "Awaiting inputs",
+        "description": "Footer label shown on processor nodes while inputs are missing. Default `\"Awaiting inputs\"`."
+      },
+      {
+        "name": "defaultEdges",
+        "type": "readonly WorkflowEdge[]",
+        "required": false,
+        "defaultValue": "[]",
+        "description": "Starting edges when uncontrolled."
+      },
+      {
+        "name": "edges",
+        "type": "readonly WorkflowEdge[]",
+        "required": false,
+        "defaultValue": null,
+        "description": "Controlled edges. Pair with `onEdgesChange`."
+      },
+      {
+        "name": "height",
+        "type": "number",
+        "required": false,
+        "defaultValue": "460",
+        "description": "Canvas height in CSS pixels. Default `460`."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": false,
+        "defaultValue": "AI workflow canvas",
+        "description": "Accessible name for the workflow canvas. Default `\"AI workflow canvas\"`."
+      },
+      {
+        "name": "onEdgesChange",
+        "type": "((edges: WorkflowEdge[]) => void)",
+        "required": false,
+        "defaultValue": null,
+        "description": "Called whenever a wire is connected, re-wired or unplugged."
+      },
+      {
+        "name": "readyLabel",
+        "type": "string",
+        "required": false,
+        "defaultValue": "All inputs ready",
+        "description": "Footer label shown on processor nodes once every input is connected. Default `\"All inputs ready\"`."
+      }
+    ],
+    "extends": [
+      "AriaAttributes",
+      "Attributes",
+      "DOMAttributes",
+      "HTMLAttributes",
+      "RefAttributes"
     ]
   },
   "ActivityItem": {

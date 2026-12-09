@@ -974,6 +974,113 @@ export const componentDocs: ComponentDocEntry[] = [
     ],
     responsive: "The card fills its container. The legend runs three columns, two below 600px and one below 300px; below 440px the bar is shorter, details wrap onto a second line and the footer button moves under its message.",
   },
+  {
+    slug: "deploy-status-card",
+    title: "Deploy status card",
+    group: "Data display",
+    manifest: "deploy-status-card",
+    propsFor: ["DeployStatusCard"],
+    description:
+      "A stacked dark terminal deployment card with an animated LED dot-matrix progress well, monospace timestamped build logs, depth-layered ancestor strips and a completion duration summary.",
+    evidence: "proposed",
+    evidenceNote:
+      "Not in the live CRM. Rebuilt from a vibrant.design reference by stoic for build pipelines, agent deployments and multi-stage background jobs. Uses HeiGin Inter and mono tokens with zero extra dependencies.",
+    states: [
+      "initializing (cyan dot matrix)",
+      "cloning (indigo)",
+      "installing (pink)",
+      "building (amber)",
+      "deploying (emerald)",
+      "failed (crimson border glow & glitch matrix)",
+      "deployed (duration summary pills)",
+      "reduced motion (static dot matrix)",
+    ],
+    examples: [
+      {
+        file: "pipeline",
+        title: "Interactive deployment pipeline",
+        description:
+          "Steps through every build phase while stacking completed cards above the active card. Check 'Fail the build next time' and click Redeploy to see the crimson failure state.",
+      },
+    ],
+    a11y: [
+      "Renders a named <section> with an accessible progressbar exposing aria-valuenow and aria-valuetext for the active phase.",
+      "A polite status live region announces phase transitions, failures and completion without spamming per-frame ticks.",
+      "The dot-matrix canvas is decorative (aria-hidden), pauses off screen and paints a static progress frame under prefers-reduced-motion.",
+    ],
+    responsive: "Fills its container up to 440px. Long terminal logs truncate with an ellipsis and summary pills wrap cleanly on narrow screens.",
+  },
+  {
+    slug: "segmented-chart",
+    title: "Segmented chart",
+    group: "Data display",
+    manifest: "segmented-chart",
+    propsFor: ["SegmentedChart"],
+    description:
+      "A minimal dark time-series chart with glowing smooth spline curves, diamond-capped milestone markers, hover scrubbing with a white date capsule, and sharp-cornered click-and-drag range selection that computes live percentage deltas.",
+    evidence: "proposed",
+    evidenceNote:
+      "Not in the live CRM. Rebuilt from a vibrant.design reference by Matt (@uixmat) for analytics and revenue trend inspection. Uses HeiGin typography, tabular numerals and sharp 0px range overlays matching the reference.",
+    states: [
+      "resting (glowing splines + diamond milestones)",
+      "hover scrubbing (crosshair, tooltip, date capsule)",
+      "milestone annotation row",
+      "drag range selection (sharp 0px dashed band + delta badge)",
+      "replay draw-in",
+      "keyboard navigation",
+      "reduced motion",
+    ],
+    examples: [
+      {
+        file: "revenue",
+        title: "Revenue vs. costs with drag selection",
+        description:
+          "Hover across the curves to scrub dates and inspect the Pricing change milestone, drag horizontally to measure a percentage delta, or click the top-left replay icon.",
+      },
+    ],
+    a11y: [
+      "The plot region is keyboard focusable: Left/Right arrows scrub through points, Shift + arrows select a range, and Escape clears selection.",
+      "A polite status live region announces the active date, formatted series values, milestone name and selected range percentage delta.",
+      "Curve draw-in animation is disabled under prefers-reduced-motion.",
+    ],
+    responsive: "Fluid SVG viewBox scales cleanly across desktop and mobile widths; the hover tooltip flips sides automatically near the right edge.",
+  },
+  {
+    slug: "workflow-canvas",
+    title: "Workflow canvas",
+    group: "Data display",
+    manifest: "workflow-canvas",
+    propsFor: ["WorkflowCanvas"],
+    description:
+      "An interactive dark dot-grid node canvas for wiring AI pipelines: draggable node cards, cubic Bezier wires, jagged magnetic electric snap arcs when approaching target ports, coloured border-beam pulses on connection, and live input readiness state.",
+    evidence: "proposed",
+    evidenceNote:
+      "Not in the live CRM. Rebuilt from a vibrant.design reference by Omerico for visual agent pipelines and generative workflows. Pure React + SVG with zero external node-graph dependencies.",
+    states: [
+      "unconnected (awaiting inputs)",
+      "dragging wire",
+      "magnetic electric arc snap",
+      "connected (neon wires + matching checkmarks + target border pulse)",
+      "all inputs ready",
+      "unplug & re-wire",
+      "draggable nodes",
+      "reduced motion",
+    ],
+    examples: [
+      {
+        file: "pipeline",
+        title: "AI pipeline wiring",
+        description:
+          "Drag the Sampler output port toward Processing to trigger the magnetic electric arc snap and border pulse, drag node headers to rearrange the graph, or click a connected input port to unplug it.",
+      },
+    ],
+    a11y: [
+      "Every input and output port is a named button so keyboard users can select an output port with Enter/Space and connect or unplug any input port without a mouse.",
+      "A polite live region announces every connection and disconnection.",
+      "Under prefers-reduced-motion, electric arc crackle and border pulse animations settle cleanly.",
+    ],
+    responsive: "Fixed-height scrollable canvas stage sized to fit desktop and tablet viewports; node positions clamp inside the stage bounds while dragging.",
+  },
 
   // ───────────── Overlays
   {

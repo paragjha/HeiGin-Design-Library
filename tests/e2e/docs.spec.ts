@@ -233,6 +233,43 @@ test("storage scanner paints its dot bar under reduced motion", async ({ page })
   expect(errors).toEqual([]);
 });
 
+test("deploy status card, segmented chart and workflow canvas render and interact cleanly", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+
+  await page.goto("/components/deploy-status-card");
+  const matrix = page.locator("canvas[data-deploy-matrix]").first();
+  await matrix.scrollIntoViewIfNeeded();
+  await expect
+    .poll(() =>
+      matrix.evaluate((c: HTMLCanvasElement) => {
+        const d = c.getContext("2d")!.getImageData(0, 0, c.width, c.height).data;
+        let on = 0;
+        for (let i = 3; i < d.length; i += 4) if (d[i]! > 0) on++;
+        return on;
+      }),
+    )
+    .toBeGreaterThan(200);
+
+  await page.goto("/components/segmented-chart");
+  const plot = page.getByRole("region", { name: /Chart plot area/ });
+  await plot.focus();
+  await page.keyboard.press("ArrowRight");
+  await page.keyboard.down("Shift");
+  await page.keyboard.press("ArrowRight");
+  await page.keyboard.press("ArrowRight");
+  await page.keyboard.up("Shift");
+  await expect(page.getByTestId("chart-selection")).toBeVisible();
+
+  await page.goto("/components/workflow-canvas");
+  await page.getByRole("button", { name: "Output port sampler on Sampler" }).click();
+  await page.getByRole("button", { name: "Input port sampler on Processing" }).click();
+  await expect(page.getByTestId("example-stage").getByText("All inputs ready")).toBeVisible();
+
+  expect(errors).toEqual([]);
+});
+
 test("disabled button cannot be activated", async ({ page }) => {
   await page.goto("/components/button");
   const disabled = page.getByRole("button", { name: "Disabled", exact: true });
