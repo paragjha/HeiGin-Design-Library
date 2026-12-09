@@ -4,6 +4,12 @@ All notable changes to `@heigin/ui` are recorded here. This project follows [Sem
 
 ## Unreleased
 
+### Added — 2026-12-09
+
+- `GlowPrompt` and `GlowPromptChip` in `@heigin/ui` (Forms): a dark prompt bar with a rainbow pixel equalizer along its lower edge that idles, jumps while you type and races while the agent works (send becomes stop), with controls on the glow and a hint strip underneath. Rebuilt from a vibrant.design reference in HeiGin's style.
+- `Dictation` in `@heigin/ui` (Forms): speech to text in the same glow-pixel style. The equalizer follows the microphone level while you talk, recognised words appear as you speak, and each finished phrase is passed to `onTranscript`. Uses the browser's speech recognition; explains when it's unavailable, blocked or offline.
+- Both share one canvas engine (`pixel-glow.ts`) and have docs pages with live examples and tests.
+
 ### Added — 2026-11-28
 
 - Five more motion sections in `templates/motion`, for sixteen in all: `motion-horizon-gradient` (a dark section that rises like the night side of a planet with sunrise on its edge, drawn per pixel on one canvas), `motion-pixel-wipe` (a dark hero that breaks into seeded square cells flipping to the light section underneath), `motion-orbit-gallery` (a ring of photos in hand-cut shapes that turns on scroll, drag and arrow keys, stretching through a spring with photos kept upright), `motion-gradient-footer` (a gradient glow and a wordmark refit to the full width) and `motion-morphing-island` (a pinned capsule that grows into a section list and a detail card, overshooting by the same pixels on every grow). No animation library; `motion-utils` gains `seeded`, `dampingForOvershoot`, `springCurve` and `fitFontSize`, with unit tests. All are tier `pro`, gated like the rest of the family, and not on sale.

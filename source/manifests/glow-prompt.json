@@ -1,0 +1,36 @@
+{
+  "name": "glow-prompt",
+  "category": "ui",
+  "entry": "components/ui/glow-prompt.tsx",
+  "description": "A dark prompt bar with a rainbow pixel equalizer glowing along its lower edge. The glow idles in a slow wave, jumps while you type and races while the agent works, when the send button turns into a stop button. Holds still under reduced motion.",
+  "exports": [
+    "GlowPrompt",
+    "GlowPromptChip"
+  ],
+  "types": [
+    "GlowPromptChipProps",
+    "GlowPromptProps"
+  ],
+  "client": true,
+  "files": [
+    "packages/ui/src/components/ui/glow-prompt.module.css",
+    "packages/ui/src/components/ui/glow-prompt.tsx",
+    "packages/ui/src/components/ui/pixel-glow.ts",
+    "packages/ui/src/lib/cn.ts"
+  ],
+  "styles": [
+    "packages/ui/src/styles/tokens.css"
+  ],
+  "internalDependencies": [],
+  "npmDependencies": {
+    "lucide-react": "^1.55.0",
+    "react": ">=18.2.0"
+  },
+  "peerDependencies": {
+    "react": ">=18.2.0"
+  },
+  "install": [
+    "lucide-react"
+  ],
+  "copyCommand": "node scripts/copy-component.mjs glow-prompt --dest <your-app>/components/heigin"
+}

@@ -2,6 +2,13 @@
 
 All notable changes to `@heigin/ui` are recorded here. This project follows [Semantic Versioning](https://semver.org).
 
+## Unreleased
+
+### Added
+
+- `GlowPrompt`: a dark prompt bar with a rainbow pixel equalizer glowing along its lower edge. The glow idles in a slow wave, jumps while you type and races while `working`, when the send button turns into a stop button (`onStop`). Enter sends (`onSubmit`), Shift+Enter adds a line, and the text box grows to 220px. Controlled or uncontrolled. `leading` and `trailing` hold controls on the glow, and `hint` / `hintActions` fill a strip tucked under the card. `GlowPromptChip` is the translucent pill for those controls (round when icon-only). A hidden status line announces the work; the canvases pause off screen and hold still under reduced motion.
+- `Dictation`: speech to text in the same style. Press the microphone and the equalizer follows your voice (Web Audio levels, spread on a log scale), words appear as they're recognised (browser speech recognition), and each finished phrase goes to `onTranscript`. The microphone is asked for only on the first press. It says so when the browser can't dictate, the microphone is blocked, or the speech service can't be reached.
+
 ## 0.4.0 — 2026-11-28
 
 ### Added

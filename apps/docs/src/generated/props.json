@@ -503,6 +503,75 @@
       "RefAttributes"
     ]
   },
+  "Dictation": {
+    "description": "Speech to text in the GlowPrompt style: a dark card whose rainbow pixel equalizer follows your\nmicrophone while you talk, with the words appearing as they're recognised. Uses the browser's\nspeech recognition and asks for the microphone only when you press the button.",
+    "props": [
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": ""
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": false,
+        "defaultValue": "Dictation",
+        "description": "Accessible name of the region. Default \"Dictation\"."
+      },
+      {
+        "name": "lang",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "The spoken language, as a BCP 47 tag. Default: the page's language, then the browser's."
+      },
+      {
+        "name": "onListeningChange",
+        "type": "((listening: boolean) => void)",
+        "required": false,
+        "defaultValue": null,
+        "description": "Called when listening starts or stops."
+      },
+      {
+        "name": "onTranscript",
+        "type": "((text: string) => void)",
+        "required": false,
+        "defaultValue": null,
+        "description": "Called with each finished phrase, as soon as the browser settles on it."
+      },
+      {
+        "name": "placeholder",
+        "type": "string",
+        "required": false,
+        "defaultValue": "Press the microphone and start talking.",
+        "description": "Shown before anything is said."
+      },
+      {
+        "name": "startLabel",
+        "type": "string",
+        "required": false,
+        "defaultValue": "Start dictation",
+        "description": ""
+      },
+      {
+        "name": "stopLabel",
+        "type": "string",
+        "required": false,
+        "defaultValue": "Stop dictation",
+        "description": ""
+      },
+      {
+        "name": "style",
+        "type": "CSSProperties",
+        "required": false,
+        "defaultValue": null,
+        "description": ""
+      }
+    ],
+    "extends": []
+  },
   "Drawer": {
     "description": "Root of a drawer (a dialog that slides in from an edge). Accepts `open` / `onOpenChange`.",
     "props": [],
@@ -877,6 +946,154 @@
     "extends": [
       "AriaAttributes",
       "Attributes",
+      "DOMAttributes",
+      "HTMLAttributes",
+      "RefAttributes"
+    ]
+  },
+  "GlowPrompt": {
+    "description": "A dark prompt bar with a rainbow pixel equalizer glowing along its lower edge. The glow idles in\na slow wave, jumps while you type and races while the agent works, when the send button turns\ninto a stop button. Holds still under reduced motion.",
+    "props": [
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": ""
+      },
+      {
+        "name": "defaultValue",
+        "type": "string",
+        "required": false,
+        "defaultValue": "",
+        "description": "The starting text when uncontrolled. Uncontrolled prompts clear themselves after a submit."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "required": false,
+        "defaultValue": "false",
+        "description": ""
+      },
+      {
+        "name": "hint",
+        "type": "ReactNode",
+        "required": false,
+        "defaultValue": null,
+        "description": "A line in the strip tucked under the prompt, such as a tip."
+      },
+      {
+        "name": "hintActions",
+        "type": "ReactNode",
+        "required": false,
+        "defaultValue": null,
+        "description": "Small actions at the end of that strip."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": false,
+        "defaultValue": "Prompt",
+        "description": "Accessible name of the text box. Default \"Prompt\"."
+      },
+      {
+        "name": "leading",
+        "type": "ReactNode",
+        "required": false,
+        "defaultValue": null,
+        "description": "Controls on the left of the bar, such as an attach button. GlowPromptChip fits them to the bar."
+      },
+      {
+        "name": "onStop",
+        "type": "(() => void)",
+        "required": false,
+        "defaultValue": null,
+        "description": "Called by the stop button while working."
+      },
+      {
+        "name": "onSubmit",
+        "type": "((value: string) => void)",
+        "required": false,
+        "defaultValue": null,
+        "description": "Called with the text on Enter (Shift+Enter adds a line) or the send button. Not called while working or empty."
+      },
+      {
+        "name": "onValueChange",
+        "type": "((value: string) => void)",
+        "required": false,
+        "defaultValue": null,
+        "description": ""
+      },
+      {
+        "name": "placeholder",
+        "type": "string",
+        "required": false,
+        "defaultValue": "Describe what you want to build…",
+        "description": ""
+      },
+      {
+        "name": "stopLabel",
+        "type": "string",
+        "required": false,
+        "defaultValue": "Stop",
+        "description": ""
+      },
+      {
+        "name": "style",
+        "type": "CSSProperties",
+        "required": false,
+        "defaultValue": null,
+        "description": ""
+      },
+      {
+        "name": "submitLabel",
+        "type": "string",
+        "required": false,
+        "defaultValue": "Send",
+        "description": "Labels for the send and stop buttons. Defaults \"Send\" and \"Stop\"."
+      },
+      {
+        "name": "trailing",
+        "type": "ReactNode",
+        "required": false,
+        "defaultValue": null,
+        "description": "Controls on the right of the bar, before the send button, such as a model picker."
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "The prompt text, when you control it. Pair with onValueChange."
+      },
+      {
+        "name": "working",
+        "type": "boolean",
+        "required": false,
+        "defaultValue": "false",
+        "description": "The agent is working on the last prompt: the glow speeds up and the send button turns into a stop button."
+      }
+    ],
+    "extends": [
+      "Attributes",
+      "RefAttributes"
+    ]
+  },
+  "GlowPromptChip": {
+    "description": "A small translucent pill for the GlowPrompt bar and hint strip: an attach button, a model picker trigger, a hint action.",
+    "props": [
+      {
+        "name": "icon",
+        "type": "ReactNode",
+        "required": false,
+        "defaultValue": null,
+        "description": "An icon before the label. With no label the chip is round; give it an aria-label."
+      }
+    ],
+    "extends": [
+      "AriaAttributes",
+      "Attributes",
+      "ButtonHTMLAttributes",
       "DOMAttributes",
       "HTMLAttributes",
       "RefAttributes"

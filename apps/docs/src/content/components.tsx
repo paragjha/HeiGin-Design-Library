@@ -272,6 +272,58 @@ export const componentDocs: ComponentDocEntry[] = [
     a11y: ["Put a live character count in the Field description so it is announced with the control."],
   },
   {
+    slug: "glow-prompt",
+    title: "Glow prompt",
+    group: "Forms",
+    manifest: "glow-prompt",
+    propsFor: ["GlowPrompt", "GlowPromptChip"],
+    description:
+      "A dark prompt bar with a rainbow pixel equalizer glowing along its lower edge. The glow idles in a slow wave, jumps while you type and races while the agent works, when the send button turns into a stop button. Controls sit on the glow; a hint strip tucks in underneath.",
+    evidence: "proposed",
+    evidenceNote: "Not in the live CRM. For the agent composer and any AI prompt entry. Dark in both themes on purpose: the rainbow needs a dark ground to read.",
+    states: ["idle (slow wave)", "typing (the wave jumps)", "working (fast drift, stop button)", "empty (send disabled)", "disabled", "reduced motion (still wave)"],
+    examples: [
+      {
+        file: "composer",
+        title: "Agent composer",
+        description: "Type a prompt and press Enter: the agent works for a few seconds, then it's ready again. Files, drafts and the model picker are GlowPromptChip buttons; the strip underneath holds a tip and three shortcuts.",
+      },
+    ],
+    a11y: [
+      "The text box is named by label (\"Prompt\" by default). Enter sends, Shift+Enter adds a line, and typing with an input method (IME) never sends by accident.",
+      "Send is disabled while the prompt is empty. While working it becomes a Stop button, and a hidden status line announces \"Working on it\".",
+      "The equalizer is decoration on two aria-hidden canvases. It pauses off screen and in background tabs, and holds still under reduced motion.",
+      "Icon-only GlowPromptChip buttons need an aria-label.",
+    ],
+    responsive: "Fills its container. Controls wrap onto a second row on narrow screens, and the text box grows with the text up to 220px, then scrolls.",
+  },
+  {
+    slug: "dictation",
+    title: "Dictation",
+    group: "Forms",
+    manifest: "dictation",
+    propsFor: ["Dictation"],
+    description:
+      "Speech to text in the Glow prompt style. Press the microphone and talk: the rainbow pixel equalizer follows your voice, the words appear as they're recognised, and each finished phrase is handed to onTranscript.",
+    evidence: "proposed",
+    evidenceNote: "Not in the live CRM. For notes, replies and prompts by voice. Uses the browser's speech recognition (Chrome, Edge, Safari) and asks for the microphone only on the first press.",
+    states: ["idle", "starting (asking for the microphone)", "listening (equalizer follows your voice, timer)", "words still being recognised (dimmed)", "microphone blocked", "not available in this browser", "reduced motion"],
+    examples: [
+      {
+        file: "notes",
+        title: "Dictate a note",
+        description: "Press the microphone and say a sentence; each finished phrase is added to the note below. Your browser asks for the microphone first, and nothing is sent anywhere by this demo.",
+      },
+    ],
+    a11y: [
+      "A <section> named by label. The button is a toggle (aria-pressed) named \"Start dictation\" or \"Stop dictation\".",
+      "Finished phrases are a polite live region; words still being recognised are hidden from screen readers, so nothing is read twice.",
+      "State changes (listening, a blocked microphone, no support) are announced; problems use an alert.",
+      "The equalizer is decoration on aria-hidden canvases. Under reduced motion it stops drifting but still shows your input level.",
+    ],
+    responsive: "Fills its container. The transcript scrolls once it passes 168px.",
+  },
+  {
     slug: "search-input",
     title: "Search input",
     group: "Forms",

@@ -77,6 +77,15 @@
       ]
     },
     {
+      "name": "dictation",
+      "category": "ui",
+      "client": true,
+      "internalDependencies": [],
+      "install": [
+        "lucide-react"
+      ]
+    },
+    {
       "name": "drawer",
       "category": "ui",
       "client": true,
@@ -113,6 +122,15 @@
       "client": true,
       "internalDependencies": [],
       "install": []
+    },
+    {
+      "name": "glow-prompt",
+      "category": "ui",
+      "client": true,
+      "internalDependencies": [],
+      "install": [
+        "lucide-react"
+      ]
     },
     {
       "name": "heigin-mark",

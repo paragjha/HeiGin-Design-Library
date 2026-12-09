@@ -241,6 +241,20 @@ interface ChangelogEntry {
 const CHANGELOG: ChangelogEntry[] = [
   {
     pkg: "ui.heigin.com",
+    version: "2026.12.09",
+    name: "glow-and-voice",
+    date: "Dec 9, 2026",
+    dateTime: "2026-12-09",
+    image: "ribbed-magenta",
+    preview: { src: "glow-prompt", alt: "The glow prompt component: a dark prompt bar with a rainbow pixel equalizer along its lower edge, an agent at work with a stop button", href: "/components/glow-prompt" },
+    improvements: [
+      "New component, Glow prompt: a dark prompt bar with a rainbow pixel equalizer glowing along its lower edge. It idles in a slow wave, jumps while you type and races while the agent works, when the send button turns into a stop button. Controls sit on the glow, and a hint strip tucks in underneath.",
+      "New component, Dictation, in the same style: press the microphone and the equalizer follows your voice while the words appear. Each finished phrase is handed to your app. It uses the browser's speech recognition and says plainly when it's unavailable, blocked or offline.",
+      "Both pause off screen and hold still under reduced motion. They ship in the next @heigin/ui release.",
+    ],
+  },
+  {
+    pkg: "ui.heigin.com",
     version: "2026.11.28",
     name: "five-more-motions",
     date: "Nov 28, 2026",
