@@ -1,0 +1,119 @@
+.card.card {
+  position: relative;
+  container-type: inline-size;
+  background: color-mix(in srgb, var(--hg-color-night) 93%, var(--hg-color-paper));
+  border-radius: calc(2 * var(--hg-radius-xl));
+  width: 100%;
+  box-shadow: 0 20px 48px var(--hg-color-backdrop);
+  color: var(--hg-color-muted);
+}
+.column {
+  width: min(340px, 100% - 48px);
+  margin: auto;
+  padding: clamp(32px, 7cqi, 68px) 0 76px;
+  overflow-wrap: anywhere;
+  letter-spacing: var(--hg-font-tracking-tight);
+}
+.column h2, .column h3, .column strong, .column a {
+  font: inherit;
+  color: var(--hg-color-ink);
+  font-weight: var(--hg-font-weight-medium);
+  margin: 0 0 8px;
+  text-decoration: none;
+}
+.column h2 { font-size: var(--hg-font-size-xl); }
+.column h3 { margin: 24px 0 6px; color: var(--hg-color-muted); font-size: var(--hg-font-size-sm); }
+.row, .column .project {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding-block: 3px;
+  align-items: baseline;
+  color: inherit;
+  font-weight: var(--hg-font-weight-regular);
+}
+.row > span + span { flex-shrink: 0; font-size: var(--hg-font-size-sm); }
+.column .project { align-items: center; padding-inline: 6px; margin: 0 -6px; border-radius: var(--hg-radius-sm); }
+.project > svg { flex-shrink: 0; }
+.project:is(:hover, :focus-visible) { background: var(--hg-color-border); }
+.column a:focus-visible { outline: 2px solid var(--hg-color-sky); }
+.links, .location { display: flex; flex-wrap: wrap; gap: 6px 16px; }
+.links a:hover { text-decoration: underline; }
+.location { margin-top: 18px; gap: 6px; align-items: center; font-size: var(--hg-font-size-xs); }
+.preview {
+  --edge: var(--hg-color-border);
+  display: none;
+  pointer-events: none;
+  position: absolute;
+  top: 48%;
+  right: calc(50% + 186px);
+  width: min(26cqi, 240px);
+  border: 1px solid var(--edge);
+  border-radius: var(--hg-radius-lg);
+  overflow: hidden;
+  background: var(--hg-color-night);
+  box-shadow: -5px -8px 0 -1px var(--hg-color-night), -5px -8px var(--edge),
+    -10px -16px 0 -1px var(--hg-color-night), -10px -16px var(--edge),
+    -15px -24px 0 -1px var(--hg-color-night), -15px -24px var(--edge),
+    -20px -32px 0 -1px var(--hg-color-night), -20px -32px var(--edge),
+    -25px -40px 0 -1px var(--hg-color-night), -25px -40px var(--edge);
+}
+.window { display: flex; align-items: center; padding: 6px; gap: 3px; font-size: var(--hg-font-size-2xs); }
+.window i { width: 5px; height: 5px; border-radius: 50%; background: var(--hg-color-orchid); }
+.window i:nth-child(2) { background: var(--hg-color-apricot); }
+.window i:nth-child(3) { background: var(--hg-color-channel-whatsapp); margin-right: 8px; }
+.preview img { display: block; width: 100%; aspect-ratio: 1.45; object-fit: cover; }
+.project:is(:hover, :focus-visible) .preview { display: block; }
+.flower {
+  max-width: 440px;
+  position: absolute;
+  right: -6%;
+  bottom: max(-20cqi, -234px);
+  width: 38%;
+  aspect-ratio: 1;
+  transform: rotate(-18deg) skewX(-10deg);
+  filter: drop-shadow(-5px 3px var(--hg-color-iris)) drop-shadow(-5px 3px var(--hg-color-info-ink));
+}
+.flower span {
+  position: absolute;
+  width: 21%;
+  height: 56%;
+  top: -6%;
+  left: 39.5%;
+  border-radius: 54% 52% 0 0;
+  background: linear-gradient(112deg, var(--hg-color-sky), var(--hg-color-info) 28%, var(--hg-color-info) 80%, var(--hg-color-iris));
+  transform-origin: center bottom;
+}
+.flower::after {
+  content: "";
+  position: absolute;
+  inset: 20%;
+  background: var(--hg-color-info);
+  border-radius: 50%;
+}
+@container (max-width: 680px) {
+  .preview { width: 140px; right: 10px; top: 12%; }
+  .flower { width: 40%; bottom: -26cqi; }
+  .column { padding-bottom: max(64px, 14cqi); }
+}
+@container (max-width: 350px) {
+  .row { flex-direction: column; gap: 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .preview { animation: cascade .4s var(--hg-motion-ease-emphasized); }
+  .flower { transition: transform .6s var(--hg-motion-ease-emphasized); }
+  .flower:hover, .card:focus-within .flower {
+    transform: rotate(28deg) skewX(-10deg);
+    animation: glitch .65s steps(4) 2;
+  }
+}
+@keyframes cascade {
+  from { opacity: 0; transform: translate(-45%, -40%) scale(.65); }
+}
+@keyframes glitch {
+  25%, 75% { filter: hue-rotate(140deg) drop-shadow(-14px 4px var(--hg-color-orchid)); }
+  50% {
+    filter: hue-rotate(260deg) drop-shadow(12px 0 var(--hg-color-apricot));
+    clip-path: polygon(0 0, 100% 0, 100% 9%, 0 9%, 0 12%, 100% 12%, 100% 23%, 0 23%, 0 25%, 100% 25%, 100% 42%, 0 42%, 0 45%, 100% 45%, 100% 100%, 0 100%);
+  }
+}

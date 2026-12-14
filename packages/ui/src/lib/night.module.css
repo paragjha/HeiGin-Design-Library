@@ -1,0 +1,19 @@
+/* Local inverse palette so embedded HeiGin controls work in either host theme. */
+.night {
+  color-scheme: dark;
+  --hg-color-ink: var(--hg-color-paper);
+  --hg-color-muted: color-mix(in srgb, var(--hg-color-paper) 68%, var(--hg-color-night));
+  --hg-color-surface: color-mix(in srgb, var(--hg-color-paper) 9%, var(--hg-color-night));
+  --hg-color-surface-hover: color-mix(in srgb, var(--hg-color-paper) 15%, var(--hg-color-night));
+  --hg-color-surface-active: var(--hg-color-border);
+  --hg-color-border: color-mix(in srgb, var(--hg-color-paper) 17%, var(--hg-color-night));
+  --hg-color-border-strong: color-mix(in srgb, var(--hg-color-paper) 45%, var(--hg-color-night));
+  --hg-color-accent: var(--hg-color-paper);
+  --hg-color-on-accent: var(--hg-color-night);
+  --hg-color-accent-hover: var(--hg-color-muted);
+  --hg-color-accent-soft-bg: var(--hg-color-surface-hover);
+  --hg-color-accent-soft-ink: var(--hg-color-paper);
+  --hg-color-info-ink: var(--hg-color-sky);
+  color: var(--hg-color-ink);
+  font: var(--hg-font-size-md)/var(--hg-font-leading-normal) var(--hg-font-family-sans);
+}

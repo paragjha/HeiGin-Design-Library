@@ -16,6 +16,10 @@ Rendering is **client** when the component ships `"use client"`, and **server** 
 
 | Component | Evidence | Build status | Rendering | Built on | Notes |
 | --- | --- | --- | --- | --- | --- |
+| OnboardingFlow | proposed | implemented | client | Button, Card, IconButton, Kbd, Badge | Guided setup with a dark split layout, a step indicator and a centred finish. |
+| PortfolioCard | proposed | implemented | client | Card | A compact profile with a work history, layered project previews and a dimensional flower. |
+| DottedChart | proposed | implemented | client | Card, VisuallyHidden | A halftone chart with an iridescent sweep across area, line, bar, pie and radar views. |
+| ImageUpload | proposed | implemented | client | Button, IconButton, Input, Card | A single-image dropzone that brings the photo into focus as the transfer progresses. |
 | Button | observed | implemented | client | native `<button>` | Variants primary/secondary/ghost/danger/link; sizes sm/md/lg; loading; touch sizing |
 | IconButton | inferred | implemented | client | Button | Label required |
 | Spinner | observed (`spin 1s`) | implemented | server | — | |

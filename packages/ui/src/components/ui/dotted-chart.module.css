@@ -1,0 +1,48 @@
+.chart.chart {
+  width: 100%;
+  background: var(--hg-color-night);
+  padding: 5% 6% 4%;
+  container-type: inline-size;
+}
+.plot { position: relative; cursor: crosshair; touch-action: pan-y; }
+.plot:focus-visible { outline: 2px solid var(--hg-color-sky); outline-offset: 6px; }
+.plot svg { display: block; width: 100%; height: clamp(180px, 42cqi, 360px); overflow: visible; }
+.glow { opacity: .38; filter: blur(7px); }
+.sweep { opacity: 0; }
+.tip {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  padding: 4px 10px;
+  color: var(--hg-color-night);
+  background: var(--hg-color-ink);
+  border-radius: var(--hg-radius-full);
+  font-variant-numeric: tabular-nums;
+}
+.axis {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  position: relative;
+  margin-top: 16px;
+  min-height: 18px;
+  color: var(--hg-color-muted);
+  font-size: var(--hg-font-size-xs);
+}
+.axis span[style] { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+.axis i { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 5px; }
+@media (prefers-reduced-motion: no-preference) {
+  .reveal { animation: reveal 1.35s ease-out both; }
+  .sweep { animation: sweep 1.35s ease-out; filter: blur(3px) brightness(1.7); }
+}
+@keyframes reveal {
+  from { clip-path: inset(-10% 100% -10% -10%); }
+  to { clip-path: inset(-10% -10% -10% -10%); }
+}
+@keyframes sweep {
+  from { clip-path: inset(-10% 100% -10% -12%); opacity: 1; }
+  to { clip-path: inset(-10% -10% -10% 98%); opacity: 1; }
+}

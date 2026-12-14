@@ -9,6 +9,7 @@ export * from "./components/ui/icon-button";
 
 // Form controls
 export * from "./components/ui/field";
+export * from "./components/ui/image-upload";
 export * from "./components/ui/input";
 export * from "./components/ui/textarea";
 export * from "./components/ui/glow-prompt";
@@ -23,6 +24,7 @@ export * from "./components/ui/switch";
 
 // Navigation
 export * from "./components/ui/breadcrumb";
+export * from "./components/ui/onboarding-flow";
 export * from "./components/ui/tabs";
 export * from "./components/ui/dropdown-menu";
 export * from "./components/ui/pagination";
@@ -32,6 +34,7 @@ export * from "./components/ui/section-index";
 export * from "./components/ui/avatar";
 export * from "./components/ui/badge";
 export * from "./components/ui/border-beam";
+export * from "./components/ui/portfolio-card";
 export * from "./components/ui/card";
 export * from "./components/ui/empty-state";
 export * from "./components/ui/kbd";
@@ -42,6 +45,7 @@ export * from "./components/ui/heigin-mark";
 export * from "./components/ui/type-motion";
 export * from "./components/ui/table";
 export * from "./components/ui/storage-scanner";
+export * from "./components/ui/dotted-chart";
 export * from "./components/ui/deploy-status-card";
 export * from "./components/ui/segmented-chart";
 export * from "./components/ui/workflow-canvas";

@@ -4,6 +4,13 @@ All notable changes to `@heigin/ui` are recorded here. This project follows [Sem
 
 ## Unreleased
 
+### Added — 2026-12-14
+
+- `OnboardingFlow` — Guided setup with a dark split layout, a step indicator and a centred finish. [Reference](https://vibrant.design/feed/4rv6iwf-supercmd-onboarding-flow)
+- `PortfolioCard` — A compact profile with a work history, layered project previews and a dimensional flower. [Reference](https://vibrant.design/feed/lb7h9oo-minimal-dark-portfolio-card)
+- `DottedChart` — A halftone chart with an iridescent sweep across area, line, bar, pie and radar views. [Reference](https://vibrant.design/feed/83g55ty-glowing-dotted-analytics-chart)
+- `ImageUpload` — A single-image dropzone that brings the photo into focus as the transfer progresses. [Reference](https://vibrant.design/feed/dgz0al6-image-upload-progress-animation)
+
 ### Added — 2026-12-09
 
 - `DeployStatusCard` in `@heigin/ui` (Data display): stacked dark terminal deployment status cards with a 2D canvas LED dot-matrix progress bar, monospace build logs, crimson failure state, depth-layered ancestor strips and a `Deployed` duration summary. Rebuilt from a vibrant.design reference with zero extra dependencies.

@@ -1,0 +1,63 @@
+.flow.flow {
+  position: relative;
+  container-type: inline-size;
+  width: 100%;
+  overflow: hidden;
+  border-radius: calc(2 * var(--hg-radius-lg));
+  background: radial-gradient(ellipse 52% 55% at 50% 0, var(--hg-color-border), transparent),
+    linear-gradient(var(--hg-color-surface), var(--hg-color-night) 65%);
+  box-shadow: 0 16px 44px var(--hg-color-backdrop);
+}
+.close { position: absolute; right: 12px; top: 12px; z-index: 1; }
+.layout {
+  box-sizing: border-box;
+  display: grid;
+  min-height: clamp(340px, 52cqi, 460px);
+  padding: 52px 7% 28px;
+  align-content: center;
+  align-items: center;
+  gap: 24px;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.copy, .art { min-width: 0; }
+.flow .copy h2 {
+  color: var(--hg-color-ink);
+  margin: 10px 0;
+  font-size: clamp(22px, 4cqi, 32px);
+  letter-spacing: -.04em;
+  font-weight: var(--hg-font-weight-semibold);
+  line-height: var(--hg-font-leading-tight);
+  outline: none;
+}
+.copy h2 > span:last-child { display: block; }
+.description { color: var(--hg-color-muted); max-width: 42ch; margin: 0 auto 20px; }
+.art { display: grid; justify-items: center; }
+.footer { display: flex; gap: 8px; align-items: center; padding: 12px; }
+.rail { display: flex; gap: 4px; flex: 1; margin-right: auto; max-width: 126px; }
+.rail span {
+  flex: 1;
+  height: 3px;
+  border-radius: var(--hg-radius-full);
+  background: var(--hg-color-border);
+  transition: flex .3s, background .3s;
+}
+.rail [data-active="true"] { flex: 2.5; background: var(--hg-color-ink); box-shadow: 0 0 8px var(--hg-color-muted); }
+@container (min-width: 530px) {
+  .layout[data-split="true"] {
+    grid-template-columns: 1fr 1.25fr;
+    text-align: left;
+    gap: 7%;
+  }
+  .layout[data-split="true"] .description { margin-inline: 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .art, .body, .copy h2 > span:last-child { animation: arrive .42s var(--hg-motion-ease-emphasized) both; }
+  .art { animation-delay: 70ms; }
+}
+@keyframes arrive {
+  from { opacity: 0; transform: translateY(12px) scale(.98); filter: blur(5px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rail span { transition: none; }
+}
