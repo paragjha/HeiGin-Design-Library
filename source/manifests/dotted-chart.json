@@ -1,0 +1,39 @@
+{
+  "name": "dotted-chart",
+  "category": "ui",
+  "entry": "components/ui/dotted-chart.tsx",
+  "description": "Iridescent halftone chart with a luminous entrance sweep and keyboard data inspection.",
+  "exports": [
+    "DottedChart"
+  ],
+  "types": [
+    "DottedChartPoint",
+    "DottedChartProps",
+    "DottedChartVariant"
+  ],
+  "client": true,
+  "files": [
+    "packages/ui/src/components/ui/card.module.css",
+    "packages/ui/src/components/ui/card.tsx",
+    "packages/ui/src/components/ui/dotted-chart.module.css",
+    "packages/ui/src/components/ui/dotted-chart.tsx",
+    "packages/ui/src/components/ui/visually-hidden.tsx",
+    "packages/ui/src/lib/cn.ts",
+    "packages/ui/src/lib/night.module.css"
+  ],
+  "styles": [
+    "packages/ui/src/styles/tokens.css"
+  ],
+  "internalDependencies": [
+    "card",
+    "visually-hidden"
+  ],
+  "npmDependencies": {
+    "react": ">=18.2.0"
+  },
+  "peerDependencies": {
+    "react": ">=18.2.0"
+  },
+  "install": [],
+  "copyCommand": "node scripts/copy-component.mjs dotted-chart --dest <your-app>/components/heigin"
+}

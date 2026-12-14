@@ -102,6 +102,16 @@
       ]
     },
     {
+      "name": "dotted-chart",
+      "category": "ui",
+      "client": true,
+      "internalDependencies": [
+        "card",
+        "visually-hidden"
+      ],
+      "install": []
+    },
+    {
       "name": "drawer",
       "category": "ui",
       "client": true,
@@ -166,6 +176,22 @@
       "install": []
     },
     {
+      "name": "image-upload",
+      "category": "ui",
+      "client": true,
+      "internalDependencies": [
+        "button",
+        "card",
+        "field",
+        "icon-button",
+        "input",
+        "spinner"
+      ],
+      "install": [
+        "lucide-react"
+      ]
+    },
+    {
       "name": "input",
       "category": "ui",
       "client": true,
@@ -203,6 +229,23 @@
       "install": []
     },
     {
+      "name": "onboarding-flow",
+      "category": "ui",
+      "client": true,
+      "internalDependencies": [
+        "badge",
+        "button",
+        "card",
+        "icon-button",
+        "kbd",
+        "spinner",
+        "visually-hidden"
+      ],
+      "install": [
+        "lucide-react"
+      ]
+    },
+    {
       "name": "pagination",
       "category": "ui",
       "client": true,
@@ -222,6 +265,17 @@
       "internalDependencies": [],
       "install": [
         "@base-ui/react"
+      ]
+    },
+    {
+      "name": "portfolio-card",
+      "category": "ui",
+      "client": true,
+      "internalDependencies": [
+        "card"
+      ],
+      "install": [
+        "lucide-react"
       ]
     },
     {

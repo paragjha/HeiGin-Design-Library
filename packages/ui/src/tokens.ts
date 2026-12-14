@@ -3,6 +3,12 @@
 /** Raw token values. */
 export const tokens = {
   "color": {
+    "night": "#0d0d10",
+    "paper": "#fafafa",
+    "sky": "#81e6ff",
+    "iris": "#7865ff",
+    "orchid": "#ff70cc",
+    "apricot": "#ffac68",
     "bg": "#fcfcfc",
     "sidebar": "#f7f7f7",
     "surface": "#ffffff",
@@ -169,6 +175,12 @@ export const tokens = {
 /** CSS custom property references, e.g. vars.color.ink === "var(--hg-color-ink)". */
 export const vars = {
   "color": {
+    "night": "var(--hg-color-night)",
+    "paper": "var(--hg-color-paper)",
+    "sky": "var(--hg-color-sky)",
+    "iris": "var(--hg-color-iris)",
+    "orchid": "var(--hg-color-orchid)",
+    "apricot": "var(--hg-color-apricot)",
     "bg": "var(--hg-color-bg)",
     "sidebar": "var(--hg-color-sidebar)",
     "surface": "var(--hg-color-surface)",
@@ -337,6 +349,30 @@ export interface TokenMeta { evidence: TokenEvidence; live?: string; description
 
 /** Provenance for every token, keyed by dotted path. */
 export const tokenMeta: Record<string, TokenMeta> = {
+  "color.night": {
+    "evidence": "proposed",
+    "description": "Fixed contrast for dark artwork panels in either host theme."
+  },
+  "color.paper": {
+    "evidence": "proposed",
+    "description": "Fixed contrast for dark artwork panels in either host theme."
+  },
+  "color.sky": {
+    "evidence": "proposed",
+    "description": "Spectral highlight for halftone charts and portfolio artwork."
+  },
+  "color.iris": {
+    "evidence": "proposed",
+    "description": "Spectral highlight for halftone charts and portfolio artwork."
+  },
+  "color.orchid": {
+    "evidence": "proposed",
+    "description": "Spectral highlight for halftone charts and portfolio artwork."
+  },
+  "color.apricot": {
+    "evidence": "proposed",
+    "description": "Spectral highlight for halftone charts and portfolio artwork."
+  },
   "color.bg": {
     "evidence": "observed",
     "live": "--color-bg",

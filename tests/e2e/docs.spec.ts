@@ -310,6 +310,40 @@ test("visual reference screenshots (desktop)", async ({ page }) => {
   }
 });
 
+test("walk through setup and inspect portfolio, chart and upload previews", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  const errors: string[] = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  await page.goto("/components/onboarding-flow");
+  const flow = page.getByRole("region", { name: "Onboarding" });
+  await flow.getByRole("textbox").fill("Noor");
+  await flow.getByRole("textbox").press("Enter");
+  await flow.getByRole("button", { name: "Accept suggestion" }).click();
+  for (let i = 0; i < 5; i++) await flow.getByRole("button", { name: "Continue" }).click();
+  await expect(flow.getByRole("heading")).toContainText("Noor");
+  await flow.getByRole("button", { name: "Get started" }).click();
+  await expect(page.getByRole("button", { name: "Replay setup" })).toBeVisible();
+
+  await page.goto("/components/portfolio-card");
+  const orbit = page.getByRole("link", { name: "Orbit Photo gallery" });
+  await orbit.focus();
+  await expect(orbit.locator("img")).toBeVisible();
+
+  await page.goto("/components/dotted-chart");
+  const chart = page.getByRole("slider");
+  await chart.press("End");
+  await expect(chart).toHaveAttribute("aria-valuetext", /93 replies/);
+  await page.getByRole("tab", { name: /pie/i }).click();
+  await expect(chart).toHaveAccessibleName("Replies by channel");
+
+  await page.goto("/components/image-upload");
+  await page.getByRole("button", { name: "Try sample image" }).click();
+  await expect(page.getByRole("progressbar", { name: "Image upload" })).toBeVisible();
+  await page.getByRole("button", { name: "Cancel upload" }).click();
+  await expect(page.getByRole("button", { name: "Try sample image" })).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
 test("View on GitHub stays in the top bar and links to the repository", async ({ page }) => {
   for (const route of ["/", "/components/button"]) {
     await page.goto(route);

@@ -755,6 +755,46 @@
     ],
     "extends": []
   },
+  "DottedChart": {
+    "description": "Iridescent halftone chart with a luminous entrance sweep and keyboard data inspection.",
+    "props": [
+      {
+        "name": "data",
+        "type": "DottedChartPoint[]",
+        "required": true,
+        "defaultValue": null,
+        "description": "Ordered, non-negative observations. Radar needs at least three."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": true,
+        "defaultValue": null,
+        "description": "Accessible metric name."
+      },
+      {
+        "name": "formatValue",
+        "type": "((value: number) => string)",
+        "required": false,
+        "defaultValue": null,
+        "description": "Formats the selected observation."
+      },
+      {
+        "name": "variant",
+        "type": "\"area\" | \"line\" | \"bar\" | \"pie\" | \"radar\"",
+        "required": false,
+        "defaultValue": "area",
+        "description": "Visual encoding. Defaults to area."
+      }
+    ],
+    "extends": [
+      "AriaAttributes",
+      "Attributes",
+      "DOMAttributes",
+      "HTMLAttributes",
+      "RefAttributes"
+    ]
+  },
   "Drawer": {
     "description": "Root of a drawer (a dialog that slides in from an edge). Accepts `open` / `onOpenChange`.",
     "props": [],
@@ -1371,6 +1411,46 @@
       "RefAttributes"
     ]
   },
+  "ImageUpload": {
+    "description": "Single-image dropzone that reveals a colour preview through progressively finer halftone passes.",
+    "props": [
+      {
+        "name": "upload",
+        "type": "(file: File, options: { signal: AbortSignal; onProgress: (fraction: number) => void; }) => Promise<void>",
+        "required": true,
+        "defaultValue": null,
+        "description": "Report fractions from 0 to 1. Resolve on success, reject on failure and honour the abort signal."
+      },
+      {
+        "name": "maxBytes",
+        "type": "number",
+        "required": false,
+        "defaultValue": "25000000",
+        "description": "Maximum file size in bytes. Defaults to 25 MB."
+      },
+      {
+        "name": "onRemove",
+        "type": "((file: File) => void)",
+        "required": false,
+        "defaultValue": null,
+        "description": "Called when the user clears the current image."
+      },
+      {
+        "name": "sample",
+        "type": "File",
+        "required": false,
+        "defaultValue": null,
+        "description": "Optional example image offered alongside the file chooser."
+      }
+    ],
+    "extends": [
+      "AriaAttributes",
+      "Attributes",
+      "DOMAttributes",
+      "HTMLAttributes",
+      "RefAttributes"
+    ]
+  },
   "Input": {
     "description": "Single-line text input. Inherits id, description and error wiring from a surrounding `Field`.",
     "props": [
@@ -1480,6 +1560,53 @@
       "DOMAttributes",
       "HTMLAttributes",
       "InputHTMLAttributes"
+    ]
+  },
+  "OnboardingFlow": {
+    "description": "Dark, keyboard-navigable setup sequence with split or centred screens and a progress rail.",
+    "props": [
+      {
+        "name": "onFinish",
+        "type": "() => void",
+        "required": true,
+        "defaultValue": null,
+        "description": "Called when the user finishes the last screen."
+      },
+      {
+        "name": "steps",
+        "type": "OnboardingStep[]",
+        "required": true,
+        "defaultValue": null,
+        "description": "Screens in order. Omit artwork to centre the screen. Keep form values in the parent."
+      },
+      {
+        "name": "finishLabel",
+        "type": "string",
+        "required": false,
+        "defaultValue": "Get started",
+        "description": "Last action label. Defaults to Get started."
+      },
+      {
+        "name": "onDismiss",
+        "type": "(() => void)",
+        "required": false,
+        "defaultValue": null,
+        "description": "Show a dismiss control and handle Escape when provided."
+      },
+      {
+        "name": "onStepChange",
+        "type": "((index: number) => void)",
+        "required": false,
+        "defaultValue": null,
+        "description": "Receives the new zero-based position on forward and backward navigation."
+      }
+    ],
+    "extends": [
+      "AriaAttributes",
+      "Attributes",
+      "DOMAttributes",
+      "HTMLAttributes",
+      "RefAttributes"
     ]
   },
   "Pagination": {
@@ -1606,6 +1733,60 @@
       "DOMAttributes",
       "HTMLAttributes",
       "PopoverPopupProps",
+      "RefAttributes"
+    ]
+  },
+  "PortfolioCard": {
+    "description": "Compact portfolio with cascading project windows and a dimensional, colour-shifting rosette.",
+    "props": [
+      {
+        "name": "bio",
+        "type": "ReactNode",
+        "required": true,
+        "defaultValue": null,
+        "description": "Short introduction, optionally including inline links."
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "required": true,
+        "defaultValue": null,
+        "description": "Display name at the top of the profile."
+      },
+      {
+        "name": "projects",
+        "type": "PortfolioProject[]",
+        "required": true,
+        "defaultValue": null,
+        "description": "Linked projects with decorative preview images."
+      },
+      {
+        "name": "links",
+        "type": "{ label: string; href: string; }[]",
+        "required": false,
+        "defaultValue": null,
+        "description": "Contact or social links."
+      },
+      {
+        "name": "location",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": "Place or local time shown in the footer."
+      },
+      {
+        "name": "work",
+        "type": "{ company: string; role: string; dates: string; }[]",
+        "required": false,
+        "defaultValue": null,
+        "description": "Roles in display order."
+      }
+    ],
+    "extends": [
+      "AriaAttributes",
+      "Attributes",
+      "DOMAttributes",
+      "HTMLAttributes",
       "RefAttributes"
     ]
   },

@@ -3,6 +3,12 @@
    Usage: @import "tailwindcss"; @import "@heigin/ui/tokens.css"; @import "@heigin/ui/tailwind.css"; */
 @theme inline {
   --spacing: 4px;
+  --color-night: var(--hg-color-night);
+  --color-paper: var(--hg-color-paper);
+  --color-sky: var(--hg-color-sky);
+  --color-iris: var(--hg-color-iris);
+  --color-orchid: var(--hg-color-orchid);
+  --color-apricot: var(--hg-color-apricot);
   --color-bg: var(--hg-color-bg);
   --color-sidebar: var(--hg-color-sidebar);
   --color-surface: var(--hg-color-surface);

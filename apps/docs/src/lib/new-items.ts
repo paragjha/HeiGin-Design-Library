@@ -46,6 +46,10 @@ export const NEW_SINCE: Record<string, string> = {
   "/templates/hero-finance": "2026-12-09",
   "/templates/hero-workflow": "2026-12-09",
   "/templates/hero-voice": "2026-12-09",
+  "/components/onboarding-flow": "2026-12-14",
+  "/components/portfolio-card": "2026-12-14",
+  "/components/dotted-chart": "2026-12-14",
+  "/components/image-upload": "2026-12-14",
 };
 
 export function isNewPath(path: string, now: Date = new Date()): boolean {

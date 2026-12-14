@@ -1,0 +1,39 @@
+{
+  "name": "portfolio-card",
+  "category": "ui",
+  "entry": "components/ui/portfolio-card.tsx",
+  "description": "Compact portfolio with cascading project windows and a dimensional, colour-shifting rosette.",
+  "exports": [
+    "PortfolioCard"
+  ],
+  "types": [
+    "PortfolioCardProps",
+    "PortfolioProject"
+  ],
+  "client": true,
+  "files": [
+    "packages/ui/src/components/ui/card.module.css",
+    "packages/ui/src/components/ui/card.tsx",
+    "packages/ui/src/components/ui/portfolio-card.module.css",
+    "packages/ui/src/components/ui/portfolio-card.tsx",
+    "packages/ui/src/lib/cn.ts",
+    "packages/ui/src/lib/night.module.css"
+  ],
+  "styles": [
+    "packages/ui/src/styles/tokens.css"
+  ],
+  "internalDependencies": [
+    "card"
+  ],
+  "npmDependencies": {
+    "lucide-react": "^1.55.0",
+    "react": ">=18.2.0"
+  },
+  "peerDependencies": {
+    "react": ">=18.2.0"
+  },
+  "install": [
+    "lucide-react"
+  ],
+  "copyCommand": "node scripts/copy-component.mjs portfolio-card --dest <your-app>/components/heigin"
+}

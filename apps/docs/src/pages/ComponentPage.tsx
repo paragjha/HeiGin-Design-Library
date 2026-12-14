@@ -122,7 +122,11 @@ export function ComponentPage({ doc }: { doc: ComponentDocEntry }) {
         <div className="meta-row">
           <EvidenceBadge evidence={doc.evidence} />
           {manifest && (manifest.client ? <Badge tone="outline">Client Component</Badge> : <Badge tone="outline">Server-safe</Badge>)}
-          {manifest && manifest.internalDependencies.length > 0 && <Badge tone="outline">Depends on: {manifest.internalDependencies.join(", ")}</Badge>}
+          {manifest && manifest.internalDependencies.length > 0 && (
+            <Badge tone="outline" style={{ maxWidth: "100%", whiteSpace: "normal", height: "auto", minHeight: 20, lineHeight: 1.5 }}>
+              Depends on: {manifest.internalDependencies.join(", ")}
+            </Badge>
+          )}
         </div>
         <p className="muted small evidence-note">
           <strong>Evidence:</strong> {doc.evidenceNote}
