@@ -1,14 +1,16 @@
 .chart.chart {
   width: 100%;
-  background: var(--hg-color-night);
-  padding: 5% 6% 4%;
+  background: rgb(from var(--hg-color-night) 0 0 0);
+  padding: 6% 5.5% 3%;
+  border-radius: var(--hg-radius-xl);
+  box-shadow: 0 14px 40px var(--hg-color-backdrop);
   container-type: inline-size;
 }
 .plot { position: relative; cursor: crosshair; touch-action: pan-y; }
 .plot:focus-visible { outline: 2px solid var(--hg-color-sky); outline-offset: 6px; }
 .plot svg { display: block; width: 100%; height: clamp(180px, 42cqi, 360px); overflow: visible; }
-.glow { opacity: .38; filter: blur(7px); }
-.sweep { opacity: 0; }
+.glow { opacity: .65; filter: blur(5px) saturate(1.35); }
+.sweep, .flash { opacity: 0; }
 .tip {
   position: absolute;
   top: 0;
@@ -34,15 +36,23 @@
 }
 .axis span[style] { position: absolute; transform: translateX(-50%); white-space: nowrap; }
 .axis i { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 5px; }
+@container (max-width: 390px) {
+  .axis { font-size: 9px; }
+}
 @media (prefers-reduced-motion: no-preference) {
-  .reveal { animation: reveal 1.35s ease-out both; }
-  .sweep { animation: sweep 1.35s ease-out; filter: blur(3px) brightness(1.7); }
+  .reveal { animation: reveal 1.65s cubic-bezier(.35,0,.65,1) both; }
+  .front { animation: travel 1.65s cubic-bezier(.35,0,.65,1) both; }
+  .sweep { animation: fade 1.65s both; }
+  .flash { animation: fade 1.45s both; filter: brightness(1.45); }
+  .bars { transform-origin: center bottom; animation: rise 1.2s ease-out both; }
+  .pie, .radar { transform-origin: center; animation: expand 1.1s var(--hg-motion-ease-emphasized) both; }
+  .pie { animation-name: spin; }
+  .slice { animation: closeHole 1.25s var(--hg-motion-ease-emphasized); }
 }
-@keyframes reveal {
-  from { clip-path: inset(-10% 100% -10% -10%); }
-  to { clip-path: inset(-10% -10% -10% -10%); }
-}
-@keyframes sweep {
-  from { clip-path: inset(-10% 100% -10% -12%); opacity: 1; }
-  to { clip-path: inset(-10% -10% -10% 98%); opacity: 1; }
-}
+@keyframes reveal { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 -28% 0 0); } }
+@keyframes travel { from { transform: translateX(-246px); } to { transform: translateX(676px); } }
+@keyframes fade { 0%, 76% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes rise { from { transform: scaleY(0); } }
+@keyframes expand { from { transform: scale(.02); filter: brightness(5) blur(2px); } }
+@keyframes closeHole { from { r: 124px; stroke-width: 0; } 55% { r: 97px; stroke-width: 78px; } to { r: 68px; stroke-width: 136px; } }
+@keyframes spin { from { transform: rotate(-100deg) scale(.2); } }

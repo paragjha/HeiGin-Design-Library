@@ -553,7 +553,7 @@ export const componentDocs: ComponentDocEntry[] = [
     states: ["welcome", "step", "disabled", "complete"],
     examples: [{ file: "demo", title: "Set up HeiGin", description: "Welcome, write and refine a reply, check privacy settings, choose a view, then finish." }],
     a11y: ["Back and Continue preserve the example’s settings. Enter advances from the name field. Escape closes the demo.", "Respects reduced motion preferences."],
-    responsive: "The two panels stack below 530px.",
+    responsive: "The two panels stack below 590px.",
   },
   {
     slug: "tabs",
@@ -1030,7 +1030,7 @@ export const componentDocs: ComponentDocEntry[] = [
     evidence: "proposed",
     evidenceNote: "Inspired by Matt’s dotted analytics chart on Vibrant Design. This interaction is new to HeiGin UI.",
     states: ["area", "line", "bar", "pie", "radar", "inspect", "empty"],
-    examples: [{ file: "demo", title: "Workspace activity", description: "Switch views to replay the sweep. Move across the plot to inspect the values." }],
+    examples: [{ file: "demo", title: "Workspace activity", description: "Switch views or replay the sweep. Move across the plot to inspect the values." }],
     a11y: ["Use the arrow keys to inspect values or Home and End to jump to either edge. A text equivalent follows the plot.", "Respects reduced motion preferences."],
     responsive: "The plot scales to its container and the legend wraps.",
   },

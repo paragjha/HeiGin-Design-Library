@@ -3,17 +3,18 @@
   container-type: inline-size;
   width: 100%;
   overflow: hidden;
-  border-radius: calc(2 * var(--hg-radius-lg));
-  background: radial-gradient(ellipse 52% 55% at 50% 0, var(--hg-color-border), transparent),
-    linear-gradient(var(--hg-color-surface), var(--hg-color-night) 65%);
-  box-shadow: 0 16px 44px var(--hg-color-backdrop);
+  border-radius: calc(var(--hg-radius-xl) + 2px);
+  background:
+    radial-gradient(ellipse 28% 45% at 50% -3%, var(--hg-color-border), transparent 95%),
+    linear-gradient(color-mix(in srgb, var(--hg-color-ink) 7%, var(--hg-color-night)), var(--hg-color-night) 58%);
+  box-shadow: 0 18px 42px var(--hg-color-backdrop), 0 4px 10px var(--hg-color-backdrop);
 }
-.close { position: absolute; right: 12px; top: 12px; z-index: 1; }
+.flow .close { position: absolute; right: 9px; top: 9px; z-index: 1; border-radius: 50%; border: none; }
 .layout {
   box-sizing: border-box;
   display: grid;
-  min-height: clamp(340px, 52cqi, 460px);
-  padding: 52px 7% 28px;
+  min-height: max(320px, calc(63cqi - 56px));
+  padding: 50px 6.5% 12px;
   align-content: center;
   align-items: center;
   gap: 24px;
@@ -24,17 +25,35 @@
 .flow .copy h2 {
   color: var(--hg-color-ink);
   margin: 10px 0;
-  font-size: clamp(22px, 4cqi, 32px);
-  letter-spacing: -.04em;
+  font-size: clamp(22px, 3.15cqi, 32px);
+  letter-spacing: -.038em;
   font-weight: var(--hg-font-weight-semibold);
   line-height: var(--hg-font-leading-tight);
   outline: none;
 }
 .copy h2 > span:last-child { display: block; }
-.description { color: var(--hg-color-muted); max-width: 42ch; margin: 0 auto 20px; }
+.description { color: var(--hg-color-muted); max-width: 44ch; margin: 0 auto 18px; font-size: clamp(12px, 1.4cqi, 15px); }
 .art { display: grid; justify-items: center; }
+.layout:not([data-layout="right"]) .art { grid-row: 1; }
+.layout[data-layout="top"] { gap: 12px; }
+.layout[data-layout="left"] h2 { font-size: clamp(20px, 2.5cqi, 26px); margin: 0 0 6px; }
+.layout[data-layout="left"] .copy { text-align: left; }
+.layout[data-layout="left"] input {
+  background: linear-gradient(120deg, color-mix(in srgb, var(--hg-color-apricot) 10%, var(--hg-color-surface)), var(--hg-color-surface));
+  border-color: color-mix(in srgb, var(--hg-color-apricot) 56%, transparent);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--hg-color-apricot) 10%, transparent);
+}
+.layout[data-layout="left"] input:focus-visible { outline: 2px solid var(--hg-color-apricot); }
 .footer { display: flex; gap: 8px; align-items: center; padding: 12px; }
-.rail { display: flex; gap: 4px; flex: 1; margin-right: auto; max-width: 126px; }
+.spacer { width: var(--hg-control-height-sm); }
+.footer .next {
+  border-radius: var(--hg-radius-lg);
+  font-size: var(--hg-font-size-xs);
+  padding: 0 8px 0 12px;
+  background: linear-gradient(var(--hg-color-border), var(--hg-color-surface));
+  box-shadow: inset 0 1px var(--hg-color-border), var(--hg-shadow-card);
+}
+.rail { display: flex; gap: 5px; flex: 1; margin-right: auto; max-width: 135px; }
 .rail span {
   flex: 1;
   height: 3px;
@@ -43,16 +62,15 @@
   transition: flex .3s, background .3s;
 }
 .rail [data-active="true"] { flex: 2.5; background: var(--hg-color-ink); box-shadow: 0 0 8px var(--hg-color-muted); }
-@container (min-width: 530px) {
-  .layout[data-split="true"] {
-    grid-template-columns: 1fr 1.25fr;
-    text-align: left;
-    gap: 7%;
-  }
-  .layout[data-split="true"] .description { margin-inline: 0; }
+@container (min-width: 590px) {
+  .layout { padding-block: 22px; }
+  .layout[data-layout="right"] { grid-template-columns: 39% 54%; text-align: left; gap: 7%; }
+  .layout[data-layout="left"] { grid-template-columns: 47% 37%; gap: 9%; }
+  .layout[data-layout="left"] .description { font-size: clamp(11px,1.23cqi,14px); }
+  .layout[data-layout="right"] .description { margin: 0; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .art, .body, .copy h2 > span:last-child { animation: arrive .42s var(--hg-motion-ease-emphasized) both; }
+  .art, .body, .copy h2 > span:last-child { animation: arrive .45s var(--hg-motion-ease-emphasized) both; }
   .art { animation-delay: 70ms; }
 }
 @keyframes arrive {

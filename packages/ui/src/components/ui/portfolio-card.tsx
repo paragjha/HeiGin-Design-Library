@@ -29,6 +29,20 @@ export interface PortfolioCardProps extends React.HTMLAttributes<HTMLDivElement>
   location?: string;
 }
 
+// A shallow scallop with rounded crests and narrow valleys. All glitch bands share the silhouette.
+const petals = "polygon(" + Array.from({ length: 360 }, (_, degree) => {
+  const angle = degree * Math.PI / 180;
+  const radius = 39 + 11 * Math.abs(Math.sin(angle * 7));
+  return (50 + radius * Math.cos(angle)).toFixed(2) + "% " + (50 + radius * Math.sin(angle)).toFixed(2) + "%";
+}).join(",") + ")";
+
+function trackPreview(event: React.PointerEvent<HTMLAnchorElement>) {
+  const link = event.currentTarget;
+  const bounds = link.getBoundingClientRect();
+  link.style.setProperty("--dx", (event.clientX - bounds.left - bounds.width * .7) * .22 + "px");
+  link.style.setProperty("--dy", link.offsetTop - (link.offsetParent?.clientHeight ?? 0) / 2 + event.clientY - bounds.top + "px");
+}
+
 /** Compact portfolio with cascading project windows and a dimensional, colour-shifting rosette. */
 export const PortfolioCard = React.forwardRef<HTMLDivElement, PortfolioCardProps>(function PortfolioCard(
   { name, bio, work, projects, links, location, className, ...props }, ref,
@@ -51,12 +65,16 @@ export const PortfolioCard = React.forwardRef<HTMLDivElement, PortfolioCardProps
         </>}
         {!!projects.length && <h3>Projects</h3>}
         {projects.map(({ name, href, description, image }) => (
-          <a className={styles.project} href={href} key={href}>
+          <a className={styles.project} href={href} key={href} onPointerMove={trackPreview}>
             <span><strong>{name}</strong> {description}</span>
             <ArrowUpRight size={14} aria-hidden="true" />
             <span className={styles.preview} aria-hidden="true">
-              <span className={styles.window}><i /><i /><i />{name}</span>
-              <img src={image} alt="" loading="lazy" />
+              {Array.from({ length: 12 }, (_, j) => (
+                <span className={styles.frame} key={j} style={{ "--depth": 11 - j } as React.CSSProperties}>
+                  <span className={styles.window}><i /><i /><i />{name}</span>
+                  {j === 11 && <img src={image} alt="" loading="lazy" />}
+                </span>
+              ))}
             </span>
           </a>
         ))}
@@ -69,9 +87,11 @@ export const PortfolioCard = React.forwardRef<HTMLDivElement, PortfolioCardProps
         {location && <div className={styles.location}><Clock3 size={13} aria-hidden="true" />{location}</div>}
       </div>
       <div className={styles.flower} aria-hidden="true">
-        {Array.from({ length: 14 }, (_, i) => (
-          <span key={i} style={{ transform: "rotate(" + i * 360 / 14 + "deg)" }} />
-        ))}
+        <div className={styles.bloom} style={{ clipPath: petals }}>
+          {Array.from({ length: 22 }, (_, i) => (
+            <span key={i} style={{ animationDelay: -i * .137 + "s" }} />
+          ))}
+        </div>
       </div>
     </Card>
   );

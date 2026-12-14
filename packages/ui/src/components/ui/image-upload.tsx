@@ -53,8 +53,12 @@ function dither(image: HTMLImageElement, columns: number, mono: boolean) {
   return canvas;
 }
 
-function Preview({ file, progress, onError }: { file: File; progress: number; onError: () => void }) {
+function Preview({ file, progress, onError, onSize }: {
+  file: File; progress: number; onError: () => void; onSize: (size: string) => void;
+}) {
   const [src, setSrc] = React.useState("");
+  const medium = React.useRef<HTMLCanvasElement>(null);
+  const passClip = (i: number) => "inset(" + Math.min(100, Math.max(0, (progress * 3 - i) * 100)) + "% 0 0)";
   const coarse = React.useRef<HTMLCanvasElement>(null);
   const fine = React.useRef<HTMLCanvasElement>(null);
   React.useEffect(() => {
@@ -66,14 +70,17 @@ function Preview({ file, progress, onError }: { file: File; progress: number; on
   return (
     <div className={styles.preview}>
       {src && <img alt="" src={src} onError={onError} onLoad={({ currentTarget }) => {
-        for (const canvas of [coarse.current, fine.current]) {
+        onSize(currentTarget.naturalWidth + " × " + currentTarget.naturalHeight);
+        for (const canvas of [coarse.current, medium.current, fine.current]) {
           if (!canvas) continue;
-          const pass = dither(currentTarget, canvas.width, canvas === coarse.current);
+          const pass = dither(currentTarget, canvas.width, canvas !== fine.current);
           if (pass) canvas.getContext("2d")?.drawImage(pass, 0, 0);
         }
       }} />}
-      <canvas ref={fine} width="144" height="90" style={{ clipPath: "inset(" + Math.max(0, progress * 200 - 100) + "% 0 0)" }} />
-      <canvas ref={coarse} width="64" height="40" style={{ clipPath: "inset(" + Math.min(100, progress * 200) + "% 0 0)" }} />
+      <canvas ref={fine} width="200" height="125" style={{ clipPath: passClip(2) }} />
+      <canvas ref={medium} width="96" height="60" style={{ clipPath: passClip(1) }} />
+      <canvas ref={coarse} width="48" height="30" style={{ clipPath: passClip(0) }} />
+      {progress < 1 && <span className={styles.scan} style={{ top: progress * 300 % 100 + "%" }} />}
     </div>
   );
 }
@@ -84,8 +91,10 @@ export const ImageUpload = React.forwardRef<HTMLDivElement, ImageUploadProps>(fu
 ) {
   const input = React.useRef<HTMLInputElement>(null);
   const action = React.useRef<HTMLButtonElement>(null);
+  const preview = React.useRef<HTMLDivElement>(null);
   const request = React.useRef<AbortController | null>(null);
   const [file, setFile] = React.useState<File>();
+  const [size, setSize] = React.useState("");
   const [rate, setRate] = React.useState(0);
   const [progress, setProgress] = React.useState(0);
   const [error, setError] = React.useState("");
@@ -105,6 +114,22 @@ export const ImageUpload = React.forwardRef<HTMLDivElement, ImageUploadProps>(fu
     setFile(undefined);
   }
 
+  async function remove(image: File) {
+    const controller = request.current;
+    if (controller?.signal.aborted) return;
+    controller?.abort();
+    onRemove?.(image);
+    const layers = preview.current?.querySelectorAll("canvas");
+    if (done && layers?.length && layers[0]?.animate && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const passes = Array.from(layers, (canvas, i) => canvas.animate(
+        [{ clipPath: "inset(100% 0 0)" }, { clipPath: "inset(0% 0 0)" }],
+        { duration: 165, delay: i * 90, fill: "forwards" },
+      ));
+      await Promise.allSettled(passes.map((pass) => pass.finished));
+    }
+    if (controller === request.current) setFile(undefined);
+  }
+
   async function start(files: FileList | File[] | null) {
     setDragging(false);
     const image = files?.[0];
@@ -119,6 +144,7 @@ export const ImageUpload = React.forwardRef<HTMLDivElement, ImageUploadProps>(fu
     setComplete(false);
     setProgress(0);
     setRate(0);
+    setSize("");
     const started = performance.now();
     setFile(image);
     try {
@@ -159,26 +185,24 @@ export const ImageUpload = React.forwardRef<HTMLDivElement, ImageUploadProps>(fu
             <strong>{dragging ? "Drop to upload" : "Drop an image to upload"}</strong>
             <span id={hint}>or <Button variant="link" onClick={() => input.current?.click()}>browse</Button>
               {" · JPG, PNG or WebP, up to " + bytes(maxBytes)}</span>
-            {sample && <Button variant="secondary" size="sm" onClick={() => void start([sample])}>Try sample image</Button>}
+            {sample && <Button className={styles.sample} variant="secondary" size="sm" onClick={() => void start([sample])}>Try sample image</Button>}
           </div>
         </div>
       ) : (
         <>
-          <Preview file={file} progress={done ? 1 : progress} onError={() => fail("This image could not be decoded.")} />
-          <div className={styles.details}>
+          <div ref={preview}>
+            <Preview file={file} onSize={setSize} progress={done ? 1 : progress} onError={() => fail("This image could not be decoded.")} />
+          </div>
+          <div className={styles.details} data-done={done}>
             <strong>{file.name}</strong>
             {!done && rate > 0 && <span className={styles.rate}>
               {bytes(rate)}/s · {Math.ceil((1 - progress) * file.size / rate)}s left
             </span>}
-            <IconButton ref={action} size="sm" label={done ? "Remove image" : "Cancel upload"} icon={<X />}
-              onClick={() => {
-                request.current?.abort();
-                setFile(undefined);
-                onRemove?.(file);
-              }} />
+            <IconButton className={styles.remove} ref={action} size="sm" label={done ? "Remove image" : "Cancel upload"} icon={<X />}
+              onClick={() => void remove(file)} />
           </div>
           <div className={styles.status} role={done ? "status" : undefined}>
-            {done ? <><Check size={14} /> Uploaded · {bytes(file.size)}</> : bytes(file.size * progress) + " of " + bytes(file.size)}
+            {done ? <><Check size={14} /> Uploaded · {bytes(file.size)}{size && " · " + size}</> : bytes(file.size * progress) + " of " + bytes(file.size)}
           </div>
           <div className={styles.bar} role="progressbar" aria-label="Image upload" aria-valuenow={done ? 100 : Math.round(progress * 100)}>
             <div style={{ width: (done ? 100 : progress * 100) + "%" }} />

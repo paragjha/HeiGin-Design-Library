@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { ArrowLeft, X } from "lucide-react";
+import { ChevronLeft, X } from "lucide-react";
 import { cn } from "../../lib/cn";
 import palette from "../../lib/night.module.css";
 import { Badge } from "./badge";
@@ -18,6 +18,8 @@ export interface OnboardingStep {
   description?: React.ReactNode;
   content?: React.ReactNode;
   artwork?: React.ReactNode;
+  /** Put artwork before the copy for a welcome screen, or above the title on a centred screen. */
+  artworkPosition?: "left" | "right" | "top";
   disabled?: boolean;
 }
 
@@ -74,7 +76,7 @@ export const OnboardingFlow = React.forwardRef<HTMLDivElement, OnboardingFlowPro
       }}>
       {onDismiss && <IconButton className={styles.close} icon={<X />} label="Close onboarding" size="sm"
         variant="secondary" onClick={onDismiss} />}
-      <div className={styles.layout} data-split={!!step.artwork}>
+      <div className={styles.layout} data-layout={step.artwork ? step.artworkPosition ?? "right" : "top"}>
         <div className={styles.copy}>
           {step.category && <Badge size="sm">{step.category}</Badge>}
           <h2 ref={heading} tabIndex={-1} aria-live="polite">
@@ -89,11 +91,11 @@ export const OnboardingFlow = React.forwardRef<HTMLDivElement, OnboardingFlowPro
         {step.artwork && <div key={index} className={styles.art}>{step.artwork}</div>}
       </div>
       <div className={styles.footer}>
-        {index > 0 && <IconButton label="Previous step" icon={<ArrowLeft />} onClick={() => move(index - 1)} />}
+        {index > 0 ? <IconButton size="sm" label="Previous step" icon={<ChevronLeft />} onClick={() => move(index - 1)} /> : <span className={styles.spacer} />}
         <div className={styles.rail} aria-hidden="true">
           {steps.map((_, i) => <span key={i} data-active={index === i} />)}
         </div>
-        <Button variant="secondary" disabled={step.disabled} trailingIcon={<Kbd aria-hidden="true">↵</Kbd>}
+        <Button className={styles.next} variant="secondary" disabled={step.disabled} trailingIcon={<Kbd aria-hidden="true">↵</Kbd>}
           onClick={() => move(index + 1)}>{last ? finishLabel : "Continue"}</Button>
       </div>
     </Card>
