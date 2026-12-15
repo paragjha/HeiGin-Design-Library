@@ -120,7 +120,7 @@ export const ImageUpload = React.forwardRef<HTMLDivElement, ImageUploadProps>(fu
     controller?.abort();
     onRemove?.(image);
     const layers = preview.current?.querySelectorAll("canvas");
-    if (done && layers?.length && layers[0]?.animate && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (done && layers?.length && typeof layers[0]?.animate === "function" && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       const passes = Array.from(layers, (canvas, i) => canvas.animate(
         [{ clipPath: "inset(100% 0 0)" }, { clipPath: "inset(0% 0 0)" }],
         { duration: 165, delay: i * 90, fill: "forwards" },
