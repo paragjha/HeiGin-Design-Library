@@ -74,7 +74,7 @@ export const patternDocs: ComponentDocEntry[] = [
     states: ["with actions", "title only"],
     playground: definePlayground({
       controls: {
-        title: { type: "text", label: "Title", default: "Leads" },
+        title: { type: "text", label: "Title", default: "Projects" },
         description: { type: "text", label: "Description", default: "342 total · 24 new this week" },
         showActions: { type: "boolean", label: "Show actions", default: true },
       },
@@ -82,11 +82,11 @@ export const patternDocs: ComponentDocEntry[] = [
         <PageHeader
           title={v.title}
           description={v.description || undefined}
-          actions={v.showActions ? <><Button variant="secondary" size="sm">Export</Button><Button size="sm">Add lead</Button></> : undefined}
+          actions={v.showActions ? <><Button variant="secondary" size="sm">Export</Button><Button size="sm">New project</Button></> : undefined}
         />
       ),
       code: (v) =>
-        `import { Button, PageHeader } from "@heigin/ui";\n\n<PageHeader\n  title=${q(v.title)}${v.description ? `\n  description=${q(v.description)}` : ""}${v.showActions ? '\n  actions={<>\n    <Button variant="secondary" size="sm">Export</Button>\n    <Button size="sm">Add lead</Button>\n  </>}' : ""}\n/>`,
+        `import { Button, PageHeader } from "@heigin/ui";\n\n<PageHeader\n  title=${q(v.title)}${v.description ? `\n  description=${q(v.description)}` : ""}${v.showActions ? '\n  actions={<>\n    <Button variant="secondary" size="sm">Export</Button>\n    <Button size="sm">New project</Button>\n  </>}' : ""}\n/>`,
     }),
     examples: [{ file: "basic", title: "Leads page header" }],
     a11y: ["Exactly one h1 per page.", "Actions wrap below the title on narrow screens rather than overflowing."],
@@ -103,9 +103,9 @@ export const patternDocs: ComponentDocEntry[] = [
     states: ["default", "danger", "warning", "success", "with trend"],
     playground: definePlayground({
       controls: {
-        label: { type: "text", label: "Label", default: "Open pipeline" },
-        value: { type: "text", label: "Value", default: "₹23.1L" },
-        hint: { type: "text", label: "Hint", default: "18 open deals" },
+        label: { type: "text", label: "Label", default: "Monthly visitors" },
+        value: { type: "text", label: "Value", default: "28,410" },
+        hint: { type: "text", label: "Hint", default: "12.4% more than last month" },
         tone: { type: "select", label: "Tone", options: ["default", "danger", "warning", "success"], default: "default" },
       },
       render: (v) => (
@@ -210,8 +210,8 @@ export const patternDocs: ComponentDocEntry[] = [
     states: ["pending", "approving (loading)", "approved", "rejected", "irreversible warning"],
     playground: definePlayground({
       controls: {
-        title: { type: "text", label: "Title", default: "Apply 12% discount to Q-1042" },
-        reason: { type: "text", label: "Reason", default: "Repeat buyer above ₹10L annual spend." },
+        title: { type: "text", label: "Title", default: "Apply a 12% discount to order #1042" },
+        reason: { type: "text", label: "Reason", default: "Returning customer with a loyalty reward." },
         requestedBy: { type: "text", label: "Requested by", default: "Meera S" },
       },
       render: (v) => (

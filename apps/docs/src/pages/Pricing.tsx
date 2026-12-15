@@ -13,14 +13,14 @@ export function PricingPage() {
     <article className="page">
       <PageMeta
         title="Pricing"
-        description="HeiGin UI is free during beta — every component, pattern and token is MIT-licensed-feel and installable via the shadcn CLI, npm or copy-source."
+        description="Preview HeiGin UI pricing and availability for the design system, components, blocks and templates."
         ogType="website"
       />
       <header className="page__header">
         <p className="eyebrow">Pricing</p>
         <h1>Pricing</h1>
         <p className="lede">
-          Components, patterns and tokens are free. The <a href="/templates">template catalog</a> is listed and previewable, but its paid items are
+          The design system, components and blocks are available for internal use during this preview. The <a href="/templates">template catalog</a> is listed and previewable, but its paid items are
           not on sale yet.
         </p>
       </header>
@@ -31,7 +31,7 @@ export function PricingPage() {
           <p style={{ fontSize: 32, fontWeight: 600, margin: "var(--hg-space-3) 0" }}>$0</p>
           <ul className="prose-list small">
             <li>
-              All {counts.primitives} primitives + {counts.patterns} CRM patterns
+              All {counts.primitives + counts.patterns} UI components and blocks
             </li>
             <li>All {counts.tokens} design tokens</li>
             <li>Install via npm, shadcn CLI, or copy-source</li>

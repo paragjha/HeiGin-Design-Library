@@ -21,6 +21,8 @@ const STATIC_ROUTES = [
   "/colors",
   "/typography",
   "/spacing-and-layout",
+  "/design-system",
+  "/blocks",
   "/components",
   "/patterns",
   "/showcase",

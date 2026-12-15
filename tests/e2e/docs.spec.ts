@@ -1,7 +1,10 @@
 import { expect, test, type Page } from "@playwright/test";
 
+import { readFile } from "node:fs/promises";
+import { unzipSync, strFromU8 } from "fflate";
+
 const routes = async (page: Page) => {
-  await page.goto("/");
+  await page.goto("/getting-started");
   return page.locator("aside nav a").evaluateAll((links) => links.map((a) => (a as HTMLAnchorElement).getAttribute("href")!));
 };
 
@@ -355,4 +358,36 @@ test("View on GitHub stays in the top bar and links to the repository", async ({
   await page.mouse.wheel(0, 2000);
   const box = await page.getByTestId("github-link").boundingBox();
   expect(box!.y).toBeLessThan(48); // still pinned after scrolling
+});
+
+test("brand preferences persist and the system ZIP contains configured React source", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Violet", exact: true }).click();
+  await page.getByLabel("Typography", { exact: true }).selectOption("Manrope");
+  await page.getByRole("link", { name: "Explore design system" }).click();
+  await expect(page).toHaveURL(/\/design-system$/);
+  await page.reload();
+  await expect(page.getByRole("button", { name: "New project" })).toHaveCSS("background-color", "rgb(128, 69, 237)");
+  await page.getByRole("button", { name: "Export design system" }).click();
+  const download = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Download ZIP" }).click();
+  const archive = unzipSync(await readFile(await (await download).path()));
+  expect(strFromU8(archive["theme.css"]!)).toContain("#8045ED");
+  expect(strFromU8(archive["theme.css"]!)).toContain("Manrope Variable");
+  for (const file of ["ui/button", "ui/tabs", "crm/app-sidebar", "crm/sidebar-nav"]) {
+    expect(archive["components/" + file + ".tsx"]).toBeDefined();
+  }
+  await page.keyboard.press("Escape");
+  await page.getByRole("button", { name: "Reset to defaults" }).click();
+  await expect(page.getByLabel("Typography", { exact: true })).toHaveValue("Geist");
+});
+
+test("catalog filters focus on composed components and preserve primitive documentation", async ({ page }) => {
+  await page.goto("/components");
+  await page.getByRole("button", { name: "Data & charts" }).click();
+  await expect(page.getByRole("link", { name: "Dotted chart" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Image upload" })).toHaveCount(0);
+  await page.getByRole("link", { name: "Design System", exact: true }).click();
+  await page.getByRole("link", { name: "Tabs", exact: true }).click();
+  await expect(page).toHaveURL(/\/components\/tabs$/);
 });
