@@ -22,10 +22,10 @@ export default function LocalPreview() {
   const [sample, setSample] = useState<File>();
   useEffect(() => {
     const controller = new AbortController();
-    fetch("/changelog-art/studio.webp", { signal: controller.signal })
+    fetch("/changelog-art/coupe.webp", { signal: controller.signal })
       .then((response) => response.ok ? response.blob() : null)
       .then((photo) => {
-        if (photo) setSample(new File([photo], "studio-shoot-04.webp", { type: "image/webp" }));
+        if (photo) setSample(new File([photo], "coupe.webp", { type: "image/webp" }));
       })
       .catch(() => { /* The local chooser still works without the optional sample. */ });
     return () => controller.abort();

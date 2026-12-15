@@ -14,7 +14,7 @@ test("mobile: navigation drawer works and there is no horizontal page scroll", a
   await drawer.getByRole("link", { name: "Colors" }).click();
   await expect(drawer).toBeHidden();
   await expect(page.getByRole("heading", { level: 1, name: "Colors" })).toBeVisible();
-  for (const route of ["/", "/components/button", "/components/table", "/patterns/record-header"]) {
+  for (const route of ["/", "/design-system", "/components", "/blocks", "/templates", "/components/button", "/components/table", "/patterns/record-header"]) {
     await page.goto(route);
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     expect(overflow, `${route} scrolls horizontally by ${overflow}px`).toBeLessThanOrEqual(0);

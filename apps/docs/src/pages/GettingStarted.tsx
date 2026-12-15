@@ -10,7 +10,7 @@ export function GettingStartedPage() {
       />
       <header className="page__header">
         <h1>Getting started</h1>
-        <p className="lede">Two ways to use HeiGin UI. Both use the same source, tokens and styles.</p>
+        <p className="lede"><a href="/design-system">Customize and export the design system</a> or start with the default theme below.</p>
       </header>
 
       <section aria-labelledby="pkg-h">
@@ -28,7 +28,7 @@ import "@heigin/ui/base.css";   // optional: body font, colours, focus ring, red
           code={`import { Button } from "@heigin/ui";
 
 export function Example() {
-  return <Button variant="primary">Create lead</Button>;
+  return <Button variant="primary">Create project</Button>;
 }`}
         />
         <h3 className="h4">Requirements</h3>

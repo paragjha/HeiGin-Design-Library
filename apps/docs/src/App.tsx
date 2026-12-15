@@ -1,11 +1,13 @@
 import * as React from "react";
 import {
-  ArrowRight,
+  SlidersHorizontal,
   Blocks,
   BookOpen,
   ChevronDown,
   ChevronRight,
-  CreditCard,
+  ChartNoAxesCombined,
+  Images,
+  Workflow,
   Layers,
   LayoutTemplate,
   Menu,
@@ -19,12 +21,14 @@ import {
   X,
   type LucideIcon,
 } from "lucide-react";
-import { Badge, Drawer, DrawerContent, IconButton } from "@heigin/ui";
+import { Badge, Drawer, DrawerContent } from "@heigin/ui";
 import { href, navigate as routerNavigate, useRoute } from "./lib/router";
 import { PLAYGROUND_ENABLED } from "./lib/features";
 import { isNewPath } from "./lib/new-items";
 import { GitHubMark, LogoMark } from "./components/Logo";
-import uiPackage from "../../../packages/ui/package.json";
+import { sections, foundations, componentCatalog, componentCategories, blocks, docPath } from "./studio/library";
+const Catalog = React.lazy(() => import("./studio/Catalog"));
+const SystemPage = React.lazy(() => import("./studio/SystemPage"));
 const BuilderPage = React.lazy(() => import("./builder/BuilderPage").then((m) => ({ default: m.BuilderPage })));
 const OverviewPage = React.lazy(() => import("./pages/Overview").then((m) => ({ default: m.OverviewPage })));
 const GettingStartedPage = React.lazy(() => import("./pages/GettingStarted").then((m) => ({ default: m.GettingStartedPage })));
@@ -32,7 +36,6 @@ const TokensPage = React.lazy(() => import("./pages/Tokens").then((m) => ({ defa
 const ColorsPage = React.lazy(() => import("./pages/Tokens").then((m) => ({ default: m.ColorsPage })));
 const TypographyPage = React.lazy(() => import("./pages/Tokens").then((m) => ({ default: m.TypographyPage })));
 const SpacingPage = React.lazy(() => import("./pages/Tokens").then((m) => ({ default: m.SpacingPage })));
-const ComponentIndexPage = React.lazy(() => import("./pages/ComponentPage").then((m) => ({ default: m.ComponentIndexPage })));
 const ComponentPage = React.lazy(() => import("./pages/ComponentPage").then((m) => ({ default: m.ComponentPage })));
 const AccessibilityPage = React.lazy(() => import("./pages/Guides").then((m) => ({ default: m.AccessibilityPage })));
 const ChangelogPage = React.lazy(() => import("./pages/Guides").then((m) => ({ default: m.ChangelogPage })));
@@ -41,21 +44,18 @@ const NextjsPage = React.lazy(() => import("./pages/Guides").then((m) => ({ defa
 const NotFoundPage = React.lazy(() => import("./pages/Guides").then((m) => ({ default: m.NotFoundPage })));
 const McpPage = React.lazy(() => import("./pages/McpPage").then((m) => ({ default: m.McpPage })));
 const ShowcasePage = React.lazy(() => import("./pages/Showcase").then((m) => ({ default: m.ShowcasePage })));
-const TemplatesPage = React.lazy(() => import("./pages/Templates").then((m) => ({ default: m.TemplatesPage })));
 const TemplateDetailPage = React.lazy(() => import("./pages/Templates").then((m) => ({ default: m.TemplateDetailPage })));
 const PricingPage = React.lazy(() => import("./pages/Pricing").then((m) => ({ default: m.PricingPage })));
-const KokonutIndexSection = React.lazy(() => import("./pages/KokonutPage").then((m) => ({ default: m.KokonutIndexSection })));
 const KokonutPage = React.lazy(() => import("./pages/KokonutPage").then((m) => ({ default: m.KokonutPage })));
 import { componentDocs } from "./content/components";
 import { patternDocs } from "./content/patterns";
 import { templates } from "./generated/catalog";
-import { kokonutGroups, kokonutItems, kokonutPath } from "./kokonut/registry";
+import { kokonutItems } from "./kokonut/registry";
 
 const IS_MAC = typeof navigator !== "undefined" && /Mac|iPod|iPhone|iPad/.test(navigator.userAgent);
 const MOD_KEY = IS_MAC ? "⌘" : "Ctrl";
 
 export const REPO_URL = "https://github.com/paragjha/HeiGin-Design-Library";
-const VERSION = `v${uiPackage.version}`;
 interface NavItem {
   path: string;
   label: string;
@@ -70,40 +70,40 @@ interface NavSection {
   items: NavItem[];
 }
 
-const COMPONENT_GROUPS: Record<string, string[]> = {};
-for (const d of componentDocs) {
-  (COMPONENT_GROUPS[d.group] ??= []).push(d.slug);
-}
-
-const KOKONUT_GROUP_ICONS: Record<string, LucideIcon> = {
-  ai: Sparkles,
-  cards: CreditCard,
-  navigation: Navigation,
-  media: LayoutTemplate,
+const categoryIcons: Record<string, LucideIcon> = {
+  "Visuals": Sparkles,
+  "AI & input": Layers,
+  "Data & charts": ChartNoAxesCombined,
+  "Workflows": Workflow,
+  "Navigation": Navigation,
+  "Media": Images,
 };
 
-// Sidebar groups: Components / Patterns / Templates / Pricing / MCP.
-// Docs items live in the top nav bar dropdown instead.
+const entryLink = (d: typeof componentDocs[number]) => ({ path: docPath(d), label: d.title });
 const nav: NavSection[] = [
+  {
+    title: "Design System",
+    icon: SlidersHorizontal,
+    items: [{ path: "/design-system", label: "Customize & export" }, ...foundations.map(entryLink)],
+  },
   {
     title: "Components",
     icon: Layers,
     items: [
       { path: "/components", label: "All components" },
       { path: "/showcase", label: "Gallery" },
-      ...componentDocs.map((d) => ({ path: `/components/${d.slug}`, label: d.title })),
-      ...kokonutGroups.flatMap((g) => [
-        { path: `#kokonut-${g.id}`, label: g.label, heading: true, icon: KOKONUT_GROUP_ICONS[g.id] },
-        ...kokonutItems.filter((i) => i.category === g.id).map((i) => ({ path: kokonutPath(i.slug), label: i.title })),
+      ...componentCategories.flatMap(category => [
+        { path: "#" + category, label: category, heading: true, icon: categoryIcons[category] },
+        ...componentCatalog.filter(i => i.category === category).map(i => ({ path: i.path, label: i.title })),
       ]),
     ],
   },
   {
-    title: "Patterns",
+    title: "Blocks",
     icon: Blocks,
     items: [
-      { path: "/patterns", label: "All patterns" },
-      ...patternDocs.map((d) => ({ path: `/patterns/${d.slug}`, label: d.title })),
+      { path: "/blocks", label: "All blocks" },
+      ...blocks.map(entryLink),
     ],
   },
   {
@@ -131,6 +131,9 @@ const nav: NavSection[] = [
 ];
 
 const docsDropdownItems = [
+  { path: "/changelog", label: "Changelog" },
+  { path: "/mcp", label: "MCP server" },
+  { path: "/pricing", label: "Pricing" },
   { path: "/getting-started", label: "Getting started" },
   ...(PLAYGROUND_ENABLED ? [{ path: "/builder", label: "Builder" }] : []),
   { path: "/tokens", label: "Design tokens" },
@@ -144,6 +147,7 @@ const docsDropdownItems = [
 
 function Page({ route }: { route: string }) {
   if (route === "/") return <OverviewPage />;
+  if (route === "/design-system") return <SystemPage />;
   if (route === "/getting-started") return <GettingStartedPage />;
   if (route === "/builder" && PLAYGROUND_ENABLED) return (
     <React.Suspense fallback={<p className="muted" style={{ padding: 32 }}>Loading builder…</p>}>
@@ -154,22 +158,9 @@ function Page({ route }: { route: string }) {
   if (route === "/tokens/colors") return <ColorsPage />;
   if (route === "/tokens/typography") return <TypographyPage />;
   if (route === "/tokens/spacing") return <SpacingPage />;
-  if (route === "/components")
-    return (
-      <>
-        <ComponentIndexPage docs={componentDocs} base="/components" title="Components" />
-        <KokonutIndexSection />
-      </>
-    );
-  if (route === "/patterns")
-    return (
-      <ComponentIndexPage
-        docs={patternDocs}
-        base="/patterns"
-        title="CRM patterns"
-        intro="Higher-level pieces composed from the primitives. Each one is marked observed (seen in the live CRM) or proposed (an extension to review)."
-      />
-    );
+  if (route === "/components") return <Catalog key="components" title="Components" />;
+  if (route === "/patterns" || route === "/blocks") return <Catalog key="blocks" title="Blocks" />;
+  if (route === "/templates") return <Catalog key="templates" title="Templates" />;
   const comp = route.match(/^\/components\/([\w-]+)$/);
   if (comp) {
     const doc = componentDocs.find((d) => d.slug === comp[1]);
@@ -188,7 +179,6 @@ function Page({ route }: { route: string }) {
   if (route === "/changelog") return <ChangelogPage />;
   if (route === "/mcp") return <McpPage />;
   if (route === "/showcase") return <ShowcasePage />;
-  if (route === "/templates") return <TemplatesPage />;
   const tpl = route.match(/^\/templates\/([\w-]+)$/);
   if (tpl) {
     const item = templates.find((t) => t.name === tpl[1]);
@@ -266,14 +256,13 @@ function buildSearchItems(): SearchItem[] {
     { label: "Gallery", group: "Components", path: "/showcase" },
     { label: "Changelog", group: "Docs", path: "/changelog" },
   ];
-  for (const d of componentDocs) {
-    items.push({ label: d.title, group: "Components", path: `/components/${d.slug}` });
+  for (const section of sections) {
+    items.push({ label: section.label, group: "Pages", path: section.path });
+    if (section.path === "/components") continue;
+    for (const d of section.entries) items.push({ ...entryLink(d), group: section.label });
   }
-  for (const i of kokonutItems) {
-    items.push({ label: i.title, group: "Components", path: kokonutPath(i.slug) });
-  }
-  for (const d of patternDocs) {
-    items.push({ label: d.title, group: "Patterns", path: `/patterns/${d.slug}` });
+  for (const i of componentCatalog) {
+    items.push({ label: i.title, group: "Components · " + i.category, path: i.path });
   }
   for (const t of templates) {
     items.push({ label: t.title, group: "Templates", path: `/templates/${t.name}` });
@@ -357,7 +346,7 @@ function CommandPalette({ open, onClose }: { open: boolean; onClose: () => void 
             ref={inputRef}
             type="text"
             className="cmd-palette__input"
-            placeholder="Search components, patterns, pages..."
+            placeholder="Search components, blocks, pages..."
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             onKeyDown={handleKeyDown}
@@ -411,10 +400,8 @@ function SidebarNav({ route, onNavigate, withDocs = false }: { route: string; on
 
   React.useEffect(() => {
     const owning = sections.find((s) => sectionOwnsRoute(s, route));
-    if (owning && !expanded.includes(owning.title)) {
-      setExpanded((prev) => [...prev, owning.title]);
-    }
-  }, [route]);
+    if (owning) setExpanded(prev => prev.includes(owning.title) ? prev : [...prev, owning.title]);
+  }, [route, sections]);
 
   const toggle = (title: string) => {
     setExpanded((prev) => (prev.includes(title) ? prev.filter((t) => t !== title) : [...prev, title]));
@@ -465,11 +452,7 @@ function SidebarNav({ route, onNavigate, withDocs = false }: { route: string; on
 }
 
 /* ---------- Topbar nav links ---------- */
-const topbarLinks = [
-  { path: "/", label: "Overview" },
-  ...(PLAYGROUND_ENABLED ? [{ path: "/builder", label: "Playground" }] : []),
-  { path: "/changelog", label: "Changelog" },
-];
+const topbarLinks = [...sections, { label: "Templates", path: "/templates" }];
 
 function DocsDropdown({ route }: { route: string }) {
   const [open, setOpen] = React.useState(false);
@@ -523,10 +506,9 @@ function Breadcrumbs({ route }: { route: string }) {
   const allItems = nav.flatMap((s) => s.items.map((i) => ({ ...i, section: s.title })));
   const current = allItems.find((i) => i.path === route);
 
-  if (route.startsWith("/components/")) {
-    crumbs.push({ label: "Components", path: "/components" });
-  } else if (route.startsWith("/patterns/")) {
-    crumbs.push({ label: "CRM patterns", path: "/patterns" });
+  const section = sections.find(s => s.label === current?.section);
+  if (section && current?.path !== section.path) {
+    crumbs.push(section);
   } else if (route.startsWith("/tokens/")) {
     crumbs.push({ label: "Design tokens", path: "/tokens" });
   } else if (route.startsWith("/templates/")) {
@@ -579,7 +561,7 @@ export function App() {
       if (!href || href.startsWith("#") || /^(mailto|tel|https?):/.test(href) && new URL(a.href).origin !== window.location.origin) return;
       // Same-origin absolute paths only.
       const url = new URL(a.href);
-      if (url.origin !== window.location.origin) return;
+      if (url.origin !== window.location.origin || url.pathname.startsWith("/preview/")) return;
       e.preventDefault();
       routerNavigate(url.pathname + url.search);
     };
@@ -612,75 +594,42 @@ export function App() {
     return () => document.removeEventListener("keydown", onKeyDown);
   }, []);
 
+  const wide = ["/", "/design-system", "/components", "/blocks", "/patterns", "/templates"].includes(route);
+  const current = nav.find(section => sectionOwnsRoute(section, route))?.title;
   return (
-    <div className="shell">
+    <div className={wide ? "site site-wide" : "site"}>
       <a href="#main" className="skip-link" onClick={(e) => (e.preventDefault(), document.getElementById("main")?.focus())}>
         Skip to content
       </a>
-      <aside className="sidebar">
-        <div className="sidebar__top">
-          <a href={href("/")} className="brand">
-            <LogoMark />
-            <span>
-              HeiGin UI <span className="brand__version">{VERSION}</span>
-            </span>
-          </a>
-          <div className="sidebar__search" role="button" tabIndex={0} aria-label="Search" onClick={() => setSearchOpen(true)}>
-            <Search size={14} strokeWidth={1.6} />
-            <span>Search</span>
-            <kbd>{MOD_KEY}+K</kbd>
+      <header className="site-bar">
+        <div className="site-inner">
+          <a href="/" className="site-home"><LogoMark size={29} />HeiGin UI</a>
+          <nav aria-label="Main" className="site-links">
+            {topbarLinks.map(link => <a key={link.path} href={link.path}
+              aria-current={current === link.label || (route === "/patterns" && link.path === "/blocks") ? "page" : undefined}>{link.label}</a>)}
+            <DocsDropdown route={route} />
+          </nav>
+          <div className="site-actions">
+            <button className="site-search" aria-label="Search library" onClick={() => setSearchOpen(true)}>
+              <Search size={15} /><span>Search...</span><kbd>{MOD_KEY} K</kbd>
+            </button>
+            <a href={REPO_URL} target="_blank" rel="noreferrer" data-testid="github-link" aria-label="View on GitHub (opens in a new tab)"><GitHubMark size={18} /></a>
+            <ThemeToggle theme={theme} setTheme={setTheme} />
+            <button className="site-menu" aria-label="Open navigation" onClick={() => setMenuOpen(true)}><Menu size={20} /></button>
           </div>
-        </div>
-        <SidebarNav route={route} />
-      </aside>
-      <header className="mobile-header">
-        <a href={href("/")} className="brand">
-          <LogoMark size={20} />
-          HeiGin UI
-        </a>
-        <div className="mobile-header__actions">
-          <ThemeToggle theme={theme} setTheme={setTheme} />
-          <a href={REPO_URL} target="_blank" rel="noreferrer" className="github-link github-link--icon" aria-label="View on GitHub (opens in a new tab)">
-            <GitHubMark />
-          </a>
-          <IconButton label="Open navigation" icon={<Menu strokeWidth={1.6} />} onClick={() => setMenuOpen(true)} />
         </div>
       </header>
       <Drawer open={menuOpen} onOpenChange={setMenuOpen}>
         <DrawerContent side="left" title="HeiGin UI" closeLabel="Close navigation">
+          <div className="site-mobile-links">{topbarLinks.map(link => <a key={link.path} href={link.path} onClick={() => setMenuOpen(false)}>{link.label}</a>)}</div>
           <SidebarNav route={route} onNavigate={() => setMenuOpen(false)} withDocs />
         </DrawerContent>
       </Drawer>
       <CommandPalette open={searchOpen} onClose={() => setSearchOpen(false)} />
-      <div className="content">
-        <header className="topbar">
-          <nav className="topbar__nav">
-            {topbarLinks.map((link) => (
-              <a
-                key={link.path}
-                href={href(link.path)}
-                className="topbar__nav-link"
-                aria-current={route === link.path ? "page" : undefined}
-              >
-                {link.label}
-              </a>
-            ))}
-            <DocsDropdown route={route} />
-          </nav>
-          <div className="topbar__actions">
-            <ThemeToggle theme={theme} setTheme={setTheme} />
-            <a href={REPO_URL} target="_blank" rel="noreferrer" className="github-link" data-testid="github-link">
-              <GitHubMark />
-              GitHub
-              <span className="sr-only"> (opens in a new tab)</span>
-            </a>
-            <a href={href("/getting-started")} className="cta-link">
-              Get started <ArrowRight size={14} strokeWidth={1.8} />
-            </a>
-          </div>
-        </header>
+      <div className="site-body">
+        {!wide && <aside className="sidebar"><SidebarNav route={route} /></aside>}
         <main id="main" tabIndex={-1} className="main">
-          <Breadcrumbs route={route} />
+          {!wide && <Breadcrumbs route={route} />}
           <React.Suspense fallback={<div style={{ padding: 32 }} />}>
             <Page route={route} />
           </React.Suspense>

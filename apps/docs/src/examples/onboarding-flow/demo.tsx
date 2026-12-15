@@ -35,7 +35,7 @@ function Emblem({ welcome = false }: { welcome?: boolean }) {
 }
 
 export default function Setup() {
-  const [name, setName] = useState("Mira Shah");
+  const [name, setName] = useState("Parag Jha");
   const [accepted, setAccepted] = useState(false);
   const [reply, setReply] = useState("can we do the demo on friday instead? my week is packed");
   const [editing, setEditing] = useState(false);
@@ -140,7 +140,7 @@ export default function Setup() {
     <div className="hg-setup">
       <style>{`
         .hg-setup { width:100%; display:grid; place-items:center; box-sizing:border-box; padding:10% 12.5% 8%;
-          background:center / cover url(/changelog-art/alpenglow.webp); border-radius:12px; }
+          background:center / cover url(/changelog-art/hills.webp); border-radius:12px; }
         .hg-setup button { font-size:11px; }
         .hg-setup label, .hg-setup input { font-size:12px; }
         .hg-setup label { color:var(--hg-color-ink); }

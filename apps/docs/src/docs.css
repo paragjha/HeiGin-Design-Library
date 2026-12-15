@@ -5,7 +5,7 @@
    ====================================================================== */
 
 body {
-  font-family: Inter, var(--hg-font-family-sans);
+  font-family: var(--hg-font-family-sans);
   font-size: var(--hg-font-size-lg);
   background: var(--docs-bg);
   color: var(--docs-ink);

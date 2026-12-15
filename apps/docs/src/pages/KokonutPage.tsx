@@ -1,36 +1,14 @@
 import * as React from "react";
-import { Badge, Card } from "@heigin/ui";
+import { Badge } from "@heigin/ui";
 import { Callout } from "../components/Callout";
 import { CodeBlock } from "../components/CodeBlock";
 import { CopyButton } from "../components/CopyButton";
 import { PageMeta } from "../components/PageMeta";
 import { PreviewShell, shadcnInstalls } from "../components/PreviewShell";
 import { href } from "../lib/router";
-import { kokonutGroups, kokonutItems, kokonutPath, kokonutPreviewUrl, loadKokonutSource, type KokonutItem } from "../kokonut/registry";
-
-type Theme = "light" | "dark";
-
-function readTheme(): Theme {
-  const explicit = document.documentElement.getAttribute("data-theme");
-  if (explicit === "dark" || explicit === "light") return explicit;
-  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-}
-
-function useDocsTheme(): Theme {
-  const [theme, setTheme] = React.useState<Theme>(readTheme);
-  React.useEffect(() => {
-    const update = () => setTheme(readTheme());
-    const observer = new MutationObserver(update);
-    observer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
-    const media = window.matchMedia("(prefers-color-scheme: dark)");
-    media.addEventListener("change", update);
-    return () => {
-      observer.disconnect();
-      media.removeEventListener("change", update);
-    };
-  }, []);
-  return theme;
-}
+import { useDocsTheme } from "../studio/useDocsTheme";
+import { componentCategory } from "../studio/library";
+import { kokonutPreviewUrl, loadKokonutSource, type KokonutItem } from "../kokonut/registry";
 
 const MIN_HEIGHT = 400;
 
@@ -164,7 +142,7 @@ function SourceCode({ item, source }: { item: KokonutItem; source: string | null
 }
 
 export function KokonutPage({ item }: { item: KokonutItem }) {
-  const group = kokonutGroups.find((g) => g.id === item.category)?.label ?? "";
+  const group = componentCategory(item.slug);
   const installCopy = `node scripts/copy-component.mjs community/${item.slug} --dest <your-app>/src`;
   const heiginRegistryUrl = `https://ui.heigin.com/r/community-${item.slug}.json`;
   const installShadcn = `npx shadcn@latest add ${heiginRegistryUrl}`;
@@ -255,42 +233,6 @@ export function KokonutPage({ item }: { item: KokonutItem }) {
           {item.modified ? "; the header also records the one change made here." : " and is otherwise unchanged."}
         </p>
       </section>
-    </article>
-  );
-}
-
-/** Listed under the library's own components on /components. */
-export function KokonutIndexSection() {
-  return (
-    <article className="page">
-      <header className="page__header">
-        <h2>Community components</h2>
-        <p className="lede">
-          {kokonutItems.length} components from Kokonut UI (MIT), previewed exactly as their authors built them. Install them with the shadcn CLI from this site's
-          registry; they are not part of the <code className="inline-code">@heigin/ui</code> package.
-        </p>
-      </header>
-      {kokonutGroups.map((group) => (
-        <section key={group.id} aria-labelledby={`kk-${group.id}`}>
-          <h2 id={`kk-${group.id}`}>{group.label}</h2>
-          <ul className="card-grid">
-            {kokonutItems
-              .filter((item) => item.category === group.id)
-              .map((item) => (
-                <li key={item.slug}>
-                  <Card interactive padding="none" className="index-card">
-                    <div style={{ padding: "12px 16px", display: "flex", flexDirection: "column", gap: 8, alignItems: "flex-start" }}>
-                      <a href={href(kokonutPath(item.slug))} className="stretched-link">
-                        {item.title}
-                      </a>
-                      <p className="muted small">{item.description}</p>
-                    </div>
-                  </Card>
-                </li>
-              ))}
-          </ul>
-        </section>
-      ))}
     </article>
   );
 }

@@ -143,7 +143,7 @@ export function McpPage() {
         </p>
         <ul className="prose-list">
           <li>
-            <strong>Browse the catalog</strong> &mdash; list the {counts.primitives} primitives and {counts.patterns} CRM patterns, filter by category.
+            <strong>Browse the catalog</strong> &mdash; list the {counts.primitives + counts.patterns} UI components and blocks, filter by category.
           </li>
           <li>
             <strong>Look up a component</strong> &mdash; description, props, imports, dependencies and files, straight from the manifest.

@@ -1,8 +1,7 @@
-import { Badge, Card, EmptyState } from "@heigin/ui";
+import { Badge } from "@heigin/ui";
 import { CopyButton } from "../components/CopyButton";
 import { PageMeta } from "../components/PageMeta";
 import { templates, type TemplateItem } from "../generated/catalog";
-import { isNewPath } from "../lib/new-items";
 import { href } from "../lib/router";
 
 const KIND_LABEL: Record<TemplateItem["kind"], string> = {
@@ -11,13 +10,6 @@ const KIND_LABEL: Record<TemplateItem["kind"], string> = {
   bundle: "Bundle",
   core: "Shared core",
 };
-
-const GROUPS: { kind: TemplateItem["kind"]; title: string; intro: string }[] = [
-  { kind: "page", title: "Full page", intro: "The whole composition in one install." },
-  { kind: "section", title: "Sections", intro: "Each section installs on its own and reads its content from the same config file." },
-  { kind: "bundle", title: "Bundles", intro: "Sections that work well together, installed with one command." },
-  { kind: "core", title: "Shared core", intro: "The foundation every item above depends on. It comes with any of them." },
-];
 
 const REGISTRY_SNIPPET = `{
   "registries": {
@@ -32,12 +24,30 @@ function TierBadge({ item }: { item: TemplateItem }) {
   return item.license === "free" ? <Badge tone="success">Free</Badge> : <Badge tone="info">Paid · not on sale yet</Badge>;
 }
 
+// Same-origin templates share the host's brand tokens, while keeping their own surfaces and layout.
+function applyPreviewBrand(frame: HTMLIFrameElement) {
+  const preview = frame.contentDocument;
+  if (!preview) return;
+  const host = getComputedStyle(document.documentElement);
+  const variables = ["font-family-sans", "color-accent", "color-accent-hover", "color-on-accent",
+    "color-accent-soft-bg", "color-accent-soft-ink", "color-focus", "color-input-focus-border"];
+  for (const variable of variables) {
+    const name = "--hg-" + variable;
+    preview.documentElement.style.setProperty(name, host.getPropertyValue(name));
+  }
+  const family = host.getPropertyValue("--hg-font-family-sans");
+  for (const face of document.fonts) {
+    if (family.includes(face.family.replace(/["']/g, ""))) preview.fonts.add(face);
+  }
+}
+
 function Preview({ item, height }: { item: TemplateItem; height: number }) {
   if (!item.previewUrl) return null;
   return (
     <>
       <iframe
         src={item.previewUrl}
+        onLoad={event => applyPreviewBrand(event.currentTarget)}
         title={`${item.title} preview`}
         loading="lazy"
         style={{
@@ -66,80 +76,6 @@ function Preview({ item, height }: { item: TemplateItem; height: number }) {
         .
       </p>
     </>
-  );
-}
-
-function TemplateCards({ items }: { items: TemplateItem[] }) {
-  return (
-    <ul className="card-grid">
-      {items.map((item) => (
-        <li key={item.name}>
-          <Card interactive padding="none" className="index-card">
-            <div style={{ padding: "16px", display: "flex", flexDirection: "column", gap: 8, alignItems: "flex-start" }}>
-              <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                <a href={href(`/templates/${item.name}`)} className="stretched-link">
-                  {item.title}
-                </a>
-                {isNewPath(`/templates/${item.name}`) && (
-                  <Badge tone="info" size="sm">
-                    New
-                  </Badge>
-                )}
-              </div>
-              <p className="muted small">{item.description}</p>
-              <TierBadge item={item} />
-            </div>
-          </Card>
-        </li>
-      ))}
-    </ul>
-  );
-}
-
-export function TemplatesPage() {
-  // The full landing page leads; other families follow in file order.
-  const families = [...new Set(templates.map((t) => t.family))].sort((a, b) => Number(b === "landing") - Number(a === "landing"));
-  return (
-    <article className="page">
-      <PageMeta
-        title="Templates"
-        description="Full pages and sections built on HeiGin UI: the heigin.com landing page, six hero sections, sixteen motion sections, eight launch pages and sections, and a dashboard template. Preview each one, see what it needs, and install it through the HeiGin registry."
-        ogType="website"
-      />
-      <header className="page__header">
-        <p className="eyebrow">Templates</p>
-        <h1>Templates</h1>
-        <p className="lede">Full pages and sections built on HeiGin UI. Each one installs on its own through the HeiGin registry.</p>
-      </header>
-
-      {templates.length === 0 ? (
-        <EmptyState title="No templates yet" description="Full-page and section templates land here once published." />
-      ) : (
-        families.map((family) => {
-          const inFamily = templates.filter((t) => t.family === family);
-          const first = inFamily[0]!;
-          const page = inFamily.find((t) => t.kind === "page");
-          return (
-            <section key={family} aria-labelledby={`tf-${family}`} style={{ marginBottom: "var(--hg-space-12)" }}>
-              <h2 id={`tf-${family}`}>{first.familyTitle}</h2>
-              {first.familyIntro && <p className="muted">{first.familyIntro}</p>}
-              {page && <Preview item={page} height={640} />}
-              {GROUPS.map((group) => {
-                const items = inFamily.filter((t) => t.kind === group.kind);
-                if (!items.length) return null;
-                return (
-                  <div key={group.kind}>
-                    <h3 id={`tg-${family}-${group.kind}`}>{group.title}</h3>
-                    <p className="muted small">{group.intro}</p>
-                    <TemplateCards items={items} />
-                  </div>
-                );
-              })}
-            </section>
-          );
-        })
-      )}
-    </article>
   );
 }
 

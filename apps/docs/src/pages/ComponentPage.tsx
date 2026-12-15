@@ -1,5 +1,5 @@
 import * as React from "react";
-import { Badge, Card } from "@heigin/ui";
+import { Badge } from "@heigin/ui";
 import { CodeBlock } from "../components/CodeBlock";
 import { CodePanel } from "../components/CodePanel";
 import { CopyButton } from "../components/CopyButton";
@@ -8,8 +8,7 @@ import { Playground } from "../components/Playground";
 import { packageInstalls, type InstallOption } from "../components/PreviewShell";
 import { PropsTable } from "../components/PropsTable";
 import type { ComponentDocEntry, Evidence } from "../content/types";
-import { isNewPath } from "../lib/new-items";
-import { href } from "../lib/router";
+import { componentCategory, docPath, foundations } from "../studio/library";
 import { PACKAGE_NAME, getManifest } from "../lib/source";
 
 const exampleModules = import.meta.glob("../examples/*/*.tsx", { import: "default" }) as Record<string, () => Promise<React.ComponentType>>;
@@ -109,18 +108,17 @@ export function ComponentPage({ doc }: { doc: ComponentDocEntry }) {
       "",
       snippet,
       "",
-      `Docs, props and accessibility notes: https://ui.heigin.com/components/${doc.slug}`,
+      `Docs, props and accessibility notes: https://ui.heigin.com${docPath(doc)}`,
     ].join("\n");
 
   return (
     <article className="page" data-testid={`component-page-${doc.slug}`}>
       <PageMeta title={doc.title} description={doc.description} />
       <header className="page__header">
-        <p className="eyebrow">{doc.group}</p>
+        <p className="eyebrow">{foundations.includes(doc) ? "Design system" : doc.group === "CRM patterns" ? "Blocks" : "Components · " + componentCategory(doc.slug)}</p>
         <h1>{doc.title}</h1>
         <p className="lede">{doc.description}</p>
         <div className="meta-row">
-          <EvidenceBadge evidence={doc.evidence} />
           {manifest && (manifest.client ? <Badge tone="outline">Client Component</Badge> : <Badge tone="outline">Server-safe</Badge>)}
           {manifest && manifest.internalDependencies.length > 0 && (
             <Badge tone="outline" style={{ maxWidth: "100%", whiteSpace: "normal", height: "auto", minHeight: 20, lineHeight: 1.5 }}>
@@ -128,9 +126,10 @@ export function ComponentPage({ doc }: { doc: ComponentDocEntry }) {
             </Badge>
           )}
         </div>
-        <p className="muted small evidence-note">
-          <strong>Evidence:</strong> {doc.evidenceNote}
-        </p>
+        <details className="muted small evidence-note">
+          <summary>Design notes</summary>
+          <EvidenceBadge evidence={doc.evidence} /> {doc.evidenceNote}
+        </details>
       </header>
 
       {doc.playground && (
@@ -188,7 +187,7 @@ export function ComponentPage({ doc }: { doc: ComponentDocEntry }) {
   );
 }
 
-function CardPreview({ doc }: { doc: ComponentDocEntry }) {
+export function CardPreview({ doc }: { doc: ComponentDocEntry }) {
   if (doc.playground) {
     const defaults = Object.fromEntries(
       Object.entries(doc.playground.controls).map(([key, ctrl]) => [key, ctrl.default]),
@@ -209,50 +208,4 @@ function CardPreview({ doc }: { doc: ComponentDocEntry }) {
 function LazyCardDemo({ slug, file }: { slug: string; file: string }) {
   const { Demo } = useLazyExample(slug, file);
   return Demo ? <DemoBoundary><Demo /></DemoBoundary> : null;
-}
-
-export function ComponentIndexPage({ docs, base, title, intro }: { docs: ComponentDocEntry[]; base: string; title: string; intro?: string }) {
-  const groups = [...new Set(docs.map((d) => d.group))];
-  const description = intro ?? `${docs.length} components with live previews, copyable source, props generated from the types, and accessibility notes.`;
-  return (
-    <article className="page">
-      <PageMeta title={title} description={description} ogType="website" />
-      <header className="page__header">
-        <h1>{title}</h1>
-        <p className="lede">{description}</p>
-      </header>
-      {groups.map((group) => (
-        <section key={group} aria-labelledby={`g-${group}`}>
-          <h2 id={`g-${group}`}>{group}</h2>
-          <ul className="card-grid">
-            {docs
-              .filter((d) => d.group === group)
-              .map((d) => (
-                <li key={d.slug}>
-                  <Card interactive padding="none" className="index-card">
-                    <div className="index-card__preview">
-                      <CardPreview doc={d} />
-                    </div>
-                    <div style={{ padding: "12px 16px", display: "flex", flexDirection: "column", gap: 8, alignItems: "flex-start" }}>
-                      <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                        <a href={href(`${base}/${d.slug}`)} className="stretched-link">
-                          {d.title}
-                        </a>
-                        {isNewPath(`${base}/${d.slug}`) && (
-                          <Badge tone="info" size="sm">
-                            New
-                          </Badge>
-                        )}
-                      </div>
-                      <p className="muted small">{d.description}</p>
-                      <EvidenceBadge evidence={d.evidence} />
-                    </div>
-                  </Card>
-                </li>
-              ))}
-          </ul>
-        </section>
-      ))}
-    </article>
-  );
 }
