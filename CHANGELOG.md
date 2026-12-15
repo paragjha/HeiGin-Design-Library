@@ -4,6 +4,12 @@ All notable changes to `@heigin/ui` are recorded here. This project follows [Sem
 
 ## Unreleased
 
+### Changed — 2026-12-15
+
+- HeiGin UI now groups reusable primitives under Design System. Choose a primary color and typeface, preview the result and download the React source and theme as a ZIP.
+- Browse Components, Blocks and Templates separately. The Components gallery groups all 37 examples by use and includes light and dark previews for 22 Kokonut UI components.
+- The upload and onboarding demos now use changelog photography. Onboarding starts with Parag Jha.
+
 ### Added — 2026-12-14
 
 - `OnboardingFlow` — Guided setup with a dark split layout, a step indicator and a centred finish. [Reference](https://vibrant.design/feed/4rv6iwf-supercmd-onboarding-flow)
