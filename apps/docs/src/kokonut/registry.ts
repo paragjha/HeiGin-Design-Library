@@ -24,13 +24,6 @@ export interface KokonutItem {
 
 export const kokonutItems = meta as KokonutItem[];
 
-export const kokonutGroups: ReadonlyArray<{ id: KokonutCategory; label: string }> = [
-  { id: "ai", label: "AI" },
-  { id: "cards", label: "Cards" },
-  { id: "navigation", label: "Navigation" },
-  { id: "media", label: "Media" },
-];
-
 export const kokonutPath = (slug: string) => `/components/${slug}`;
 
 export const kokonutPreviewUrl = (slug: string, theme: "light" | "dark") => `/kokonut-preview.html?c=${slug}&theme=${theme}`;

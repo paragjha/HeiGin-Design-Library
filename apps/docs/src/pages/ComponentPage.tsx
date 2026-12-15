@@ -8,7 +8,7 @@ import { Playground } from "../components/Playground";
 import { packageInstalls, type InstallOption } from "../components/PreviewShell";
 import { PropsTable } from "../components/PropsTable";
 import type { ComponentDocEntry, Evidence } from "../content/types";
-import { docPath, foundations } from "../studio/library";
+import { componentCategory, docPath, foundations } from "../studio/library";
 import { PACKAGE_NAME, getManifest } from "../lib/source";
 
 const exampleModules = import.meta.glob("../examples/*/*.tsx", { import: "default" }) as Record<string, () => Promise<React.ComponentType>>;
@@ -115,7 +115,7 @@ export function ComponentPage({ doc }: { doc: ComponentDocEntry }) {
     <article className="page" data-testid={`component-page-${doc.slug}`}>
       <PageMeta title={doc.title} description={doc.description} />
       <header className="page__header">
-        <p className="eyebrow">{foundations.includes(doc) ? "Design system" : doc.group === "CRM patterns" ? "Blocks" : doc.group}</p>
+        <p className="eyebrow">{foundations.includes(doc) ? "Design system" : doc.group === "CRM patterns" ? "Blocks" : "Components · " + componentCategory(doc.slug)}</p>
         <h1>{doc.title}</h1>
         <p className="lede">{doc.description}</p>
         <div className="meta-row">

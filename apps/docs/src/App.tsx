@@ -5,7 +5,9 @@ import {
   BookOpen,
   ChevronDown,
   ChevronRight,
-  CreditCard,
+  ChartNoAxesCombined,
+  Images,
+  Workflow,
   Layers,
   LayoutTemplate,
   Menu,
@@ -24,7 +26,7 @@ import { href, navigate as routerNavigate, useRoute } from "./lib/router";
 import { PLAYGROUND_ENABLED } from "./lib/features";
 import { isNewPath } from "./lib/new-items";
 import { GitHubMark, LogoMark } from "./components/Logo";
-import { sections, foundations, components, blocks, docPath } from "./studio/library";
+import { sections, foundations, componentCatalog, componentCategories, blocks, docPath } from "./studio/library";
 const Catalog = React.lazy(() => import("./studio/Catalog"));
 const SystemPage = React.lazy(() => import("./studio/SystemPage"));
 const BuilderPage = React.lazy(() => import("./builder/BuilderPage").then((m) => ({ default: m.BuilderPage })));
@@ -48,7 +50,7 @@ const KokonutPage = React.lazy(() => import("./pages/KokonutPage").then((m) => (
 import { componentDocs } from "./content/components";
 import { patternDocs } from "./content/patterns";
 import { templates } from "./generated/catalog";
-import { kokonutGroups, kokonutItems, kokonutPath } from "./kokonut/registry";
+import { kokonutItems } from "./kokonut/registry";
 
 const IS_MAC = typeof navigator !== "undefined" && /Mac|iPod|iPhone|iPad/.test(navigator.userAgent);
 const MOD_KEY = IS_MAC ? "⌘" : "Ctrl";
@@ -68,11 +70,13 @@ interface NavSection {
   items: NavItem[];
 }
 
-const KOKONUT_GROUP_ICONS: Record<string, LucideIcon> = {
-  ai: Sparkles,
-  cards: CreditCard,
-  navigation: Navigation,
-  media: LayoutTemplate,
+const categoryIcons: Record<string, LucideIcon> = {
+  "Visuals": Sparkles,
+  "AI & input": Layers,
+  "Data & charts": ChartNoAxesCombined,
+  "Workflows": Workflow,
+  "Navigation": Navigation,
+  "Media": Images,
 };
 
 const entryLink = (d: typeof componentDocs[number]) => ({ path: docPath(d), label: d.title });
@@ -88,10 +92,9 @@ const nav: NavSection[] = [
     items: [
       { path: "/components", label: "All components" },
       { path: "/showcase", label: "Gallery" },
-      ...components.map(entryLink),
-      ...kokonutGroups.flatMap((g) => [
-        { path: `#kokonut-${g.id}`, label: g.label, heading: true, icon: KOKONUT_GROUP_ICONS[g.id] },
-        ...kokonutItems.filter((i) => i.category === g.id).map((i) => ({ path: kokonutPath(i.slug), label: i.title })),
+      ...componentCategories.flatMap(category => [
+        { path: "#" + category, label: category, heading: true, icon: categoryIcons[category] },
+        ...componentCatalog.filter(i => i.category === category).map(i => ({ path: i.path, label: i.title })),
       ]),
     ],
   },
@@ -255,10 +258,11 @@ function buildSearchItems(): SearchItem[] {
   ];
   for (const section of sections) {
     items.push({ label: section.label, group: "Pages", path: section.path });
+    if (section.path === "/components") continue;
     for (const d of section.entries) items.push({ ...entryLink(d), group: section.label });
   }
-  for (const i of kokonutItems) {
-    items.push({ label: i.title, group: "Components", path: kokonutPath(i.slug) });
+  for (const i of componentCatalog) {
+    items.push({ label: i.title, group: "Components · " + i.category, path: i.path });
   }
   for (const t of templates) {
     items.push({ label: t.title, group: "Templates", path: `/templates/${t.name}` });
@@ -342,7 +346,7 @@ function CommandPalette({ open, onClose }: { open: boolean; onClose: () => void 
             ref={inputRef}
             type="text"
             className="cmd-palette__input"
-            placeholder="Search components, patterns, pages..."
+            placeholder="Search components, blocks, pages..."
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             onKeyDown={handleKeyDown}

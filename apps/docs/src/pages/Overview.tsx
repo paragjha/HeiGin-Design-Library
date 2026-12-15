@@ -26,12 +26,13 @@ function Artwork({ slug }: { slug: string }) {
   return doc ? <div className="mini-live"><CardPreview doc={doc} /></div> : null;
 }
 
-export function FeatureTile({ slug, title, path, template = false }: {
-  slug: string; title: string; path: string; template?: boolean;
+export function FeatureTile({ slug, title, path, template = false, thumbnail }: {
+  slug: string; title: string; path: string; template?: boolean; thumbnail?: string;
 }) {
   return <div className="feature-tile">
     <div className={"feature-art art-" + slug} inert aria-hidden="true">
-      {template ? <img src={"/changelog-art/previews/" + slug + ".webp"} loading="lazy" alt="" /> : <Artwork slug={slug} />}
+      {thumbnail ? <img className="catalog-shot" loading="lazy" src={thumbnail} alt="" /> :
+        template ? <img src={"/changelog-art/previews/" + slug + ".webp"} loading="lazy" alt="" /> : <Artwork slug={slug} />}
     </div>
     <a href={path}>{title}<ArrowUpRight size={16} /></a>
   </div>;

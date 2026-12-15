@@ -391,3 +391,31 @@ test("catalog filters focus on composed components and preserve primitive docume
   await page.getByRole("link", { name: "Tabs", exact: true }).click();
   await expect(page).toHaveURL(/\/components\/tabs$/);
 });
+
+test("the component gallery mixes sources by use and provides light and dark previews", async ({ page }) => {
+  await page.emulateMedia({ colorScheme: "dark" });
+  await page.goto("/components");
+  const gallery = page.locator(".catalog");
+  const galleryItems: { slug: string }[] = JSON.parse(await readFile("apps/docs/src/kokonut/meta.json", "utf8"));
+  const shots = gallery.locator("img.catalog-shot");
+  await expect(shots).toHaveCount(galleryItems.length);
+  await expect(gallery.getByText(/Community/i)).toHaveCount(0);
+  for (const mode of ["dark", "light"]) {
+    if (mode === "light") await page.getByRole("button", { name: "Switch to light mode" }).click();
+    await expect(shots.first()).toHaveAttribute("src", new RegExp(mode + "\\.webp$"));
+    const paths = await shots.evaluateAll(async nodes => Promise.all(nodes.map(async node => {
+      const image = node as HTMLImageElement;
+      image.loading = "eager";
+      await image.decode();
+      return image.getAttribute("src");
+    })));
+    expect(paths.sort()).toEqual(galleryItems.map(i => "/component-art/" + i.slug + "-" + mode + ".webp").sort());
+  }
+  await gallery.getByRole("button", { name: "Data & charts" }).click();
+  await expect(gallery.getByRole("link", { name: "Dotted chart" })).toBeVisible();
+  await expect(gallery.getByRole("link", { name: "Activity Terrain" })).toBeVisible();
+  await gallery.getByRole("searchbox").fill("metric");
+  await gallery.getByRole("link", { name: "Metric Card" }).click();
+  await expect(page).toHaveURL(/\/components\/metric-card$/);
+  await expect(page.getByTestId("kokonut-page-metric-card")).toBeVisible();
+});
