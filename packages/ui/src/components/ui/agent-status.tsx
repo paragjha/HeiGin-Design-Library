@@ -39,6 +39,12 @@ const QUADS = f(".#.#.", "##.##", ".....", "##.##", ".#.#.");
 const HASH = f(".#.#.", "#####", ".#.#.", "#####", ".#.#.");
 const DISC = f(".###.", "#####", "##.##", "#####", ".###.");
 const DIAMOND = f("..#..", ".###.", "##.##", ".###.", "..#..");
+const SQUARE = f("#####", "#...#", "#...#", "#...#", "#####");
+// The small states the ring shrinks through before it grows back.
+const SMALL_RING = f(".....", ".###.", ".#.#.", ".###.", ".....");
+const SMALL_DIAMOND = f(".....", "..#..", ".#.#.", "..#..", ".....");
+const SMALL_PLUS = f(".....", "..#..", ".###.", "..#..", ".....");
+const DOT = f(".....", ".....", "..#..", ".....", ".....");
 
 const rep = (frame: Frame, n: number) => Array<Frame>(n).fill(frame);
 
@@ -65,22 +71,25 @@ const RUNNING: Frame[] = Array.from({ length: 16 }, (_, step) =>
   ]),
 );
 
-/** Searching: a magnifier, lens and handle, turning a quarter at a time. */
+/**
+ * Searching: a small magnifier, a 2 × 2 lens and its handle, tumbling a quarter turn every other frame
+ * while it circles the grid, past a dim dot it hasn't found yet.
+ */
 const LENS: [number, number, string][] = [
-  [0, 0, "2"], [1, 0, "3"], [2, 0, "2"], [0, 1, "2"], [1, 1, "1"], [2, 1, "2"],
-  [0, 2, "1"], [1, 2, "2"], [2, 2, "2"], [3, 3, "2"], [4, 4, "3"],
+  [0, 0, "3"], [1, 0, "2"], [0, 1, "2"], [1, 1, "1"], [2, 1, "2"], [2, 2, "3"],
 ];
 const turn = (cells: [number, number, string][], q: number) =>
   cells.map(([x, y, s]): [number, number, string] => {
     let [a, b] = [x, y];
-    for (let i = 0; i < q; i++) [a, b] = [4 - b, a];
+    for (let i = 0; i < q; i++) [a, b] = [2 - b, a];
     return [a, b, s];
   });
-const SEARCHING: Frame[] = [0, 1, 2, 3].flatMap((q) => {
-  const still = grid(turn(LENS, q));
-  // The glint walks round the lens while it holds.
-  const glint = grid(turn(LENS.map(([x, y, s]) => [x, y, x === 1 && y === 1 ? "3" : s === "3" ? "2" : s]), q));
-  return [still, still, glint, glint, still, still];
+const ORBIT: [number, number][] = [[0, 0], [1, 0], [2, 0], [2, 1], [2, 2], [1, 2], [0, 2], [0, 1]];
+const SEARCHING: Frame[] = Array.from({ length: 16 }, (_, step) => {
+  const [ox, oy] = ORBIT[step % 8]!;
+  const lens = turn(LENS, Math.floor(step / 2) % 4).map(([x, y, s]): [number, number, string] => [x + ox, y + oy, s]);
+  const target: [number, number, string][] = lens.some(([x, y]) => x === 4 && y === 4) ? [] : [[4, 4, "1"]];
+  return grid([...target, ...lens]);
 });
 
 /** Writing: three lines that settle, then get wiped and typed again. */
@@ -96,22 +105,28 @@ const WRITING: Frame[] = [
   ...[1, 2, 3].map((n) => bars(5, 4, n)),
   ...[0, 1, 2, 3, 4, 3, 2, 1, 0].flatMap((hi, i) => [bars(5, 4, i % 4 < 2 ? 3 : 4, hi), bars(5, 4, i % 4 < 2 ? 3 : 4, hi)]),
   ...rep(bars(5, 4, 3), 6),
+  // Committed: the lines darken, clear, and a cursor starts the next one.
+  bars(5, 4, 3).replace(/#/g, "1"),
+  bars(5, 4, 3).replace(/#/g, "1"),
   grid([]),
   grid([]),
+  grid([[0, 0, "3"]]),
 ];
 
 /** Asking: a question mark that shimmers, then is drawn again cell by cell. */
 const QUESTION: [number, number][] = [[1, 0], [2, 0], [3, 0], [3, 1], [2, 2], [2, 4]];
 const ASKING: Frame[] = [
   ...rep(grid(QUESTION.map(([x, y]) => [x, y, "#"])), 30),
+  grid(QUESTION.map(([x, y]) => [x, y, "1"])),
   grid([]),
   grid([]),
   ...QUESTION.map((_, i) => grid(QUESTION.slice(0, i + 1).map(([x, y]) => [x, y, "#"]))),
 ];
 
 const THINKING: Frame[] = [
-  ...rep(RING, 2), ...rep(THICK, 2), ...rep(QUADS, 4), ...rep(RING, 4),
-  ...rep(THICK, 3), ...rep(QUADS, 4), ...rep(HASH, 1), ...rep(DISC, 1), ...rep(DIAMOND, 3),
+  ...rep(RING, 2), ...rep(THICK, 2), ...rep(QUADS, 4), ...rep(RING, 2), ...rep(SQUARE, 1), ...rep(RING, 2),
+  ...rep(THICK, 3), ...rep(QUADS, 4), ...rep(HASH, 1), ...rep(DISC, 1), ...rep(DIAMOND, 2),
+  SMALL_RING, SMALL_DIAMOND, SMALL_PLUS, ...rep(DOT, 2), SMALL_PLUS, SMALL_RING,
 ];
 
 const SPRITES: Record<AgentStatusKind, Frame[]> = {
