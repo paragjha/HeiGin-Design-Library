@@ -58,7 +58,7 @@ const tour = motionConfig.tour;
 tour.backdrop = asset("covers/landscape.webp");
 tour.avatars = [1, 2, 3, 4, 5].map((n) => ({ src: asset(`people/crew-0${n}.webp`), initials: "" }));
 tour.page.photo = asset("people/crew-01.webp");
-tour.page.work.forEach((w, i) => (w.src = asset(`ui/${["metric-card", "approval-card", "table"][i]}.webp`)));
+tour.page.work.forEach((w, i) => (w.src = asset(`covers/${["ribbed-magenta", "ember", "ribbed-ember"][i]}.webp`)));
 tour.page.notes.forEach((n, i) => (n.src = asset(`covers/${["landscape", "meadow", "hills", "aurora"][i]}.webp`)));
 motionConfig.island.sections.forEach((s, i) => (s.src = asset(`covers/${["landscape", "aurora", "hills"][i % 3]}.webp`)));
 
