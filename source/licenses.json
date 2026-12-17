@@ -133,6 +133,12 @@
     "launch-routing-page": "pro",
     "dashboard-core": "pro",
     "dashboard-shell": "pro",
-    "dashboard-home": "pro"
+    "dashboard-home": "pro",
+    "sport-core": "pro",
+    "sport-hero": "pro",
+    "sport-splits": "pro",
+    "sport-brand-system": "pro",
+    "sport-closing": "pro",
+    "sport-page": "pro"
   }
 }

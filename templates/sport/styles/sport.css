@@ -382,6 +382,7 @@
 }
 .sp-nav-secondary {
   opacity: 0;
+  visibility: hidden;
   background: rgb(255 255 255 / 0.16);
 }
 .sp-nav-primary {
@@ -390,6 +391,7 @@
 }
 .sp-nav.is-solid .sp-nav-secondary {
   opacity: 1;
+  visibility: visible;
 }
 .sp-nav.is-solid .sp-nav-primary {
   color: #fff !important;
@@ -945,7 +947,7 @@
     font-size: min(24vh, 19vw);
   }
   .sp-hero-phone {
-    height: 48vh;
+    height: 42vh;
   }
   .sp-hero-cards {
     grid-template-columns: none;
