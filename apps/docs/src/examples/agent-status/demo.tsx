@@ -7,7 +7,7 @@ export default function AgentStatusDemo() {
     <div
       style={{
         display: "grid",
-        gap: 34,
+        gap: 40,
         justifyContent: "center",
         padding: "56px 24px",
         borderRadius: 12,
