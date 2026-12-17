@@ -16,6 +16,9 @@ import { MotionPixelWipe } from "@/components/motion/motion-pixel-wipe";
 import { MotionOrbitGallery } from "@/components/motion/motion-orbit-gallery";
 import { MotionGradientFooter } from "@/components/motion/motion-gradient-footer";
 import { MotionMorphingIsland } from "@/components/motion/motion-morphing-island";
+import { MotionContractLifecycle } from "@/components/motion/motion-contract-lifecycle";
+import { MotionAgentTour } from "@/components/motion/motion-agent-tour";
+import { MotionGlowTransition } from "@/components/motion/motion-glow-transition";
 import { motionConfig } from "@/lib/motion-config";
 import "./motion.css";
 
@@ -51,6 +54,14 @@ dialog.sheet.banner.src = asset("covers/landscape.webp");
 motionConfig.drawer.cards.forEach((c, i) => (c.src = asset(`covers/${["meadow", "aurora"][i]}.webp`)));
 const ring = ["landscape", "coupe", "aurora", "ribbed-ember", "meadow", "hills", "ember", "wave-grain", "chair", "desk-field"];
 motionConfig.orbit.photos.forEach((p, i) => (p.src = asset(`covers/${ring[i % ring.length]}.webp`)));
+const tour = motionConfig.tour;
+tour.backdrop = asset("covers/landscape.webp");
+tour.avatars = [1, 2, 3, 4, 5].map((n) => ({ src: asset(`people/crew-0${n}.webp`), initials: "" }));
+tour.page.photo = asset("people/crew-01.webp");
+tour.page.work.forEach((w, i) => (w.src = asset(`covers/${["ribbed-magenta", "ember", "ribbed-ember"][i]}.webp`)));
+tour.page.notes.forEach((n, i) => (n.src = asset(`covers/${["landscape", "meadow", "hills", "aurora", "desk-field", "chair"][i % 6]}.webp`)));
+const reels = ["conversation-list-item", "approval-card", "activity-timeline", "metric-card", "table", "empty-state"];
+tour.page.videos.forEach((v, i) => (v.src = asset(`ui/${reels[i % reels.length]}.webp`)));
 motionConfig.island.sections.forEach((s, i) => (s.src = asset(`covers/${["landscape", "aurora", "hills"][i % 3]}.webp`)));
 
 // Room after a scroll-driven section, so the page can scroll past its last step.
@@ -130,6 +141,14 @@ const SECTIONS: Record<string, () => ReactElement> = {
     </>
   ),
   island: () => <MotionMorphingIsland />,
+  lifecycle: () => <MotionContractLifecycle />,
+  tour: () => <MotionAgentTour />,
+  glow: () => (
+    <>
+      <MotionGlowTransition />
+      <MotionTextReveal />
+    </>
+  ),
 };
 
 function Preview() {
@@ -151,6 +170,9 @@ function Preview() {
       <MotionHorizonGradient />
       <MotionPixelWipe />
       <MotionOrbitGallery />
+      <MotionContractLifecycle />
+      <MotionAgentTour />
+      <MotionGlowTransition />
       <MotionMorphingIsland />
       <MotionGradientFooter />
     </>

@@ -358,6 +358,192 @@ export const motionConfig = {
       { name: "Pipeline", text: "Every deal on one board, moved by the conversations behind it.", alt: "" },
     ] as { name: string; text: string; src?: string; alt: string }[],
   },
+
+  /**
+   * An accordion of steps beside a pastel panel. Each step has its own card that plays out what the
+   * step does: a draft writes itself, a risky clause gets flagged and fixed, a counter-offer is agreed,
+   * two signatures are drawn and the health rings fill. Steps advance on their own until someone picks one.
+   */
+  lifecycle: {
+    title: "Contracts, from first draft to renewal.",
+    text: "HeiGin drafts, reviews and tracks every agreement, so legal is never the bottleneck.",
+    /** Seconds each step holds before the next opens. Set 0 to advance only on click. */
+    interval: 6.5,
+    draft: {
+      label: "Draft",
+      text: "Start from your own playbook. HeiGin writes the first version in seconds.",
+      title: "Mutual NDA",
+      meta: "Acme Inc. × Northwind",
+      status: "Drafting",
+      prompt: "2-year term, Delaware law, mutual",
+      clauses: [
+        { name: "Definitions", note: "Standard" },
+        { name: "Confidential information", note: "Standard" },
+        { name: "Term and termination", note: "2 years" },
+      ],
+    },
+    review: {
+      label: "Review",
+      text: "Every clause checked against your standards, with risks flagged before you read a word.",
+      title: "Master Services Agreement",
+      meta: "Section 7 · Liability",
+      status: "High risk",
+      resolved: "Resolved",
+      before: "Supplier’s total liability under this Agreement shall be",
+      risky: "unlimited",
+      fix: "capped at 12 months of fees",
+      after: ", except for gross negligence.",
+      flag: { title: "Uncapped liability", text: "Your playbook caps liability at 12 months of fees.", accept: "Accept change", ignore: "Ignore" },
+    },
+    negotiate: {
+      label: "Negotiate",
+      text: "Counter, comment and settle changes in one thread instead of twelve emails.",
+      title: "Payment terms",
+      meta: "Northwind MSA · 2 parties",
+      status: "Open",
+      agreed: "Agreed",
+      messages: [
+        { from: "them", text: "Could we move payment to net 60?" },
+        { from: "us", text: "Net 45, and we’ll waive the setup fee." },
+        { from: "them", text: "Works for us. Accepting." },
+      ] as { from: "us" | "them"; text: string }[],
+      outcome: "Change accepted · Net 60 → Net 45",
+    },
+    sign: {
+      label: "Sign",
+      text: "Send for signature the moment both sides agree. No PDFs, no printing.",
+      title: "Mutual NDA",
+      meta: "Ready for signature",
+      body: "By signing below, both parties agree to the terms of this Mutual Non-Disclosure Agreement, effective November 19, 2026.",
+      signHere: "Sign here",
+      signedAt: ["Signed · 10:42 AM", "Signed · 10:44 AM"],
+      signers: [
+        { name: "Maya Okafor", org: "Acme Inc." },
+        { name: "Jordan Reyes", org: "Northwind" },
+      ],
+      /** "{n} of {total} signed" */
+      progress: "{n} of {total} signed",
+    },
+    track: {
+      label: "Track",
+      text: "Renewals, deadlines and obligations surfaced before they cost you.",
+      title: "Contract health",
+      meta: "12 active agreements",
+      status: "Live",
+      rings: [
+        { label: "Renewals", value: 86, color: "#f59e0b" },
+        { label: "Obligations", value: 96, color: "#22c55e" },
+        { label: "Compliance", value: 85, color: "#22c55e" },
+      ],
+      next: "Northwind MSA renews in 30 days",
+    },
+  },
+
+  /**
+   * A page assembled by a swarm of agent cursors. Each layer is measured, placed and labelled as a cursor
+   * reaches it, the page scrolls to follow the build, and a toolbar counts the layers and plays it again.
+   */
+  tour: {
+    agents: 14,
+    /** Colours the cursors cycle through. */
+    colors: ["#f43f5e", "#f59e0b", "#22c55e", "#3b82f6", "#a855f7", "#06b6d4", "#ec4899", "#eab308"],
+    /** The faces in the toolbar; leave empty for initials. */
+    avatars: [] as { src: string; initials: string }[],
+    agentsLabel: "agents",
+    layersLabel: "layers",
+    play: "Tour",
+    playing: "Touring",
+    replay: "Replay the build",
+    hint: "Auto-scroll while the swarm builds",
+    /** What the toolbar says while the swarm reads the page before it builds. */
+    scanning: "Scanning page…",
+    /** Milliseconds between layers at 1×. */
+    step: 520,
+    /** A backdrop photo behind the window; unset draws a soft gradient. */
+    backdrop: undefined as string | undefined,
+    page: {
+      name: "Noor Haddad",
+      role: "Design engineer · Lisbon",
+      photo: undefined as string | undefined,
+      bio: "I design and build software for teams that move fast. I lead design engineering at HeiGin and write about interfaces, motion and the craft of shipping.",
+      links: "Find me on GitHub, LinkedIn and YouTube, or reach me by email.",
+      workTitle: "Selected work",
+      work: [
+        { title: "Inbox that sorts itself", src: undefined as string | undefined },
+        { title: "Approvals in one tap", src: undefined as string | undefined },
+        { title: "Pipeline at a glance", src: undefined as string | undefined },
+      ],
+      notesTitle: "Field notes",
+      notesMeta: "4 trips · 120 photos",
+      notes: [
+        { caption: "Porto, March", src: undefined as string | undefined },
+        { caption: "Sintra, June", src: undefined as string | undefined },
+        { caption: "Azores, May", src: undefined as string | undefined },
+        { caption: "Madeira, Sept", src: undefined as string | undefined },
+        { caption: "Lisbon, April", src: undefined as string | undefined },
+        { caption: "Évora, Oct", src: undefined as string | undefined },
+      ],
+      talksTitle: "Talks",
+      talks: [
+        { title: "Motion that explains — Interface Week", meta: "Nov 2026 · 300 seats" },
+        { title: "Shipping design systems with agents — Config Lisbon", meta: "Sep 2026 · 180 seats" },
+        { title: "The quiet dashboard — Product Circle", meta: "Jun 2026 · 90 seats" },
+      ],
+      quoteTitle: "Kind words",
+      quoteCount: "1 / 4",
+      quote: "“Bring Noor an idea you can’t quite explain. You’ll get back something better than you pictured.”",
+      quoteBy: "Ines Duarte · Head of Product",
+      videosTitle: "Latest videos",
+      videosLink: "Channel ↗",
+      videos: [
+        { title: "Designing an inbox that sorts itself", meta: "12K views · 2 days ago", src: undefined as string | undefined },
+        { title: "Approvals in one tap, start to finish", meta: "8.4K views · 1 week ago", src: undefined as string | undefined },
+        { title: "Motion that explains, not decorates", meta: "21K views · 2 weeks ago", src: undefined as string | undefined },
+        { title: "Building a metric card from scratch", meta: "6.1K views · 3 weeks ago", src: undefined as string | undefined },
+        { title: "Tables people actually read", meta: "9.8K views · 1 month ago", src: undefined as string | undefined },
+        { title: "Empty states with a point of view", meta: "4.3K views · 1 month ago", src: undefined as string | undefined },
+      ],
+      contributionsTitle: "Shipping streak",
+      contributions: "1,238 contributions in the last 6 months",
+    },
+  },
+
+  /**
+   * A dark hero with a violet horizon glowing at its foot. Scroll and the horizon rises into a vast arc that
+   * sweeps over the page; behind it a blueprint of the app draws itself, fills in as the real screen, and the
+   * camera pushes in.
+   */
+  glow: {
+    nav: ["Product", "Agents", "Customers", "Pricing", "Docs"],
+    headline: "Design-led software for busy teams.",
+    primary: { label: "Book a demo", href: "#demo" },
+    secondary: { label: "Ask AI", href: "#ask" },
+    stats: [
+      { value: "4.2M", label: "messages sorted" },
+      { value: "50+", label: "teams on board" },
+      { value: "9/10", label: "renew each year" },
+    ],
+    /** The glow: rim, core and haze. */
+    colors: { rim: "#f4f1ff", peak: "#ffc8a6", core: "#8b7cff", haze: "#4b3fd8", night: "#05060f", paper: "#f4f4f6" },
+    /** The close-up the camera lands on after the light flip: a white phone with the mark and a line typing in. */
+    outro: { time: "12:00", headline: "Built for busy teams." },
+    screen: {
+      time: "9:41",
+      greeting: "Good morning, Ren",
+      lines: [
+        { lead: "Your inbox is", value: "sorted" },
+        { lead: "Replies drafted", value: "12" },
+        { lead: "Waiting on you", value: "3 approvals" },
+        { lead: "Renewing soon", value: "Northwind" },
+      ],
+      cta: "Review the queue",
+      listTitle: "This week",
+      list: [
+        { name: "Northwind renewal", meta: "Due Friday", value: "$48k" },
+        { name: "Acme onboarding", meta: "Kick-off Tuesday", value: "12 seats" },
+      ],
+    },
+  },
 };
 
 export type MotionConfig = typeof motionConfig;
