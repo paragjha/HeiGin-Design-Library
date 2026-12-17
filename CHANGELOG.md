@@ -11,6 +11,7 @@ All notable changes to `@heigin/ui` are recorded here. This project follows [Sem
 - The upload and onboarding demos now use changelog photography. Onboarding starts with Parag Jha.
 
 ### Added — 2026-12-17
+- Three more motion sections in `templates/motion`: `motion-contract-lifecycle` (an accordion of five contract steps, each with its own small scene, beside a gradient panel; [reference](https://vibrant.design/feed/aihqg2d-contract-lifecycle-feature-section)), `motion-agent-tour` (a page builds itself under a swarm of agent cursors, with rulers, guides and a measured selection; [reference](https://vibrant.design/feed/nhj3v11-agent-page-tour-cursors)) and `motion-glow-transition` (a violet horizon rises into an arc over the hero and opens onto an app blueprint that fills in as the real screen; [reference](https://vibrant.design/feed/o9auqyd-glowing-horizon-page-transition)). All tier `pro`.
 
 - `OtpInput` — A one-time code field whose digits grow out of dashes, with a sliding caret, a checking sweep, and error and success states. [Reference](https://vibrant.design/feed/f235hcf-dash-otp-input)
 - `AgentStatus` — Pixel sprites and a short label for what an agent is doing. [Reference](https://vibrant.design/feed/ps5k3ai-pixel-agent-status-icons)

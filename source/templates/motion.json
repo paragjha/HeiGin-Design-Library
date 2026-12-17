@@ -2,7 +2,7 @@
   "$comment": "Motion sections family. scripts/build-registry.mjs turns every entry in `items` into a registry item at /r/<name>.json; apps/docs/scripts/build-catalog.mjs turns them into /templates/<name> pages. License tier per item lives in source/licenses.json.",
   "family": "motion",
   "title": "Motion sections",
-  "intro": "Sixteen sections built around one motion idea each, in HeiGin's own style: rolling prices, stacking cards, a fly-in hero, a header that folds into a floating pill, a process rail a bead draws as you scroll, a two-panel drawer menu, a hover index, a diagonal gallery, a feature dialog, a scaling photo conveyor, a line-by-line text reveal, a horizon that rises like a sunrise, a pixel wipe, an orbiting photo ring, a gradient footer and a morphing section capsule. No animation library; each installs on its own.",
+  "intro": "Nineteen sections built around one motion idea each, in HeiGin's own style: rolling prices, stacking cards, a fly-in hero, a header that folds into a floating pill, a process rail a bead draws as you scroll, a two-panel drawer menu, a hover index, a diagonal gallery, a feature dialog, a scaling photo conveyor, a line-by-line text reveal, a horizon that rises like a sunrise, a pixel wipe, an orbiting photo ring, a gradient footer, a morphing section capsule, a contract lifecycle walkthrough, a page an agent swarm builds and a glowing horizon that opens onto the app. No animation library; each installs on its own.",
   "sourceRoot": "templates/motion",
   "liveDemo": null,
   "previewBase": "/preview/motion/index.html",
@@ -33,11 +33,18 @@
         "templates/motion/lib/motion-utils.ts",
         "templates/motion/styles/motion.css"
       ],
-      "npmDependencies": ["clsx", "tailwind-merge"],
+      "npmDependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
       "registryDependencies": [],
-      "configKeys": ["brand"],
+      "configKeys": [
+        "brand"
+      ],
       "responsive": "Shared pieces only; each section documents its own breakpoints.",
-      "replaceable": ["Brand: the HeiGin mark and name until brand.logoSrc and brand.name are set."]
+      "replaceable": [
+        "Brand: the HeiGin mark and name until brand.logoSrc and brand.name are set."
+      ]
     },
     {
       "name": "motion-pricing",
@@ -46,12 +53,22 @@
       "description": "Three plan cards with a monthly/yearly switch. Flip it and every price rolls to its new number digit by digit, gaining or dropping a column as the number grows or shrinks, while the knob smears along its track, a savings chip pops in and each plan name carries a slow shimmer.",
       "preview": "pricing",
       "client": true,
-      "files": ["templates/motion/components/motion/motion-pricing.tsx"],
-      "npmDependencies": ["@heigin/ui"],
-      "registryDependencies": ["motion-core"],
-      "configKeys": ["pricing"],
+      "files": [
+        "templates/motion/components/motion/motion-pricing.tsx"
+      ],
+      "npmDependencies": [
+        "@heigin/ui"
+      ],
+      "registryDependencies": [
+        "motion-core"
+      ],
+      "configKeys": [
+        "pricing"
+      ],
       "responsive": "Cards sit in three columns from 768px and stack below that.",
-      "replaceable": ["Plans, prices, features and links are sample content in lib/motion-config.ts."]
+      "replaceable": [
+        "Plans, prices, features and links are sample content in lib/motion-config.ts."
+      ]
     },
     {
       "name": "motion-stacking-cards",
@@ -60,12 +77,20 @@
       "description": "A stack of cards that holds the screen while you scroll. Each new card slides up through a fixed frame and covers the last one, which closes in from its edges, tilts and sinks underneath. A counter keeps your place, and a click on it jumps to any card.",
       "preview": "stack",
       "client": true,
-      "files": ["templates/motion/components/motion/motion-stacking-cards.tsx"],
+      "files": [
+        "templates/motion/components/motion/motion-stacking-cards.tsx"
+      ],
       "npmDependencies": [],
-      "registryDependencies": ["motion-core"],
-      "configKeys": ["stack"],
+      "registryDependencies": [
+        "motion-core"
+      ],
+      "configKeys": [
+        "stack"
+      ],
       "responsive": "The frame keeps an 8:5 card at every width and fits the screen height.",
-      "replaceable": ["Card photos: add a src per card in lib/motion-config.ts; cards without one show a gradient."]
+      "replaceable": [
+        "Card photos: add a src per card in lib/motion-config.ts; cards without one show a gradient."
+      ]
     },
     {
       "name": "motion-fly-in",
@@ -74,12 +99,20 @@
       "description": "A dark hero where cards keep flying in from deep inside the page toward the viewer, fading in and out around a clear centre that holds the headline. The whole field glides with the cursor, scrolling speeds it up for a moment, and the headline rises in line by line.",
       "preview": "fly-in",
       "client": true,
-      "files": ["templates/motion/components/motion/motion-fly-in.tsx"],
+      "files": [
+        "templates/motion/components/motion/motion-fly-in.tsx"
+      ],
       "npmDependencies": [],
-      "registryDependencies": ["motion-core"],
-      "configKeys": ["flyIn"],
+      "registryDependencies": [
+        "motion-core"
+      ],
+      "configKeys": [
+        "flyIn"
+      ],
       "responsive": "Full screen height; cards marked hideMobile drop out below 768px, and touch screens skip the cursor pan.",
-      "replaceable": ["Cards: add your own images to flyIn.items; with none, it draws gradient placeholders."]
+      "replaceable": [
+        "Cards: add your own images to flyIn.items; with none, it draws gradient placeholders."
+      ]
     },
     {
       "name": "motion-floating-navbar",
@@ -88,12 +121,23 @@
       "description": "A header that sits wide open over your hero and folds into a small dark floating pill once the page scrolls: its edges close in, the name folds behind the mark and the links tighten toward the centre. Scroll back to the top and it opens up again.",
       "preview": "navbar",
       "client": true,
-      "files": ["templates/motion/components/motion/motion-floating-navbar.tsx"],
-      "npmDependencies": ["@heigin/ui"],
-      "registryDependencies": ["motion-core"],
-      "configKeys": ["brand", "navbar"],
+      "files": [
+        "templates/motion/components/motion/motion-floating-navbar.tsx"
+      ],
+      "npmDependencies": [
+        "@heigin/ui"
+      ],
+      "registryDependencies": [
+        "motion-core"
+      ],
+      "configKeys": [
+        "brand",
+        "navbar"
+      ],
       "responsive": "Links show from 768px; below that the pill holds the mark and the call to action.",
-      "replaceable": ["Links, the call to action and the fold threshold live in lib/motion-config.ts."]
+      "replaceable": [
+        "Links, the call to action and the fold threshold live in lib/motion-config.ts."
+      ]
     },
     {
       "name": "motion-process-rail",
@@ -102,10 +146,16 @@
       "description": "A how-it-works row of steps along a line. As you scroll, a bead draws the line behind it, and each step lights up as the bead reaches it: its number rolls in and its image fades and scales in underneath. A click on a step scrolls the page there.",
       "preview": "process",
       "client": true,
-      "files": ["templates/motion/components/motion/motion-process-rail.tsx"],
+      "files": [
+        "templates/motion/components/motion/motion-process-rail.tsx"
+      ],
       "npmDependencies": [],
-      "registryDependencies": ["motion-core"],
-      "configKeys": ["process"],
+      "registryDependencies": [
+        "motion-core"
+      ],
+      "configKeys": [
+        "process"
+      ],
       "responsive": "From 768px the stage holds the screen while the bead travels; on phones the steps stack and all show at once.",
       "replaceable": [
         "Steps and their images live in lib/motion-config.ts; a step without an image shows its text only."
@@ -118,10 +168,19 @@
       "description": "A header with a Menu button that sweeps a drawer open from the left edge while the page dims. The label rolls to Close, the icon closes into an X and the items slide in one by one. Hovering a category opens a second panel beside it, and moving to another swaps its links.",
       "preview": "drawer",
       "client": true,
-      "files": ["templates/motion/components/motion/motion-drawer-menu.tsx"],
-      "npmDependencies": ["@heigin/ui"],
-      "registryDependencies": ["motion-core"],
-      "configKeys": ["brand", "drawer"],
+      "files": [
+        "templates/motion/components/motion/motion-drawer-menu.tsx"
+      ],
+      "npmDependencies": [
+        "@heigin/ui"
+      ],
+      "registryDependencies": [
+        "motion-core"
+      ],
+      "configKeys": [
+        "brand",
+        "drawer"
+      ],
       "responsive": "From 768px the second panel opens beside the first on hover; on phones a tap slides it in over the first, with a back button.",
       "replaceable": [
         "Categories, links, the two cards and the footer links live in lib/motion-config.ts; cards without a photo show a gradient."
@@ -134,12 +193,20 @@
       "description": "A section with a long list of names that brightens around the pointer like a lens, gliding between rows as it moves. The nearest name's photo wipes in over the last one from the side the lens is heading. It follows the page's light or dark mode.",
       "preview": "hover-index",
       "client": true,
-      "files": ["templates/motion/components/motion/motion-hover-index.tsx"],
+      "files": [
+        "templates/motion/components/motion/motion-hover-index.tsx"
+      ],
       "npmDependencies": [],
-      "registryDependencies": ["motion-core"],
-      "configKeys": ["hoverIndex"],
+      "registryDependencies": [
+        "motion-core"
+      ],
+      "configKeys": [
+        "hoverIndex"
+      ],
       "responsive": "Full screen height. From 768px the list sits centred with the photo card on its last row; on phones the list starts at the top and the card sits in the bottom corner. Touch screens move the lens by tap.",
-      "replaceable": ["Names, links and photos live in lib/motion-config.ts; a name without a photo shows a gradient."]
+      "replaceable": [
+        "Names, links and photos live in lib/motion-config.ts; a name without a photo shows a gradient."
+      ]
     },
     {
       "name": "motion-diagonal-gallery",
@@ -148,10 +215,16 @@
       "description": "A gallery that holds the screen while you scroll. Each photo moves up from the bottom-right corner to take the centre and pushes the last one to the top left, while its caption swaps line by line and a large step number rolls to match.",
       "preview": "diagonal",
       "client": true,
-      "files": ["templates/motion/components/motion/motion-diagonal-gallery.tsx"],
+      "files": [
+        "templates/motion/components/motion/motion-diagonal-gallery.tsx"
+      ],
       "npmDependencies": [],
-      "registryDependencies": ["motion-core"],
-      "configKeys": ["diagonal"],
+      "registryDependencies": [
+        "motion-core"
+      ],
+      "configKeys": [
+        "diagonal"
+      ],
       "responsive": "The photo keeps a 3:4 shape and fits the screen height; on phones the caption moves under the photo and the step number hides.",
       "replaceable": [
         "The headline, captions and photos live in lib/motion-config.ts; photos without a src show a gradient."
@@ -164,10 +237,16 @@
       "description": "A feature tile that opens a detail sheet. The page dims and blurs, the sheet rises in from the bottom of the window, and on close it drops away on a quicker leg of its own. Either can interrupt the other. Built on the native dialog element, so focus stays inside and Escape closes it.",
       "preview": "feature-dialog",
       "client": true,
-      "files": ["templates/motion/components/motion/motion-feature-dialog.tsx"],
+      "files": [
+        "templates/motion/components/motion/motion-feature-dialog.tsx"
+      ],
       "npmDependencies": [],
-      "registryDependencies": ["motion-core"],
-      "configKeys": ["featureDialog"],
+      "registryDependencies": [
+        "motion-core"
+      ],
+      "configKeys": [
+        "featureDialog"
+      ],
       "responsive": "The tile lays out side by side from 768px and stacks below that; the sheet fills the width on phones.",
       "replaceable": [
         "Tile and sheet copy, the stats and every image live in lib/motion-config.ts; images without a src show a gradient."
@@ -180,10 +259,16 @@
       "description": "A conveyor of square photos on one baseline, each a fixed ratio larger than the one behind it, so they shrink smoothly as they travel and leave the edge still a third of the lead photo's size. It drifts on its own, speeds up while the page scrolls, follows a drag and steps one photo with the arrows or the arrow keys.",
       "preview": "scale-slider",
       "client": true,
-      "files": ["templates/motion/components/motion/motion-scale-slider.tsx"],
+      "files": [
+        "templates/motion/components/motion/motion-scale-slider.tsx"
+      ],
       "npmDependencies": [],
-      "registryDependencies": ["motion-core"],
-      "configKeys": ["scaleSlider"],
+      "registryDependencies": [
+        "motion-core"
+      ],
+      "configKeys": [
+        "scaleSlider"
+      ],
       "responsive": "Full screen height; wider screens show more photos (three to six), so the lead photo never outgrows the height.",
       "replaceable": [
         "Photos live in lib/motion-config.ts; slides without a src show a gradient. Add at least seven for the widest screens."
@@ -196,12 +281,20 @@
       "description": "A large statement that rises into place line by line, each line out of its own mask, the first time it scrolls into view. The parts you mark strong read in full ink and the rest in muted grey.",
       "preview": "text-reveal",
       "client": true,
-      "files": ["templates/motion/components/motion/motion-text-reveal.tsx"],
+      "files": [
+        "templates/motion/components/motion/motion-text-reveal.tsx"
+      ],
       "npmDependencies": [],
-      "registryDependencies": ["motion-core"],
-      "configKeys": ["textReveal"],
+      "registryDependencies": [
+        "motion-core"
+      ],
+      "configKeys": [
+        "textReveal"
+      ],
       "responsive": "Lines are measured from the real layout and re-measured on resize, so the reveal follows however the text wraps.",
-      "replaceable": ["The statement lives in lib/motion-config.ts as a list of segments."]
+      "replaceable": [
+        "The statement lives in lib/motion-config.ts as a list of segments."
+      ]
     },
     {
       "name": "motion-horizon-gradient",
@@ -210,10 +303,16 @@
       "description": "A dark section that rises over the page like the night side of a planet, with sunrise burning on its edge from white through gold and orange into red and a thin blue rim along the limb. The curve flattens as you scroll until it fills the screen, then it lifts away into a sunrise glow over the light section that follows. The glow is worked out per pixel on one canvas, and each headline rises in only once its scene has settled.",
       "preview": "horizon",
       "client": true,
-      "files": ["templates/motion/components/motion/motion-horizon-gradient.tsx"],
+      "files": [
+        "templates/motion/components/motion/motion-horizon-gradient.tsx"
+      ],
       "npmDependencies": [],
-      "registryDependencies": ["motion-core"],
-      "configKeys": ["horizon"],
+      "registryDependencies": [
+        "motion-core"
+      ],
+      "configKeys": [
+        "horizon"
+      ],
       "responsive": "The stage holds the full screen at every width; below 1024px the note and button move under the headline, and on phones everything stacks in one column.",
       "replaceable": [
         "The three scenes' copy, the colour ramp, the dark side's colour, the curve, glow height and scroll length live in lib/motion-config.ts."
@@ -226,10 +325,16 @@
       "description": "A dark hero breaks up into square cells as you scroll, flipping to the light section underneath in a ragged front, with a few cells passing through two accent colours on the way. The front is seeded, so it breaks up the same way on every load and runs backwards when you scroll up. The hero copy leaves just before the first cell under it changes, and the next headline rises only once every cell under it has turned light.",
       "preview": "pixel-wipe",
       "client": true,
-      "files": ["templates/motion/components/motion/motion-pixel-wipe.tsx"],
+      "files": [
+        "templates/motion/components/motion/motion-pixel-wipe.tsx"
+      ],
       "npmDependencies": [],
-      "registryDependencies": ["motion-core"],
-      "configKeys": ["pixelWipe"],
+      "registryDependencies": [
+        "motion-core"
+      ],
+      "configKeys": [
+        "pixelWipe"
+      ],
       "responsive": "Cells keep their size and the grid fills the screen at every width; on phones the copy stacks in one column.",
       "replaceable": [
         "Both scenes' copy, the cell size, how ragged the front is, the accent share and colours, and the scroll length live in lib/motion-config.ts."
@@ -242,10 +347,16 @@
       "description": "A ring of photos in soft, hand-cut shapes turns around the headline as the page scrolls, and visitors can grab it and throw it round or turn it with the arrow keys. The shapes turn with the ring while every photo stays upright, and they stretch a little when it spins fast, easing back through a small spring.",
       "preview": "orbit",
       "client": true,
-      "files": ["templates/motion/components/motion/motion-orbit-gallery.tsx"],
+      "files": [
+        "templates/motion/components/motion/motion-orbit-gallery.tsx"
+      ],
       "npmDependencies": [],
-      "registryDependencies": ["motion-core"],
-      "configKeys": ["orbit"],
+      "registryDependencies": [
+        "motion-core"
+      ],
+      "configKeys": [
+        "orbit"
+      ],
       "responsive": "The ring is measured against the screen and the headline so the photos never run into the copy; on a narrow phone it runs off the sides instead of shrinking into the text.",
       "replaceable": [
         "The headline, text and photos live in lib/motion-config.ts, with the ring's radius, roundness, stretch, turns and drag switch; photos without a src show a gradient."
@@ -258,10 +369,16 @@
       "description": "A footer with a soft glow rising off its bottom edge and a giant brand name that scales to fill the width, whatever the name. The glow is layered gradients with no canvas; it drifts slowly and reacts as you scroll to it, the links get a slide-through underline, and the whole footer fades up when it arrives.",
       "preview": "footer",
       "client": true,
-      "files": ["templates/motion/components/motion/motion-gradient-footer.tsx"],
+      "files": [
+        "templates/motion/components/motion/motion-gradient-footer.tsx"
+      ],
       "npmDependencies": [],
-      "registryDependencies": ["motion-core"],
-      "configKeys": ["footer"],
+      "registryDependencies": [
+        "motion-core"
+      ],
+      "configKeys": [
+        "footer"
+      ],
       "responsive": "Four link columns on wide screens and two below 860px, where the legal row stacks; the brand name always refits to the full width.",
       "replaceable": [
         "Columns, links, legal row, the brand name, the glow colour and its arch height live in lib/motion-config.ts."
@@ -274,13 +391,85 @@
       "description": "A small dark capsule pinned to the top of the page that always names the section you are in. Click it and it grows into the section list, pick one and it grows again into a short description with a scroll-to link, then settles back down. Each grow overshoots by the same few pixels however far it goes, a collapse just settles, and Escape steps back one level at a time.",
       "preview": "island",
       "client": true,
-      "files": ["templates/motion/components/motion/motion-morphing-island.tsx"],
+      "files": [
+        "templates/motion/components/motion/motion-morphing-island.tsx"
+      ],
       "npmDependencies": [],
-      "registryDependencies": ["motion-core"],
-      "configKeys": ["island"],
+      "registryDependencies": [
+        "motion-core"
+      ],
+      "configKeys": [
+        "island"
+      ],
       "responsive": "The capsule and its two open sizes shrink a little below 480px; the sections fill the screen at every width.",
       "replaceable": [
         "Section names, descriptions, photos, labels, the morph time, overshoot and blur live in lib/motion-config.ts; photos without a src show a gradient."
+      ]
+    },
+    {
+      "name": "motion-contract-lifecycle",
+      "kind": "section",
+      "title": "Contract lifecycle",
+      "description": "A feature section that walks one contract from draft to signature. An accordion of five steps sits beside a gradient panel, and each step plays its own small scene: a prompt types out and clauses appear, a risky clause is flagged and rewritten, an offer goes back and forth to agreement, two signatures draw themselves, and three rings count up. It advances on its own while in view; click any step to jump.",
+      "preview": "lifecycle",
+      "client": true,
+      "files": [
+        "templates/motion/components/motion/motion-contract-lifecycle.tsx"
+      ],
+      "npmDependencies": [],
+      "registryDependencies": [
+        "motion-core"
+      ],
+      "configKeys": [
+        "lifecycle"
+      ],
+      "responsive": "The accordion stacks above the panel below 900px.",
+      "replaceable": [
+        "Step titles, copy, names, clauses, messages, signatures and the advance interval live in lib/motion-config.ts."
+      ]
+    },
+    {
+      "name": "motion-agent-tour",
+      "kind": "section",
+      "title": "Agent tour",
+      "description": "A page builds itself while a swarm of agent cursors works on it. Rulers, guides and a measured selection box follow each layer as it lands, the view scrolls with the build, and a small toolbar shows the crew, the layer count and a progress bar, with play, speed and replay.",
+      "preview": "tour",
+      "client": true,
+      "files": [
+        "templates/motion/components/motion/motion-agent-tour.tsx"
+      ],
+      "npmDependencies": [],
+      "registryDependencies": [
+        "motion-core"
+      ],
+      "configKeys": [
+        "tour"
+      ],
+      "responsive": "The window fills the width below 760px and the rulers hide.",
+      "replaceable": [
+        "Agent count, colours, crew photos, the page (name, bio, work, notes, talks, quote) and the step time live in lib/motion-config.ts; photos without a src show a gradient."
+      ]
+    },
+    {
+      "name": "motion-glow-transition",
+      "kind": "section",
+      "title": "Glow transition",
+      "description": "A dark hero with a violet horizon glowing at its foot. Scroll and the horizon rises into a vast arc that sweeps over the page; inside it a blueprint of the app draws itself line by line, fills in as the real screen, and the camera pushes in. Scrubbed with a short catch-up so a mouse wheel stays smooth.",
+      "preview": "glow",
+      "client": true,
+      "files": [
+        "templates/motion/components/motion/motion-glow-transition.tsx"
+      ],
+      "npmDependencies": [],
+      "registryDependencies": [
+        "motion-core"
+      ],
+      "configKeys": [
+        "glow"
+      ],
+      "responsive": "The phone keeps its proportions and sizes to the screen height; the nav links hide below 640px.",
+      "replaceable": [
+        "Nav, headline, buttons, stats, glow colours and the phone screen content live in lib/motion-config.ts."
       ]
     }
   ]

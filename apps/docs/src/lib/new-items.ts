@@ -26,6 +26,9 @@ export const NEW_SINCE: Record<string, string> = {
   "/components/storage-scanner": "2026-11-26",
   // 2026-11-28: five more motion sections, two launch pages, dashboard template
   "/templates/motion-horizon-gradient": "2026-11-28",
+  "/templates/motion-contract-lifecycle": "2026-12-17",
+  "/templates/motion-agent-tour": "2026-12-17",
+  "/templates/motion-glow-transition": "2026-12-17",
   "/templates/motion-pixel-wipe": "2026-11-28",
   "/templates/motion-orbit-gallery": "2026-11-28",
   "/templates/motion-gradient-footer": "2026-11-28",
