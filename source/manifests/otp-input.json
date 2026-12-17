@@ -1,0 +1,32 @@
+{
+  "name": "otp-input",
+  "category": "ui",
+  "entry": "components/ui/otp-input.tsx",
+  "description": "A one-time code field: dash placeholders in soft tiles, a caret tile that slides to the next slot, and digits drawn as single strokes that grow out of the dash. While the code is checked a highlight sweeps across it; a wrong code tints red and clears, a right one turns into ticks. One real input underneath, so typing, pasting and SMS autofill work as usual.",
+  "exports": [
+    "OtpInput"
+  ],
+  "types": [
+    "OtpInputProps",
+    "OtpStatus"
+  ],
+  "client": true,
+  "files": [
+    "packages/ui/src/components/ui/otp-glyphs.ts",
+    "packages/ui/src/components/ui/otp-input.module.css",
+    "packages/ui/src/components/ui/otp-input.tsx",
+    "packages/ui/src/lib/cn.ts"
+  ],
+  "styles": [
+    "packages/ui/src/styles/tokens.css"
+  ],
+  "internalDependencies": [],
+  "npmDependencies": {
+    "react": ">=18.2.0"
+  },
+  "peerDependencies": {
+    "react": ">=18.2.0"
+  },
+  "install": [],
+  "copyCommand": "node scripts/copy-component.mjs otp-input --dest <your-app>/components/heigin"
+}

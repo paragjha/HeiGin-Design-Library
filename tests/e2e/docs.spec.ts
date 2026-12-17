@@ -344,6 +344,18 @@ test("walk through setup and inspect portfolio, chart and upload previews", asyn
   await expect(page.getByRole("progressbar", { name: "Image upload" })).toBeVisible();
   await page.getByRole("button", { name: "Cancel upload" }).click();
   await expect(page.getByRole("button", { name: "Try sample image" })).toBeVisible();
+
+  await page.goto("/components/otp-input");
+  const code = page.getByRole("textbox", { name: "One-time code" });
+  await code.pressSequentially("246810");
+  await expect(page.getByRole("status").filter({ hasText: "Code accepted." })).toBeAttached({ timeout: 4000 });
+
+  await page.goto("/components/agent-status");
+  await expect(page.getByRole("status").filter({ hasText: "Running code.." }).first()).toBeVisible();
+
+  await page.goto("/components/distortion-wave");
+  await page.getByRole("button", { name: "Confirm" }).click();
+  await expect(page.getByRole("button", { name: "Start over" }).first()).toBeVisible({ timeout: 5000 });
   expect(errors).toEqual([]);
 });
 

@@ -3,6 +3,13 @@
   "sourceRoot": "packages/ui/src",
   "components": [
     {
+      "name": "agent-status",
+      "category": "ui",
+      "client": true,
+      "internalDependencies": [],
+      "install": []
+    },
+    {
       "name": "alert-dialog",
       "category": "ui",
       "client": true,
@@ -99,6 +106,15 @@
       "internalDependencies": [],
       "install": [
         "lucide-react"
+      ]
+    },
+    {
+      "name": "distortion-wave",
+      "category": "ui",
+      "client": true,
+      "internalDependencies": [],
+      "install": [
+        "distortion-waves"
       ]
     },
     {
@@ -244,6 +260,13 @@
       "install": [
         "lucide-react"
       ]
+    },
+    {
+      "name": "otp-input",
+      "category": "ui",
+      "client": true,
+      "internalDependencies": [],
+      "install": []
     },
     {
       "name": "pagination",
