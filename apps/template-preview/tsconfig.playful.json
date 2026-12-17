@@ -1,0 +1,12 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "types": ["vite/client"],
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["../../templates/playful/*"],
+      "@heigin/ui": ["../../packages/ui/src/index.ts"]
+    }
+  },
+  "include": ["playful/main.tsx", "../../templates/playful", "../../packages/ui/src/env.d.ts"]
+}

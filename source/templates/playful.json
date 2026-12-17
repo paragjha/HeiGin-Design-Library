@@ -1,0 +1,196 @@
+{
+  "$comment": "Playful family. scripts/build-registry.mjs turns every entry in `items` into a registry item at /r/<name>.json; apps/docs/scripts/build-catalog.mjs turns them into /templates/<name> pages. License tier per item lives in source/licenses.json.",
+  "family": "playful",
+  "title": "Playful",
+  "intro": "A landing page for a quirky team to-do app, loud and warm: a warped wordmark you generate from your own name, a hero where the letters part for a phone, feature rows with live app screens (your streak, Friday's demo day, the crew's leaderboard), a brand-system strip (a generative logo, a phone you turn over to find the sticker, icons that become 3D gizmos and a stick-figure scene run by a timeline) and an orange close with the whole crew celebrating round the team board.",
+  "sourceRoot": "templates/playful",
+  "liveDemo": null,
+  "previewBase": "/preview/playful/index.html",
+  "previewNote": "Shown with the HeiGin name and sample content. The portraits in the preview (Pexels stock photos) are not part of the download; empty avatars show initials and empty faces a coloured disc. The photo slots behind the leaderboard phone and on the phone's back are empty in the download and show a gradient and a plain orange back.",
+  "configFile": "lib/playful-config.ts",
+  "configVar": "playfulConfig",
+  "requirements": [
+    "React 18.2 or newer",
+    "Tailwind CSS v4",
+    "@heigin/ui 0.3.0 or newer",
+    "lucide-react for icons",
+    "A \"@/\" import alias pointing at your source root (the shadcn default)",
+    "A browser with @property and container query units for the 3D icon spin and the phone screens (every current browser)"
+  ],
+  "setup": [
+    "Install the item with the shadcn CLI. It adds the files listed above plus playful-core, which every piece shares.",
+    "Import the stylesheet once in your global CSS, after Tailwind and the HeiGin tokens: @import \"tailwindcss\"; @import \"@heigin/ui/styles.css\"; @import \"@heigin/ui/tailwind.css\"; @import \"./playful.css\";",
+    "Load Anton from Google Fonts in your document head for the wordmark and the big numbers. Without it they fall back to Impact.",
+    "Edit lib/playful-config.ts: brand.name is what the wordmark spells and brand.seed picks its warp; the copy, people, screens and panels all live there."
+  ],
+  "items": [
+    {
+      "name": "playful-core",
+      "kind": "core",
+      "title": "Playful core",
+      "description": "Shared foundation for the playful sections: the content config, the warped wordmark, the phone frame and its three live screens (profile, crew, leaderboard), the stick-figure scene with its team board, and the stylesheet.",
+      "preview": null,
+      "client": false,
+      "files": [
+        "templates/playful/lib/playful-config.ts",
+        "templates/playful/lib/playful-utils.ts",
+        "templates/playful/styles/playful.css",
+        "templates/playful/components/playful/playful-parts.tsx",
+        "templates/playful/components/playful/playful-stick.tsx"
+      ],
+      "npmDependencies": [
+        "@heigin/ui",
+        "lucide-react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [],
+      "configKeys": [
+        "brand"
+      ],
+      "responsive": "Shared pieces only; each section documents its own breakpoints.",
+      "replaceable": [
+        "The wordmark spells brand.name with a warp drawn from brand.seed.",
+        "Accent colour: brand.accent."
+      ]
+    },
+    {
+      "name": "playful-hero",
+      "kind": "section",
+      "title": "Hero with parting wordmark",
+      "description": "An orange flash with the wordmark, then a dark hero with a big headline. Scroll and the letters part to let a phone rise between them (an odd middle letter slips behind it), the page warms to orange, and five feature cards settle under the phone.",
+      "preview": "hero",
+      "client": true,
+      "files": [
+        "templates/playful/components/playful/playful-hero.tsx"
+      ],
+      "npmDependencies": [
+        "@heigin/ui",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "playful-core"
+      ],
+      "configKeys": [
+        "brand",
+        "nav",
+        "hero",
+        "profile"
+      ],
+      "responsive": "The wordmark scales to the screen; below 768px the phone is shorter and the feature cards scroll sideways.",
+      "replaceable": [
+        "Headline, text and the five features live in hero; the phone shows the profile screen from profile."
+      ]
+    },
+    {
+      "name": "playful-splits",
+      "kind": "section",
+      "title": "Feature rows",
+      "description": "Rows that alternate sides: an icon, a two-line title and a sentence beside a card holding a phone with a live screen, sliding up as each row comes into view. A photo can sit behind the phone.",
+      "preview": "splits",
+      "client": true,
+      "files": [
+        "templates/playful/components/playful/playful-splits.tsx"
+      ],
+      "npmDependencies": [
+        "@heigin/ui",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "playful-core"
+      ],
+      "configKeys": [
+        "splits",
+        "group"
+      ],
+      "responsive": "Two columns from 768px, stacked below.",
+      "replaceable": [
+        "Each row's screen is group (the crew and demo day), table (the leaderboard) or profile.",
+        "splits[].photo puts a photo behind the phone; without one the card shows a dark gradient."
+      ]
+    },
+    {
+      "name": "playful-brand-system",
+      "kind": "section",
+      "title": "Brand system",
+      "description": "Four full-screen demos on black: the wordmark with a ruler slider that warps it from straight to wild, a phone you drag or flip to find the sticker on its back, an icon picker whose slider turns a flat icon into a spinning 3D gizmo, and a stick-figure scene driven by a timeline of tracks with a playhead.",
+      "preview": "brand",
+      "client": true,
+      "files": [
+        "templates/playful/components/playful/playful-brand.tsx"
+      ],
+      "npmDependencies": [
+        "@heigin/ui",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "playful-core"
+      ],
+      "configKeys": [
+        "brandSystem",
+        "closing"
+      ],
+      "responsive": "Two columns of panels from 768px, one below.",
+      "replaceable": [
+        "Panel titles, the icon set and the timeline tracks live in brandSystem; the figures' faces are closing.crew.",
+        "brandSystem.flip.back puts a photo on the phone's back under the sticker; without one the back is plain orange."
+      ]
+    },
+    {
+      "name": "playful-closing",
+      "kind": "section",
+      "title": "Orange close",
+      "description": "The close on orange: the small wordmark and nav, two big lines, a sentence, a button, and the crew celebrating round the team board as a sticky note flies into Done, one of them holding the weekly cup.",
+      "preview": "closing",
+      "client": true,
+      "files": [
+        "templates/playful/components/playful/playful-closing.tsx"
+      ],
+      "npmDependencies": [
+        "@heigin/ui",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "playful-core",
+        "playful-hero"
+      ],
+      "configKeys": [
+        "closing"
+      ],
+      "responsive": "The scene scales with the width; the copy stays centred at every width.",
+      "replaceable": [
+        "Faces: closing.crew, left to right; empty ones show a coloured disc.",
+        "The board's column names are the StickScene board prop."
+      ]
+    },
+    {
+      "name": "playful-page",
+      "kind": "page",
+      "title": "Quirky SaaS landing page",
+      "description": "The whole page: the hero, the feature rows, the brand system and the orange close, in that order.",
+      "preview": "page",
+      "client": true,
+      "files": [
+        "templates/playful/components/playful/playful-page.tsx"
+      ],
+      "npmDependencies": [
+        "@heigin/ui",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "playful-core",
+        "playful-hero",
+        "playful-splits",
+        "playful-brand-system",
+        "playful-closing"
+      ],
+      "configKeys": [
+        "brand"
+      ],
+      "responsive": "Every section is responsive on its own, down to 375px.",
+      "replaceable": [
+        "Drop or reorder sections in playful-page.tsx."
+      ]
+    }
+  ]
+}

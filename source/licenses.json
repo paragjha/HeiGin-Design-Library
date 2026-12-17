@@ -133,6 +133,12 @@
     "launch-routing-page": "pro",
     "dashboard-core": "pro",
     "dashboard-shell": "pro",
-    "dashboard-home": "pro"
+    "dashboard-home": "pro",
+    "playful-core": "pro",
+    "playful-hero": "pro",
+    "playful-splits": "pro",
+    "playful-brand-system": "pro",
+    "playful-closing": "pro",
+    "playful-page": "pro"
   }
 }

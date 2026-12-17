@@ -9,8 +9,9 @@
     "dev:motion": "vite --config vite.motion.config.ts",
     "dev:launch": "vite --config vite.launch.config.ts",
     "dev:dashboard": "vite --config vite.dashboard.config.ts",
-    "build": "vite build && vite build --config vite.heroes.config.ts && vite build --config vite.motion.config.ts && vite build --config vite.launch.config.ts && vite build --config vite.dashboard.config.ts",
-    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.heroes.json --noEmit && tsc -p tsconfig.motion.json --noEmit && tsc -p tsconfig.launch.json --noEmit && tsc -p tsconfig.dashboard.json --noEmit"
+    "dev:playful": "vite --config vite.playful.config.ts",
+    "build": "vite build && vite build --config vite.heroes.config.ts && vite build --config vite.motion.config.ts && vite build --config vite.launch.config.ts && vite build --config vite.dashboard.config.ts && vite build --config vite.playful.config.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.heroes.json --noEmit && tsc -p tsconfig.motion.json --noEmit && tsc -p tsconfig.launch.json --noEmit && tsc -p tsconfig.dashboard.json --noEmit && tsc -p tsconfig.playful.json --noEmit"
   },
   "dependencies": {
     "@heigin/ui": "*",

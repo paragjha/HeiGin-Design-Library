@@ -82,7 +82,7 @@ function Preview({ item, height }: { item: TemplateItem; height: number }) {
 export function TemplateDetailPage({ item }: { item: TemplateItem }) {
   const paid = item.license !== "free";
   const command = `npx shadcn@latest add @heigin/${item.name}`;
-  const previewHeight = item.kind === "page" || item.family === "heroes" || item.family === "motion" || item.family === "launch" || item.family === "dashboard" ? 720 : item.name === "landing-header" ? 420 : 560;
+  const previewHeight = item.kind === "page" || item.family === "heroes" || item.family === "motion" || item.family === "launch" || item.family === "dashboard" || item.family === "playful" ? 720 : item.name === "landing-header" ? 420 : 560;
   const included = templates.filter((t) => item.registryDependencies.includes(t.name));
 
   return (
