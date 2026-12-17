@@ -41,10 +41,10 @@ function Blueprint({ draw }: { draw: React.RefObject<SVGSVGElement | null> }) {
   );
 }
 
-function Screen() {
+function Screen({ scroll }: { scroll: React.RefObject<HTMLDivElement | null> }) {
   const s = motionConfig.glow.screen;
   return (
-    <div className="gt-screen-ui flex h-full flex-col bg-[#07080c] px-[7%] pt-[5%] text-white">
+    <div ref={scroll} className="gt-screen-ui flex h-full flex-col bg-[#07080c] px-[7%] pt-[5%] text-white will-change-transform">
       <div className="flex items-center justify-between text-[clamp(11px,1.7vh,16px)] font-medium">
         <span>{s.time}</span>
         <span className="flex items-center gap-1.5" aria-hidden="true">
@@ -82,6 +82,23 @@ function Screen() {
   );
 }
 
+/** The horizon is a bell curve: a peak, the height its flanks settle at and its width. */
+function bell(W: number, H: number, a: number) {
+  const peak = lerp(0.85 * H, -0.95 * H, a);
+  const depth = lerp(0.26 * H, 1.15 * H, Math.min(1, a * 1.25));
+  const sigma = lerp(0.12 * W, 0.25 * W, a);
+  const cx = W / 2;
+  const pts: string[] = [];
+  for (let i = 0; i <= 72; i++) {
+    const x = lerp(-0.15 * W, 1.15 * W, i / 72);
+    const y = peak + depth * (1 - Math.exp(-0.5 * ((x - cx) / sigma) ** 2));
+    pts.push(`${x.toFixed(1)} ${y.toFixed(1)}`);
+  }
+  const line = `M${pts.join(" L")}`;
+  const area = `${line} L${(1.15 * W).toFixed(1)} ${H + 400} L${(-0.15 * W).toFixed(1)} ${H + 400} Z`;
+  return { line, area, peak, sigma, cx };
+}
+
 /**
  * A dark hero with a violet horizon glowing at its foot. Scroll and the horizon rises into a vast arc that
  * sweeps over the page; behind it a blueprint of the app draws itself, fills in as the real screen and the
@@ -92,7 +109,14 @@ export function MotionGlowTransition({ className }: { className?: string }) {
   const root = React.useRef<HTMLElement>(null);
   const hero = React.useRef<HTMLDivElement>(null);
   const scene = React.useRef<HTMLDivElement>(null);
-  const arc = React.useRef<HTMLDivElement>(null);
+  const arc = React.useRef<SVGSVGElement>(null);
+  const scroll = React.useRef<HTMLDivElement>(null);
+  const paper = React.useRef<HTMLDivElement>(null);
+  const bars = React.useRef<HTMLDivElement>(null);
+  const ring = React.useRef<HTMLDivElement>(null);
+  const closeUp = React.useRef<HTMLDivElement>(null);
+  const typed = React.useRef<HTMLSpanElement>(null);
+  const uid = React.useId().replace(/:/g, "");
   const wire = React.useRef<SVGSVGElement>(null);
   const device = React.useRef<HTMLDivElement>(null);
   const screen = React.useRef<HTMLDivElement>(null);
@@ -109,34 +133,77 @@ export function MotionGlowTransition({ className }: { className?: string }) {
     const paint = (p: number) => {
       const W = el.clientWidth;
       const H = window.innerHeight;
-      const a = rise(seg(p, 0.06, 0.5));
-      const rx = lerp(0.52 * W, 1.7 * W, a);
-      const ry = lerp(0.2 * H, 1.7 * H, a);
-      const top = lerp(0.84 * H, -1.5 * H, a);
-      const cy = top + ry;
-      if (arc.current) {
-        const s = arc.current.style;
-        s.width = `${2 * rx}px`;
-        s.height = `${2 * ry}px`;
-        s.transform = `translate(${W / 2 - rx}px, ${top}px)`;
-        s.opacity = String(1 - seg(p, 0.42, 0.52));
-        s.setProperty("--haze", String(1 - seg(p, 0.1, 0.34)));
+      // The dark half of the story runs over the first 72% of the scroll, the light half over the rest.
+      const q = Math.min(1, p / 0.72);
+      const a = rise(seg(q, 0.06, 0.5));
+      const b = bell(W, H, a);
+      const svg = arc.current;
+      if (svg) {
+        svg.querySelectorAll<SVGPathElement>("[data-line]").forEach((n) => n.setAttribute("d", b.line));
+        svg.querySelector<SVGPathElement>("[data-area]")?.setAttribute("d", b.area);
+        svg.querySelectorAll<SVGLinearGradientElement>("linearGradient").forEach((g) => {
+          g.setAttribute("x1", String(b.cx - 3 * b.sigma));
+          g.setAttribute("x2", String(b.cx + 3 * b.sigma));
+        });
+        const glow = svg.querySelector<SVGRadialGradientElement>("radialGradient");
+        glow?.setAttribute("cx", String(b.cx));
+        glow?.setAttribute("cy", String(b.peak));
+        glow?.setAttribute("r", String(lerp(0.5 * H, 0.38 * H, seg(q, 0.1, 0.34))));
+        svg.style.opacity = String(1 - seg(q, 0.42, 0.52));
+        svg.style.setProperty("--haze", String(lerp(1, 0.6, seg(q, 0.1, 0.34))));
       }
-      if (scene.current) scene.current.style.clipPath = `ellipse(${rx}px ${ry}px at 50% ${cy}px)`;
       if (hero.current) {
-        const h = seg(p, 0.12, 0.3);
+        const h = seg(q, 0.12, 0.3);
         hero.current.style.opacity = String(1 - h);
         hero.current.style.filter = `blur(${h * 8}px)`;
         hero.current.style.transform = `translateY(${-h * 40}px)`;
       }
-      const d = seg(p, 0.22, 0.46);
+      const d = seg(q, 0.22, 0.46);
       wire.current?.style.setProperty("--draw", String(1 - d));
-      wire.current?.style.setProperty("--labels", String(seg(p, 0.36, 0.44) * (1 - seg(p, 0.5, 0.56))));
-      if (readouts.current) readouts.current.style.opacity = String(seg(p, 0.3, 0.4) * (1 - seg(p, 0.52, 0.6)));
-      if (screen.current) screen.current.style.opacity = String(seg(p, 0.47, 0.58));
-      if (device.current) {
-        const z = push(seg(p, 0.62, 0.96));
-        device.current.style.transform = `translateY(${z * 26}%) scale(${lerp(1, 1.9, z)})`;
+      wire.current?.style.setProperty("--labels", String(seg(q, 0.36, 0.44) * (1 - seg(q, 0.5, 0.56))));
+      if (readouts.current) readouts.current.style.opacity = String(seg(q, 0.3, 0.4) * (1 - seg(q, 0.52, 0.6)));
+      if (screen.current) screen.current.style.opacity = String(seg(q, 0.47, 0.58));
+      const z = push(seg(q, 0.62, 0.96));
+      if (device.current) device.current.style.transform = `translateY(${z * 26}%) scale(${lerp(1, 1.9, z)})`;
+      // The phone's own content scrolls to its list as the camera closes in.
+      if (scroll.current) scroll.current.style.transform = `translateY(${-push(seg(p, 0.62, 0.8)) * 34}%)`;
+
+      // The light flip: the page turns to paper and the dark scene shrinks into a card on it.
+      const card = push(seg(p, 0.66, 0.76));
+      if (paper.current) paper.current.style.opacity = String(seg(p, 0.65, 0.67));
+      if (scene.current) {
+        const st = scene.current.style;
+        if (q < 0.5) st.clipPath = `path("${b.area}")`;
+        else if (card > 0) st.clipPath = `inset(${card * 13}% ${card * 14}% round ${card * 26}px)`;
+        else st.clipPath = "none";
+        st.opacity = String(1 - seg(p, 0.79, 0.82));
+      }
+      // Then the camera is inside a white phone: its two dark edges part around a ring of light.
+      const part = push(seg(p, 0.79, 0.86));
+      const through = push(seg(p, 0.88, 0.94));
+      if (bars.current) {
+        bars.current.style.opacity = String(seg(p, 0.79, 0.81) * (1 - through));
+        bars.current.style.setProperty("--gap", `${lerp(3, 23, part)}vw`);
+        bars.current.style.transform = `scale(${lerp(1, 1.6, through)})`;
+      }
+      if (ring.current) {
+        const r = ring.current.style;
+        r.opacity = String(seg(p, 0.81, 0.85) * (1 - through));
+        r.transform = `translate(-50%, -50%) scale(${lerp(0.55, 1, power3Out(seg(p, 0.81, 0.88))) * lerp(1, 2.4, through)})`;
+        r.setProperty("--spin", `${p * 900}deg`);
+        r.setProperty("--wob", String(Math.sin(p * 40)));
+      }
+      // And lands on the phone's own screen: the mark, then a line typing in.
+      if (closeUp.current) {
+        const c = power3Out(seg(p, 0.89, 0.96));
+        closeUp.current.style.opacity = String(seg(p, 0.89, 0.92));
+        closeUp.current.style.transform = `scale(${lerp(1.35, 1, c)})`;
+        closeUp.current.style.setProperty("--mark", String(seg(p, 0.92, 0.95)));
+      }
+      if (typed.current) {
+        const t = cfg.outro.headline;
+        const n = Math.round(seg(p, 0.94, 0.995) * t.length);
+        typed.current.textContent = t.slice(0, n);
       }
     };
 
@@ -159,6 +226,7 @@ export function MotionGlowTransition({ className }: { className?: string }) {
     };
     paint(0);
     kick();
+    // shortcut: the light half reads cfg via closure, so a config change needs a remount, fine for a template.
     window.addEventListener("scroll", kick, { passive: true });
     window.addEventListener("resize", kick);
     return () => {
@@ -166,16 +234,18 @@ export function MotionGlowTransition({ className }: { className?: string }) {
       window.removeEventListener("scroll", kick);
       window.removeEventListener("resize", kick);
     };
-  }, []);
+  }, [cfg]);
 
   const c = cfg.colors;
   return (
     <section
       ref={root}
-      className={cn("gt relative h-[360vh]", className)}
-      style={{ "--gt-rim": c.rim, "--gt-core": c.core, "--gt-haze": c.haze, background: c.night } as React.CSSProperties}
+      className={cn("gt relative h-[480vh]", className)}
+      style={{ "--gt-rim": c.rim, "--gt-peak": c.peak, "--gt-core": c.core, "--gt-haze": c.haze, background: c.night } as React.CSSProperties}
     >
       <div className="sticky top-0 h-screen overflow-hidden text-white">
+        {/* the paper the light half plays on */}
+        <div ref={paper} className="absolute inset-0 opacity-0" style={{ background: c.paper }} aria-hidden="true" />
         {/* what the arc uncovers */}
         <div ref={scene} className="gt-scene absolute inset-0" aria-hidden="true">
           <div ref={readouts} className="gt-readouts absolute inset-0 opacity-0">
@@ -200,14 +270,76 @@ export function MotionGlowTransition({ className }: { className?: string }) {
             <div ref={device} className="relative aspect-[300/600] h-[78vh] origin-[50%_30%] will-change-transform">
               <Blueprint draw={wire} />
               <div ref={screen} className="gt-screen absolute inset-[0.4%] overflow-hidden rounded-[13%/6.5%] opacity-0">
-                <Screen />
+                <Screen scroll={scroll} />
               </div>
             </div>
           </div>
         </div>
 
-        {/* the horizon */}
-        <div ref={arc} className="gt-arc pointer-events-none absolute left-0 top-0 rounded-[50%]" aria-hidden="true" />
+        {/* the horizon: a haze under the curve, a wide glow and a core that sit low, and a hairline rim */}
+        <svg ref={arc} className="gt-arc pointer-events-none absolute inset-0 h-full w-full overflow-visible" aria-hidden="true">
+          <defs>
+            <linearGradient id={`${uid}-col`} gradientUnits="userSpaceOnUse" x1="0" x2="1" y1="0" y2="0">
+              <stop offset="0" stopColor={c.haze} />
+              <stop offset="0.3" stopColor={c.core} />
+              <stop offset="0.5" stopColor={c.peak} />
+              <stop offset="0.7" stopColor={c.core} />
+              <stop offset="1" stopColor={c.haze} />
+            </linearGradient>
+            <linearGradient id={`${uid}-lite`} gradientUnits="userSpaceOnUse" x1="0" x2="1" y1="0" y2="0">
+              <stop offset="0" stopColor="#b9b0ff" />
+              <stop offset="0.5" stopColor="#fff4ec" />
+              <stop offset="1" stopColor="#b9b0ff" />
+            </linearGradient>
+            <radialGradient id={`${uid}-haze`} gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1">
+              <stop offset="0" stopColor={c.peak} stopOpacity="0.75" />
+              <stop offset="0.16" stopColor={c.core} stopOpacity="0.85" />
+              <stop offset="0.45" stopColor={c.haze} stopOpacity="0.45" />
+              <stop offset="1" stopColor={c.haze} stopOpacity="0" />
+            </radialGradient>
+            {[60, 16, 3].map((sd) => (
+              <filter key={sd} id={`${uid}-b${sd}`} filterUnits="userSpaceOnUse" x="-4000" y="-4000" width="12000" height="12000">
+                <feGaussianBlur stdDeviation={sd} />
+              </filter>
+            ))}
+          </defs>
+          <path data-area fill={`url(#${uid}-haze)`} style={{ opacity: "var(--haze)" }} />
+          <path data-line fill="none" stroke={`url(#${uid}-col)`} strokeWidth="130" opacity="0.6" filter={`url(#${uid}-b60)`} transform="translate(0 34)" />
+          <path data-line fill="none" stroke={`url(#${uid}-col)`} strokeWidth="30" opacity="0.95" filter={`url(#${uid}-b16)`} transform="translate(0 10)" />
+          <path data-line fill="none" stroke={`url(#${uid}-lite)`} strokeWidth="6" opacity="0.9" filter={`url(#${uid}-b3)`} />
+          <path data-line fill="none" stroke={`url(#${uid}-lite)`} strokeWidth="1.6" />
+        </svg>
+
+        {/* the light half: a white phone's dark edges parting round a ring, then its screen */}
+        <div ref={bars} className="gt-bars pointer-events-none absolute inset-0 opacity-0" aria-hidden="true">
+          <span className="gt-panel left-[calc(50%-var(--gap)-23vw)]" />
+          <span className="gt-panel left-[calc(50%+var(--gap)+1.1vw)]" />
+          <span className="gt-edge left-[calc(50%-var(--gap)-1.1vw)]" />
+          <span className="gt-edge left-[calc(50%+var(--gap))]" />
+        </div>
+        <div ref={ring} className="gt-ring pointer-events-none absolute left-1/2 top-1/2 opacity-0" aria-hidden="true">
+          <span />
+        </div>
+        <div ref={closeUp} className="gt-close pointer-events-none absolute inset-0 opacity-0" aria-hidden="true">
+          <div className="gt-phone">
+            <div className="flex items-center justify-between px-[9%] pt-[3.5%] text-[clamp(20px,5.2vh,52px)] font-semibold text-[#111]">
+              <span>{cfg.outro.time}</span>
+              <span className="gt-island" />
+              <span className="flex items-center gap-[0.3em]">
+                <Signal className="size-[0.95em]" />
+                <Wifi className="size-[0.95em]" />
+                <BatteryFull className="size-[1.15em]" />
+              </span>
+            </div>
+            <div className="gt-mark mx-auto mt-[6%] w-fit text-[#3b2a1f]">
+              <HeiGinMark size={72} />
+            </div>
+            <div className="mt-[5%] px-[14%] font-serif text-[clamp(40px,13vh,130px)] leading-none tracking-[-0.03em] text-[#9a9aa3]">
+              <span ref={typed} />
+              <span className="gt-caret" />
+            </div>
+          </div>
+        </div>
 
         {/* the hero */}
         <div ref={hero} className="absolute inset-0 flex flex-col will-change-[opacity,transform,filter]">
