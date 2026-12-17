@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { letterPoses, poseTransform, seg } from "../../templates/sport/lib/sport-utils";
+import { letterPoses, poseTransform, seg } from "../../templates/playful/lib/playful-utils";
 
 describe("letterPoses", () => {
   it("gives one pose per letter for any name length, the same on every call", () => {

@@ -1,5 +1,5 @@
 /*
- * Sport template. One stylesheet for every section; import it once after Tailwind and the HeiGin tokens.
+ * Playful template. One stylesheet for every section; import it once after Tailwind and the HeiGin tokens.
  * The wordmark and the big numbers use Anton (Google Fonts); without it they fall back to Impact.
  */
 @property --spin {
@@ -870,6 +870,39 @@
 .sp-trophy {
   stroke: #fff;
   stroke-width: 2.2;
+}
+.sp-note {
+  stroke: #fff;
+  stroke-width: 1.6;
+}
+.sp-note-ink {
+  stroke-width: 1.2;
+  opacity: 0.7;
+}
+.sp-note-hot {
+  fill: var(--sp-accent);
+  stroke: var(--sp-accent);
+}
+.sp-note-hot .sp-note-ink {
+  stroke: #fff;
+}
+.sp-stick-light .sp-note-hot {
+  fill: #fff;
+  stroke: #fff;
+}
+.sp-stick-light .sp-note-hot .sp-note-ink {
+  stroke: var(--sp-accent);
+}
+.sp-board-label,
+.sp-plus-one {
+  fill: #fff;
+  stroke: none;
+  font: 600 11px/1 var(--hg-font-family-sans, system-ui), sans-serif;
+  letter-spacing: 0.08em;
+}
+.sp-plus-one {
+  font-size: 18px;
+  letter-spacing: 0;
 }
 
 /* ---------- Closing ---------- */

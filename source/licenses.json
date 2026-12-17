@@ -134,11 +134,11 @@
     "dashboard-core": "pro",
     "dashboard-shell": "pro",
     "dashboard-home": "pro",
-    "sport-core": "pro",
-    "sport-hero": "pro",
-    "sport-splits": "pro",
-    "sport-brand-system": "pro",
-    "sport-closing": "pro",
-    "sport-page": "pro"
+    "playful-core": "pro",
+    "playful-hero": "pro",
+    "playful-splits": "pro",
+    "playful-brand-system": "pro",
+    "playful-closing": "pro",
+    "playful-page": "pro"
   }
 }

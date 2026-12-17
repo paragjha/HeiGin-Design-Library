@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { cn, prefersReducedMotion, useInView } from "@/lib/sport-utils";
+import { cn, prefersReducedMotion, useInView } from "@/lib/playful-utils";
 
 export type StickAction = "run" | "raise" | "trudge" | "idle";
 export type StickTrack = { action: string; from: number; to: number };
@@ -63,27 +63,46 @@ function Figure({ pose, photo, index, color }: { pose: Pose; photo?: string; ind
   );
 }
 
-/** The goal, its box and the keeper, sketched with a slight wobble. */
-function Goal({ t }: { t: number }) {
-  const net: string[] = [];
-  for (let x = 312; x <= 488; x += 22) net.push(`M${x} 46 L${x + (x % 3) - 1} 142`);
-  for (let y = 58; y <= 140; y += 16) net.push(`M300 ${y} L500 ${y + ((y / 16) % 2) - 0.5}`);
-  const dive = Math.max(0, Math.sin(t * TAU * 2));
-  const keeper: Pose = {
-    x: 470 + dive * 6,
-    y: 128 - dive * 10,
-    lean: -dive * 24,
-    legL: [20, 6],
-    legR: [-20, 6],
-    armL: [150 - dive * 30, 0],
-    armR: [-150, 0],
-  };
+const ease = (x: number) => (x < 0.5 ? 2 * x * x : 1 - (-2 * x + 2) ** 2 / 2);
+
+/** A sticky note: a slightly skewed square with a scribbled line. */
+function Note({ x, y, tilt, hot }: { x: number; y: number; tilt: number; hot?: boolean }) {
+  return (
+    <g transform={`translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${tilt.toFixed(1)})`} className={hot ? "sp-note sp-note-hot" : "sp-note"}>
+      <path d="M-11 -9 L11 -10 L12 9 L-10 10 Z" />
+      <path d="M-6 -2 L6 -3 M-6 3 L2 3" className="sp-note-ink" />
+    </g>
+  );
+}
+
+/**
+ * The team board on an easel, sketched with a slight wobble: three columns, sticky notes, and one
+ * note that flies from Doing into Done every loop.
+ */
+function Board({ t, labels }: { t: number; labels: [string, string, string] }) {
+  const cols = [334, 400, 466];
+  const fly = ease(Math.min(1, Math.max(0, (t - 0.35) / 0.3)));
+  const fx = 400 + (466 - 400) * fly;
+  const fy = 104 - Math.sin(fly * Math.PI) * 34 + fly * 18;
   return (
     <g className="sp-goal">
-      <path className="sp-net" d={net.join(" ")} />
-      <path d="M298 144 L298 44 Q400 40 502 44 L502 144" />
-      <path d="M160 160 L640 160 M260 160 L232 236 L568 236 L540 160" />
-      <Figure pose={keeper} index={99} color="currentColor" />
+      <path d="M298 144 L298 44 Q400 40 502 44 L502 144 Q400 146 298 144" />
+      <path d="M366 66 L367 140 M434 66 L433 140" className="sp-net" />
+      <path d="M312 145 L292 236 M488 145 L508 236" />
+      {labels.map((l, i) => (
+        <text key={l} x={cols[i]} y="60" textAnchor="middle" className="sp-board-label">
+          {l}
+        </text>
+      ))}
+      <Note x={334} y={84} tilt={-4} />
+      <Note x={331} y={112} tilt={3} />
+      <Note x={466} y={84} tilt={2} />
+      <Note x={fx} y={fy} tilt={-3 + fly * 365} hot />
+      {fly > 0.98 && t < 0.8 && (
+        <text x="490" y={70 - (t - 0.65) * 60} className="sp-plus-one">
+          +1
+        </text>
+      )}
     </g>
   );
 }
@@ -98,7 +117,7 @@ const SPOTS = [
 ];
 
 /**
- * Stick figures with photo heads acting out a match moment. Each figure follows a track: what it does
+ * Stick figures with photo heads celebrating around the team board. Each figure follows a track: what it does
  * and when, as a share of the loop. Driven by one clock, so a timeline can sit beside it in step.
  */
 export function StickScene({
@@ -108,6 +127,7 @@ export function StickScene({
   className,
   onTime,
   tone = "dark",
+  board = ["TO DO", "DOING", "DONE"],
 }: {
   tracks: StickTrack[];
   photos: string[];
@@ -115,6 +135,8 @@ export function StickScene({
   className?: string;
   onTime?: (t: number) => void;
   tone?: "dark" | "light";
+  /** The three column headings on the board. */
+  board?: [string, string, string];
 }) {
   const root = React.useRef<SVGSVGElement>(null);
   const seen = useInView(root);
@@ -142,7 +164,7 @@ export function StickScene({
   const colors = ["#ff8a65", "#ffb74d", "#f06292", "#9575cd", "#4fc3f7", "#81c784"];
   return (
     <svg ref={root} viewBox="0 0 800 320" className={cn("sp-stick", tone === "light" && "sp-stick-light", className)} aria-hidden="true">
-      <Goal t={t} />
+      <Board t={t} labels={board} />
       {tracks.slice(0, SPOTS.length).map((tr, i) => {
         const on = t >= tr.from && t <= tr.to;
         const local = on ? (t - tr.from) / (tr.to - tr.from) : t < tr.from ? 0 : 1;

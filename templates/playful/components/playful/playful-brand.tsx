@@ -1,10 +1,10 @@
 "use client";
 
 import * as React from "react";
-import { sportConfig } from "@/lib/sport-config";
-import { cn, prefersReducedMotion, useInView } from "@/lib/sport-utils";
-import { Phone, ProfileScreen, SPORT_ICONS, SportIcon, Wordmark } from "./sport-parts";
-import { StickScene } from "./sport-stick";
+import { playfulConfig } from "@/lib/playful-config";
+import { cn, prefersReducedMotion, useInView } from "@/lib/playful-utils";
+import { Phone, ProfileScreen, PLAYFUL_ICONS, PlayfulIcon, Wordmark } from "./playful-parts";
+import { StickScene } from "./playful-stick";
 
 /** A range input drawn as a ruler of ticks with a grip, like a jog wheel. */
 function TickSlider({ label, value, min, max, step, onChange }: { label: string; value: number; min: number; max: number; step: number; onChange: (v: number) => void }) {
@@ -39,7 +39,7 @@ function Panel({ title, children, control, className }: { title: string | string
 
 function LogoPanel() {
   const [amount, setAmount] = React.useState(1.2);
-  const t = sportConfig.brandSystem.logo;
+  const t = playfulConfig.brandSystem.logo;
   return (
     <Panel title={t.title} control={<TickSlider label={t.hint} value={amount} min={0} max={2} step={0.01} onChange={setAmount} />}>
       <Wordmark boxes amount={amount} className="sp-panel-logo" />
@@ -48,7 +48,7 @@ function LogoPanel() {
 }
 
 function FlipPanel() {
-  const t = sportConfig.brandSystem.flip;
+  const t = playfulConfig.brandSystem.flip;
   const ref = React.useRef<HTMLDivElement>(null);
   const seen = useInView(ref);
   const [angle, setAngle] = React.useState(-24);
@@ -116,10 +116,10 @@ function FlipPanel() {
 }
 
 function IconsPanel() {
-  const t = sportConfig.brandSystem.icons;
+  const t = playfulConfig.brandSystem.icons;
   const [icon, setIcon] = React.useState(t.set[1] ?? "calendar");
   const [depth, setDepth] = React.useState(1);
-  const Icon = SPORT_ICONS[icon]!;
+  const Icon = PLAYFUL_ICONS[icon]!;
   return (
     <Panel
       title={t.title}
@@ -128,7 +128,7 @@ function IconsPanel() {
           <div role="radiogroup" aria-label="Icon" className="sp-icon-row">
             {t.set.map((name) => (
               <button key={name} type="button" role="radio" aria-checked={name === icon} aria-label={name} onClick={() => setIcon(name)}>
-                <SportIcon name={name} className="size-3.5" />
+                <PlayfulIcon name={name} className="size-3.5" />
               </button>
             ))}
           </div>
@@ -154,7 +154,7 @@ function IconsPanel() {
 }
 
 function MotionPanel({ photos }: { photos: string[] }) {
-  const m = sportConfig.brandSystem.motion;
+  const m = playfulConfig.brandSystem.motion;
   const head = React.useRef<HTMLDivElement>(null);
   return (
     <Panel
@@ -187,15 +187,15 @@ function MotionPanel({ photos }: { photos: string[] }) {
 }
 
 /** The brand system on black: a generative logo, a phone you turn over, icons that become 3D, and a scene driven by a timeline. */
-export function SportBrandSystem({ className }: { className?: string }) {
+export function PlayfulBrandSystem({ className }: { className?: string }) {
   return (
-    <section id="manifesto" className={cn("sp-brand", className)} style={{ "--sp-accent": sportConfig.brand.accent } as React.CSSProperties}>
-      <h2 className="sr-only">{sportConfig.brandSystem.title}</h2>
+    <section id="manifesto" className={cn("sp-brand", className)} style={{ "--sp-accent": playfulConfig.brand.accent } as React.CSSProperties}>
+      <h2 className="sr-only">{playfulConfig.brandSystem.title}</h2>
       <div className="sp-brand-grid">
         <LogoPanel />
         <FlipPanel />
         <IconsPanel />
-        <MotionPanel photos={sportConfig.closing.players} />
+        <MotionPanel photos={playfulConfig.closing.crew} />
       </div>
     </section>
   );

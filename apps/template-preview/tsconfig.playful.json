@@ -4,9 +4,9 @@
     "types": ["vite/client"],
     "baseUrl": ".",
     "paths": {
-      "@/*": ["../../templates/sport/*"],
+      "@/*": ["../../templates/playful/*"],
       "@heigin/ui": ["../../packages/ui/src/index.ts"]
     }
   },
-  "include": ["sport/main.tsx", "../../templates/sport", "../../packages/ui/src/env.d.ts"]
+  "include": ["playful/main.tsx", "../../templates/playful", "../../packages/ui/src/env.d.ts"]
 }

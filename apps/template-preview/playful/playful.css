@@ -1,9 +1,9 @@
 @import "tailwindcss";
-@source "../../../templates/sport";
+@source "../../../templates/playful";
 @source "./main.tsx";
 @import "@heigin/ui/styles.css";
 @import "@heigin/ui/tailwind.css";
-@import "../../../templates/sport/styles/sport.css";
+@import "../../../templates/playful/styles/playful.css";
 
 body {
   margin: 0;

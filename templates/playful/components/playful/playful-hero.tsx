@@ -2,12 +2,12 @@
 
 import * as React from "react";
 import { ArrowRight } from "lucide-react";
-import { sportConfig } from "@/lib/sport-config";
-import { cn, easeInOut, seg, useScrollProgress } from "@/lib/sport-utils";
-import { Phone, ProfileScreen, SportIcon, Wordmark } from "./sport-parts";
+import { playfulConfig } from "@/lib/playful-config";
+import { cn, easeInOut, seg, useScrollProgress } from "@/lib/playful-utils";
+import { Phone, ProfileScreen, PlayfulIcon, Wordmark } from "./playful-parts";
 
-export function SportNav({ solid = false, className }: { solid?: boolean; className?: string }) {
-  const n = sportConfig.nav;
+export function PlayfulNav({ solid = false, className }: { solid?: boolean; className?: string }) {
+  const n = playfulConfig.nav;
   return (
     <div className={cn("sp-nav", solid && "is-solid", className)}>
       <a href={n.secondary.href} className="sp-nav-secondary">
@@ -21,7 +21,7 @@ export function SportNav({ solid = false, className }: { solid?: boolean; classN
 }
 
 /** The nav pinned over the whole page: quiet over the hero's opening, solid once you scroll, gone where the close shows its own. */
-export function SportPinnedNav() {
+export function PlayfulPinnedNav() {
   const [state, setState] = React.useState({ solid: false, hidden: false });
   React.useEffect(() => {
     const update = () => {
@@ -33,15 +33,15 @@ export function SportPinnedNav() {
     window.addEventListener("scroll", update, { passive: true });
     return () => window.removeEventListener("scroll", update);
   }, []);
-  return <SportNav solid={state.solid} className={cn("sp-nav-pinned", state.hidden && "is-hidden")} />;
+  return <PlayfulNav solid={state.solid} className={cn("sp-nav-pinned", state.hidden && "is-hidden")} />;
 }
 
 /**
  * The opening: an orange flash with the wordmark, then a dark hero. Scroll and the letters part to let a
  * phone rise between them, the page warms to orange, and five feature cards settle under the phone.
  */
-export function SportHero({ className, nav = true }: { className?: string; nav?: boolean }) {
-  const cfg = sportConfig.hero;
+export function PlayfulHero({ className, nav = true }: { className?: string; nav?: boolean }) {
+  const cfg = playfulConfig.hero;
   const root = React.useRef<HTMLElement>(null);
   const stage = React.useRef<HTMLDivElement>(null);
   const [solid, setSolid] = React.useState(false);
@@ -59,10 +59,10 @@ export function SportHero({ className, nav = true }: { className?: string; nav?:
   });
 
   return (
-    <section ref={root} className={cn("sp-hero", className)} style={{ "--sp-accent": sportConfig.brand.accent } as React.CSSProperties}>
+    <section ref={root} className={cn("sp-hero", className)} style={{ "--sp-accent": playfulConfig.brand.accent } as React.CSSProperties}>
       <div ref={stage} className="sp-hero-stage">
         <div className="sp-hero-warm" aria-hidden="true" />
-        {nav && <SportNav solid={solid} />}
+        {nav && <PlayfulNav solid={solid} />}
 
         <h1 className="sp-hero-mark">
           <Wordmark
@@ -97,7 +97,7 @@ export function SportHero({ className, nav = true }: { className?: string; nav?:
               >
                 <span className="sp-feature-label">
                   <span className="sp-feature-icon">
-                    <SportIcon name={f.icon} className="size-3" />
+                    <PlayfulIcon name={f.icon} className="size-3" />
                   </span>
                   {f.label}
                 </span>

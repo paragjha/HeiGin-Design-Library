@@ -6,7 +6,7 @@ import {
   CalendarCheck,
   Check,
   ChevronLeft,
-  Dumbbell,
+  Rocket,
   Flag,
   Medal,
   Search,
@@ -18,10 +18,10 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { Avatar } from "@heigin/ui";
-import { sportConfig } from "@/lib/sport-config";
-import { cn, letterPoses, poseTransform } from "@/lib/sport-utils";
+import { playfulConfig } from "@/lib/playful-config";
+import { cn, letterPoses, poseTransform } from "@/lib/playful-utils";
 
-export const SPORT_ICONS: Record<string, LucideIcon> = {
+export const PLAYFUL_ICONS: Record<string, LucideIcon> = {
   user: User,
   users: Users,
   calendar: CalendarCheck,
@@ -32,11 +32,11 @@ export const SPORT_ICONS: Record<string, LucideIcon> = {
   flag: Flag,
   medal: Medal,
   search: Search,
-  dumbbell: Dumbbell,
+  rocket: Rocket,
 };
 
-export function SportIcon({ name, className }: { name: string; className?: string }) {
-  const Icon = SPORT_ICONS[name] ?? Trophy;
+export function PlayfulIcon({ name, className }: { name: string; className?: string }) {
+  const Icon = PLAYFUL_ICONS[name] ?? Trophy;
   return <Icon className={className} aria-hidden="true" />;
 }
 
@@ -45,8 +45,8 @@ export function SportIcon({ name, className }: { name: string; className?: strin
  * `amount` 0 is straight, 1 the brand's warp, 2 wild. `letterStyle` lets a section move single letters.
  */
 export function Wordmark({
-  name = sportConfig.brand.name,
-  seed = sportConfig.brand.seed,
+  name = playfulConfig.brand.name,
+  seed = playfulConfig.brand.seed,
   amount = 1,
   boxes = false,
   className,
@@ -101,7 +101,7 @@ export function Phone({ children, className, tone = "orange" }: { children: Reac
 }
 
 export function ProfileScreen() {
-  const p = sportConfig.profile;
+  const p = playfulConfig.profile;
   const max = Math.max(...p.table.points);
   const pts = p.table.points.map((v, i) => [(i / (p.table.points.length - 1)) * 100, (v / (max + 1)) * 40 + 4] as const);
   const line = pts.map(([x, y], i) => `${i ? "L" : "M"}${x.toFixed(1)} ${y.toFixed(1)}`).join(" ");
@@ -142,12 +142,12 @@ export function ProfileScreen() {
       </div>
       <div className="sp-card mt-[0.5em]">
         <div className="flex justify-between text-[0.72em]">
-          <span>Last 5 games</span>
+          <span>{p.form.label}</span>
           <span className="text-[var(--sp-accent)]">{p.streak}</span>
         </div>
         <div className="mt-[0.6em] flex justify-around">
-          {p.form.map((f, i) => (
-            <span key={i} className={cn("sp-form", f === "W" && "sp-form-w")}>
+          {p.form.results.map((f, i) => (
+            <span key={i} className={cn("sp-form", f === p.form.win && "sp-form-w")}>
               {f}
             </span>
           ))}
@@ -168,7 +168,7 @@ export function ProfileScreen() {
 }
 
 export function GroupScreen() {
-  const g = sportConfig.group;
+  const g = playfulConfig.group;
   return (
     <div className="sp-screen">
       <div className="flex items-center justify-between">
@@ -205,7 +205,7 @@ export function GroupScreen() {
       </div>
       <div className="sp-card mt-[0.5em]">
         <div className="flex justify-between text-[0.66em]">
-          <span>Who's in</span>
+          <span>{g.whoLabel}</span>
           <span className="text-white/50">
             {g.next.going} of {g.next.spots}
           </span>
@@ -214,7 +214,7 @@ export function GroupScreen() {
           <div key={pp.name} className="mt-[0.5em] flex items-center gap-[0.5em] text-[0.68em]">
             <Avatar name={pp.name} src={pp.photo || undefined} size="xs" tinted />
             <span className="flex-1">{pp.name}</span>
-            <span className={pp.status === "In" ? "text-[var(--sp-accent)]" : "text-white/40"}>{pp.status}</span>
+            <span className={pp.in ? "text-[var(--sp-accent)]" : "text-white/40"}>{pp.status}</span>
           </div>
         ))}
       </div>
@@ -223,20 +223,18 @@ export function GroupScreen() {
 }
 
 export function TableScreen() {
-  const g = sportConfig.group;
+  const g = playfulConfig.group;
   const rows = [...g.people.slice(0, 5)].map((pp, i) => ({ ...pp, pts: [22, 19, 15, 14, 12][i]!, w: [7, 5, 5, 4, 3][i]! }));
   return (
     <div className="sp-screen">
       <div className="sp-display text-[0.95em]">{g.name.toUpperCase()}</div>
       <div className="sp-card mt-[0.7em] grid grid-cols-2 text-center">
-        <div>
-          <div className="text-[0.55em] uppercase tracking-wider text-white/50">Season</div>
-          <div className="sp-display text-[1.45em]">26/27</div>
-        </div>
-        <div>
-          <div className="text-[0.55em] uppercase tracking-wider text-white/50">Gameweek</div>
-          <div className="sp-display text-[1.45em]">14</div>
-        </div>
+        {g.board.stats.map((s) => (
+          <div key={s.label}>
+            <div className="text-[0.55em] uppercase tracking-wider text-white/50">{s.label}</div>
+            <div className="sp-display text-[1.45em]">{s.value}</div>
+          </div>
+        ))}
       </div>
       <div className="mt-[0.6em] grid grid-cols-3 items-end gap-[0.3em] text-center text-[0.62em]">
         {[1, 0, 2].map((i) => (
@@ -251,9 +249,9 @@ export function TableScreen() {
       <div className="sp-card mt-[0.5em] text-[0.64em]">
         <div className="flex text-white/45">
           <span className="w-[1.6em]">#</span>
-          <span className="flex-1">Player</span>
-          <span className="w-[2.2em] text-right">W</span>
-          <span className="w-[2.6em] text-right">Pts</span>
+          <span className="flex-1">{g.board.columns.name}</span>
+          <span className="w-[2.2em] text-right">{g.board.columns.count}</span>
+          <span className="w-[2.6em] text-right">{g.board.columns.points}</span>
         </div>
         {rows.map((r, i) => (
           <div key={r.name} className="mt-[0.55em] flex items-center">
