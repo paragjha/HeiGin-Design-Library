@@ -131,6 +131,47 @@
 .root[data-status="success"] .tile::before {
   background: var(--otp-success-bg);
 }
+/*
+  Keyframes, not transitions, because the tiles come out of the checking animation: each tile holds
+  its old look until its own turn, so the colour sweeps left to right instead of flipping at once.
+*/
+.root[data-status="error"][data-full] .tile {
+  animation: otp-error 200ms var(--hg-motion-ease-standard) both;
+  animation-delay: calc(var(--i) * 40ms);
+}
+.root[data-status="error"][data-full] .tile::before {
+  animation: otp-error-bg 200ms var(--hg-motion-ease-standard) both;
+  animation-delay: calc(var(--i) * 40ms);
+}
+.root[data-sweep][data-status="success"] .tile {
+  animation: otp-success 240ms var(--hg-motion-ease-standard) both;
+  animation-delay: calc(var(--i) * 66ms);
+}
+.root[data-sweep][data-status="success"] .tile::before {
+  animation: otp-success-bg 240ms var(--hg-motion-ease-standard) both;
+  animation-delay: calc(var(--i) * 66ms);
+}
+@keyframes otp-error {
+  from {
+    color: var(--hg-color-faint);
+  }
+}
+@keyframes otp-error-bg {
+  from {
+    background-color: var(--otp-tile);
+  }
+}
+@keyframes otp-success {
+  from {
+    color: var(--hg-color-ink);
+  }
+}
+@keyframes otp-success-bg {
+  from {
+    background-color: var(--otp-tile);
+  }
+}
+
 /* Ticks come in, and go out, one slot after another. */
 .root[data-sweep] .tile,
 .root[data-sweep] .tile::before {
@@ -157,6 +198,10 @@
   .caret {
     transition: none;
   }
+  .root[data-status="error"][data-full] .tile,
+  .root[data-status="error"][data-full] .tile::before,
+  .root[data-sweep][data-status="success"] .tile,
+  .root[data-sweep][data-status="success"] .tile::before,
   .root[data-status="verifying"] .tile {
     animation: none;
   }
