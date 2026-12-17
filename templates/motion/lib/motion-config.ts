@@ -455,6 +455,8 @@ export const motionConfig = {
     playing: "Touring",
     replay: "Replay the build",
     hint: "Auto-scroll while the swarm builds",
+    /** What the toolbar says while the swarm reads the page before it builds. */
+    scanning: "Scanning page…",
     /** Milliseconds between layers at 1×. */
     step: 520,
     /** A backdrop photo behind the window; unset draws a soft gradient. */
@@ -478,6 +480,8 @@ export const motionConfig = {
         { caption: "Sintra, June", src: undefined as string | undefined },
         { caption: "Azores, May", src: undefined as string | undefined },
         { caption: "Madeira, Sept", src: undefined as string | undefined },
+        { caption: "Lisbon, April", src: undefined as string | undefined },
+        { caption: "Évora, Oct", src: undefined as string | undefined },
       ],
       talksTitle: "Talks",
       talks: [
@@ -486,8 +490,19 @@ export const motionConfig = {
         { title: "The quiet dashboard — Product Circle", meta: "Jun 2026 · 90 seats" },
       ],
       quoteTitle: "Kind words",
+      quoteCount: "1 / 4",
       quote: "“Bring Noor an idea you can’t quite explain. You’ll get back something better than you pictured.”",
       quoteBy: "Ines Duarte · Head of Product",
+      videosTitle: "Latest videos",
+      videosLink: "Channel ↗",
+      videos: [
+        { title: "Designing an inbox that sorts itself", meta: "12K views · 2 days ago", src: undefined as string | undefined },
+        { title: "Approvals in one tap, start to finish", meta: "8.4K views · 1 week ago", src: undefined as string | undefined },
+        { title: "Motion that explains, not decorates", meta: "21K views · 2 weeks ago", src: undefined as string | undefined },
+        { title: "Building a metric card from scratch", meta: "6.1K views · 3 weeks ago", src: undefined as string | undefined },
+        { title: "Tables people actually read", meta: "9.8K views · 1 month ago", src: undefined as string | undefined },
+        { title: "Empty states with a point of view", meta: "4.3K views · 1 month ago", src: undefined as string | undefined },
+      ],
       contributionsTitle: "Shipping streak",
       contributions: "1,238 contributions in the last 6 months",
     },

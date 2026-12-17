@@ -1604,6 +1604,26 @@
 }
 
 /* ---------- Agent tour ---------- */
+/* "Scanning page…": a highlight runs along the words while the swarm reads. */
+.tr-scanning {
+  background: linear-gradient(90deg, rgb(255 255 255 / 0.55) 0 40%, #fff 50%, rgb(255 255 255 / 0.55) 60% 100%) 0 0 / 250% 100%;
+  background-clip: text;
+  color: transparent;
+  animation: tr-scan 1.6s linear infinite;
+}
+@keyframes tr-scan {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -150% 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tr-scanning {
+    animation: none;
+  }
+}
 .tr-viewport {
   overflow-x: clip;
   scrollbar-width: none;
