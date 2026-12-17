@@ -2,11 +2,11 @@
   --hue: var(--hg-color-iris);
   display: inline-flex;
   align-items: center;
-  gap: calc(var(--px) * 2.6);
+  gap: calc(var(--px) * 4);
   font-family: var(--hg-font-family-mono);
-  font-size: calc(var(--px) * 4);
+  font-size: calc(var(--px) * 3.75);
   line-height: 1;
-  color: color-mix(in oklab, currentColor 58%, transparent);
+  color: color-mix(in oklab, currentColor 62%, transparent);
 }
 .root[data-status="searching"] {
   --hue: #4aa8ee;
