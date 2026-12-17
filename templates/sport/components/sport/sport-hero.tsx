@@ -20,11 +20,27 @@ export function SportNav({ solid = false, className }: { solid?: boolean; classN
   );
 }
 
+/** The nav pinned over the whole page: quiet over the hero's opening, solid once you scroll, gone where the close shows its own. */
+export function SportPinnedNav() {
+  const [state, setState] = React.useState({ solid: false, hidden: false });
+  React.useEffect(() => {
+    const update = () => {
+      const close = document.getElementById("download")?.getBoundingClientRect().top ?? Infinity;
+      const next = { solid: window.scrollY > window.innerHeight * 0.6, hidden: close < 80 };
+      setState((s) => (s.solid === next.solid && s.hidden === next.hidden ? s : next));
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, []);
+  return <SportNav solid={state.solid} className={cn("sp-nav-pinned", state.hidden && "is-hidden")} />;
+}
+
 /**
  * The opening: an orange flash with the wordmark, then a dark hero. Scroll and the letters part to let a
  * phone rise between them, the page warms to orange, and five feature cards settle under the phone.
  */
-export function SportHero({ className }: { className?: string }) {
+export function SportHero({ className, nav = true }: { className?: string; nav?: boolean }) {
   const cfg = sportConfig.hero;
   const root = React.useRef<HTMLElement>(null);
   const stage = React.useRef<HTMLDivElement>(null);
@@ -46,7 +62,7 @@ export function SportHero({ className }: { className?: string }) {
     <section ref={root} className={cn("sp-hero", className)} style={{ "--sp-accent": sportConfig.brand.accent } as React.CSSProperties}>
       <div ref={stage} className="sp-hero-stage">
         <div className="sp-hero-warm" aria-hidden="true" />
-        <SportNav solid={solid} />
+        {nav && <SportNav solid={solid} />}
 
         <h1 className="sp-hero-mark">
           <Wordmark

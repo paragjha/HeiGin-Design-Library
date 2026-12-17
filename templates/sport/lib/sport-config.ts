@@ -65,7 +65,7 @@ export const sportConfig = {
     {
       id: "scores",
       icon: "trophy",
-      title: ["Every score,", "kept."],
+      title: ["Every score, kept."],
       text: "Results, streaks, personal bests and the table, in every sport you play. Clubs and boxes swap the chalkboard for HeiGin.",
       screen: "table" as const,
       /** A photo behind the phone: the chalkboard, the pitch, the club. */
@@ -82,7 +82,8 @@ export const sportConfig = {
   brandSystem: {
     title: "The brand system",
     logo: { title: "A generative logo.", hint: "Drag to warp" },
-    flip: { title: ["Flip the phone,", "find the sticker."], hint: "Drag to turn" },
+    /** back: a photo of the phone's back (the sticker sits on top). Without one it shows a plain orange back. */
+    flip: { title: ["Flip the phone,", "find the sticker."], hint: "Drag to turn", back: "" },
     icons: { title: ["From 2D icons", "to 3D gizmos."], set: ["trophy", "calendar", "users", "chart", "timer", "flag", "medal", "search", "share", "dumbbell"] },
     motion: {
       title: ["Composable animation,", "by hand or by AI."],

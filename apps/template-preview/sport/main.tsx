@@ -15,6 +15,10 @@ sportConfig.profile.photo = photo(3);
 sportConfig.group.people.forEach((p, i) => (p.photo = photo([1, 2, 4, 5, 6, 7][i]!)));
 sportConfig.closing.players = [1, 2, 4, 3, 6, 8].map(photo);
 
+// ?name=<word> tries the wordmark with another name.
+const params = new URLSearchParams(window.location.search);
+sportConfig.brand.name = params.get("name") ?? sportConfig.brand.name;
+
 // ?section=<name> (a key below) renders that piece; no parameter renders the whole page.
 const SECTIONS: Record<string, () => ReactElement> = {
   page: () => <SportPage />,
@@ -25,7 +29,7 @@ const SECTIONS: Record<string, () => ReactElement> = {
 };
 
 function Preview() {
-  const One = SECTIONS[new URLSearchParams(window.location.search).get("section") ?? "page"] ?? SECTIONS.page!;
+  const One = SECTIONS[params.get("section") ?? "page"] ?? SECTIONS.page!;
   return <One />;
 }
 

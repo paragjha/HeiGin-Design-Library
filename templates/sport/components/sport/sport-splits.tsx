@@ -18,9 +18,12 @@ function Split({ item, flip }: { item: (typeof sportConfig.splits)[number]; flip
           <SportIcon name={item.icon} className="size-4" />
         </span>
         <h2>
-          {item.title[0]}
-          <br />
-          {item.title[1]}
+          {item.title.map((line, i) => (
+            <React.Fragment key={i}>
+              {i > 0 && <br />}
+              {line}
+            </React.Fragment>
+          ))}
         </h2>
         <p>{item.text}</p>
       </div>

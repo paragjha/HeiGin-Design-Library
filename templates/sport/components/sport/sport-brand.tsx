@@ -102,12 +102,7 @@ function FlipPanel() {
             </Phone>
           </div>
           <div className="sp-flip-back">
-            <div className="sp-camera" aria-hidden="true">
-              <i />
-              <i />
-              <i />
-              <b />
-            </div>
+            {t.back && <img src={t.back} alt="" className="sp-flip-photo" draggable={false} />}
             <span className="sp-sticker">
               <Wordmark amount={1} />
             </span>
@@ -162,9 +157,9 @@ function MotionPanel({ photos }: { photos: string[] }) {
   const m = sportConfig.brandSystem.motion;
   const head = React.useRef<HTMLDivElement>(null);
   return (
-    <Panel title={m.title} className="sp-panel-wide">
-      <div className="sp-motion">
-        <StickScene tracks={m.tracks} photos={photos} seconds={m.seconds} onTime={(v) => head.current?.style.setProperty("--t", String(v))} />
+    <Panel
+      title={m.title}
+      control={
         <div className="sp-timeline" aria-label="Animation timeline">
           {m.tracks.map((tr, i) => (
             <div key={i} className="sp-track">
@@ -178,7 +173,15 @@ function MotionPanel({ photos }: { photos: string[] }) {
           ))}
           <div ref={head} className="sp-playhead" aria-hidden="true" />
         </div>
-      </div>
+      }
+    >
+      <StickScene
+        tracks={m.tracks}
+        photos={photos}
+        seconds={m.seconds}
+        className="sp-motion"
+        onTime={(v) => head.current?.style.setProperty("--t", String(v))}
+      />
     </Panel>
   );
 }

@@ -62,7 +62,12 @@ export function Wordmark({
   const letters = name.toUpperCase().split("");
   const poses = React.useMemo(() => letterPoses(letters.length, seed), [letters.length, seed]);
   return (
-    <span className={cn("sp-wordmark", boxes && "sp-wordmark-boxes", className)} role="img" aria-label={name}>
+    <span
+      className={cn("sp-wordmark", boxes && "sp-wordmark-boxes", className)}
+      style={{ "--n": letters.length } as React.CSSProperties}
+      role="img"
+      aria-label={name}
+    >
       {letters.map((ch, i) => (
         <span key={i} className="sp-letter" style={letterStyle?.(i, letters.length)} aria-hidden="true">
           <span className="sp-letter-in" style={{ transform: poseTransform(poses[i]!, amount) }}>

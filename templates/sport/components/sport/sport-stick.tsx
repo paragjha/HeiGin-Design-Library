@@ -39,7 +39,7 @@ function Figure({ pose, photo, index, color }: { pose: Pose; photo?: string; ind
   const armR = seg(0, shoulder, pose.armR, 14);
   const id = `sp-head-${index}`;
   return (
-    <g transform={`translate(${pose.x.toFixed(1)} ${pose.y.toFixed(1)}) rotate(${pose.lean})`}>
+    <g className="sp-fig" transform={`translate(${pose.x.toFixed(1)} ${pose.y.toFixed(1)}) rotate(${pose.lean}) scale(1.45)`}>
       <path d={seg(0, 0, pose.legL, 16).d} />
       <path d={seg(0, 0, pose.legR, 16).d} />
       <path d={`M0 0 L0 ${shoulder - 4}`} />
@@ -51,14 +51,14 @@ function Figure({ pose, photo, index, color }: { pose: Pose; photo?: string; ind
         </g>
       )}
       <clipPath id={id}>
-        <circle cx="0" cy={shoulder - 15} r="11" />
+        <circle cx="0" cy={shoulder - 17} r="13" />
       </clipPath>
       {photo ? (
-        <image href={photo} x={-11} y={shoulder - 26} width="22" height="22" clipPath={`url(#${id})`} preserveAspectRatio="xMidYMid slice" />
+        <image href={photo} x={-13} y={shoulder - 30} width="26" height="26" clipPath={`url(#${id})`} preserveAspectRatio="xMidYMid slice" />
       ) : (
-        <circle cx="0" cy={shoulder - 15} r="11" fill={color} stroke="none" opacity="0.35" />
+        <circle cx="0" cy={shoulder - 17} r="13" fill={color} stroke="none" opacity="0.35" />
       )}
-      <circle cx="0" cy={shoulder - 15} r="11" fill="none" />
+      <circle cx="0" cy={shoulder - 17} r="13" fill="none" />
     </g>
   );
 }
@@ -89,12 +89,12 @@ function Goal({ t }: { t: number }) {
 }
 
 const SPOTS = [
-  { x: 90, y: 262 },
-  { x: 230, y: 226 },
-  { x: 330, y: 214 },
-  { x: 470, y: 214 },
-  { x: 610, y: 262 },
-  { x: 720, y: 268 },
+  { x: 50, y: 300 },
+  { x: 165, y: 292 },
+  { x: 330, y: 262 },
+  { x: 470, y: 262 },
+  { x: 635, y: 292 },
+  { x: 750, y: 300 },
 ];
 
 /**
@@ -141,7 +141,7 @@ export function StickScene({
 
   const colors = ["#ff8a65", "#ffb74d", "#f06292", "#9575cd", "#4fc3f7", "#81c784"];
   return (
-    <svg ref={root} viewBox="0 0 800 300" className={cn("sp-stick", tone === "light" && "sp-stick-light", className)} aria-hidden="true">
+    <svg ref={root} viewBox="0 0 800 320" className={cn("sp-stick", tone === "light" && "sp-stick-light", className)} aria-hidden="true">
       <Goal t={t} />
       {tracks.slice(0, SPOTS.length).map((tr, i) => {
         const on = t >= tr.from && t <= tr.to;
