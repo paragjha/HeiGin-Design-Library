@@ -60,8 +60,8 @@ function Page() {
       <div className="mt-3 flex w-[160%] gap-3">
         {p.work.map((w) => (
           <figure key={w.title} data-layer className="m-0 w-1/3 flex-none">
-            <div className="aspect-[4/3] overflow-hidden rounded-[8px] bg-[#f4f4f4] shadow-[0_0_0_1px_rgb(0_0_0/0.06)]">
-              <Img src={w.src} className="object-contain p-4" />
+            <div className="aspect-[3/2] overflow-hidden rounded-[8px] bg-[#f4f4f4] shadow-[0_0_0_1px_rgb(0_0_0/0.06)]">
+              <Img src={w.src} />
             </div>
             <figcaption className="mt-1.5 text-[11px] text-[#404040]">{w.title}</figcaption>
           </figure>
