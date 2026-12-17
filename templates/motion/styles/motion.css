@@ -1691,27 +1691,91 @@
     linear-gradient(90deg, rgb(139 147 201 / 0.05) 1px, transparent 1px) 0 0 / 48px 48px,
     #070816;
 }
-/* The rim: a white hairline, a violet core and a wide haze, with an atmosphere just inside. */
+/* The horizon is drawn in SVG; --haze dims the glow that fills the bell at rest. */
 .gt-arc {
   --haze: 1;
-  box-shadow:
-    0 0 0 1.5px color-mix(in srgb, var(--gt-rim) 95%, transparent),
-    0 0 14px 3px color-mix(in srgb, var(--gt-rim) 70%, transparent),
-    0 0 46px 14px color-mix(in srgb, var(--gt-core) 75%, transparent),
-    0 0 140px 50px color-mix(in srgb, var(--gt-haze) 55%, transparent),
-    inset 0 0 26px 4px color-mix(in srgb, var(--gt-rim) 45%, transparent),
-    inset 0 0 90px 28px color-mix(in srgb, var(--gt-core) 50%, transparent);
-  will-change: transform, width, height;
+  will-change: opacity;
 }
-.gt-arc::before {
-  content: "";
+/* The light half. */
+.gt-edge,
+.gt-panel {
   position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  opacity: var(--haze);
-  background:
-    radial-gradient(48% 22% at 50% 0%, color-mix(in srgb, var(--gt-rim) 55%, transparent), transparent 100%),
-    radial-gradient(70% 55% at 50% 0%, color-mix(in srgb, var(--gt-core) 95%, transparent), color-mix(in srgb, var(--gt-haze) 70%, transparent) 40%, color-mix(in srgb, var(--gt-haze) 20%, transparent) 70%, transparent 90%);
+  top: 3vh;
+  bottom: 3vh;
+}
+.gt-edge {
+  width: 1.1vw;
+  min-width: 6px;
+  border-radius: 999px;
+  background: #0a0a0c;
+}
+.gt-panel {
+  width: 22vw;
+  border-radius: 3vw;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.05);
+}
+.gt-ring {
+  --spin: 0deg;
+  --wob: 0;
+  width: min(34vh, 40vw);
+  aspect-ratio: 1;
+  border-radius: calc(50% + var(--wob) * 3%) calc(50% - var(--wob) * 3%) calc(50% + var(--wob) * 2%) calc(50% - var(--wob) * 2%);
+  background: conic-gradient(from var(--spin), #8b7cff, #c9c2ff, #5b4bff, #b3a8ff, #6a5cff, #8b7cff);
+  mask: radial-gradient(closest-side, transparent 70%, #000 74%, #000 90%, transparent 100%);
+  filter: blur(1.5px) drop-shadow(0 0 18px rgb(139 124 255 / 0.7));
+}
+.gt-ring > span {
+  position: absolute;
+  inset: -18%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, transparent 52%, rgb(139 124 255 / 0.35) 70%, transparent 100%);
+  filter: blur(10px);
+}
+.gt-close {
+  transform-origin: 50% 0%;
+}
+.gt-phone {
+  position: absolute;
+  left: 50%;
+  top: 4vh;
+  width: min(170vh, 96vw);
+  height: 200vh;
+  translate: -50% 0;
+  border-radius: 9vh;
+  background: #fbfbfc;
+  box-shadow:
+    0 0 0 1.4vh #0b0b0d,
+    0 0 0 1.6vh #3a3a40,
+    0 4vh 10vh rgb(0 0 0 / 0.18);
+}
+.gt-island {
+  width: 22%;
+  height: 1.7em;
+  border-radius: 999px;
+  background: #0b0b0d;
+}
+.gt-mark {
+  opacity: var(--mark, 0);
+  transform: scale(calc(0.7 + var(--mark, 0) * 0.3)) rotate(calc((1 - var(--mark, 0)) * -40deg));
+}
+.gt-mark svg {
+  width: 15vh;
+  height: 15vh;
+}
+.gt-caret {
+  display: inline-block;
+  width: 0.06em;
+  height: 0.8em;
+  margin-left: 0.04em;
+  background: #8b7cff;
+  vertical-align: -0.05em;
+  animation: gt-blink 1s steps(1) infinite;
+}
+@keyframes gt-blink {
+  50% {
+    opacity: 0;
+  }
 }
 .gt-blueprint {
   --draw: 1;

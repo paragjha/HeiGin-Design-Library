@@ -509,7 +509,9 @@ export const motionConfig = {
       { value: "9/10", label: "renew each year" },
     ],
     /** The glow: rim, core and haze. */
-    colors: { rim: "#f4f1ff", core: "#8b7cff", haze: "#4b3fd8", night: "#05060f" },
+    colors: { rim: "#f4f1ff", peak: "#ffc8a6", core: "#8b7cff", haze: "#4b3fd8", night: "#05060f", paper: "#f4f4f6" },
+    /** The close-up the camera lands on after the light flip: a white phone with the mark and a line typing in. */
+    outro: { time: "12:00", headline: "Built for busy teams." },
     screen: {
       time: "9:41",
       greeting: "Good morning, Ren",
