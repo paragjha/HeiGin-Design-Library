@@ -1605,6 +1605,7 @@
 
 /* ---------- Agent tour ---------- */
 .tr-viewport {
+  overflow-x: clip;
   scrollbar-width: none;
   padding-top: 20px;
   padding-left: 20px;

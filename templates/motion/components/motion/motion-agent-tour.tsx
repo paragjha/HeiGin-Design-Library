@@ -50,12 +50,18 @@ function Page() {
       <p data-layer className="mt-5 max-w-[470px] text-[13px] leading-[1.55]">{p.bio}</p>
       <p data-layer className="mt-3 text-[13px] leading-[1.55] text-[#404040]">{p.links}</p>
 
-      <div data-layer className="mt-12 text-[11px] text-[#737373]">{p.workTitle}</div>
-      <div className="mt-3 grid grid-cols-3 gap-2.5">
+      <div className="mt-12 flex items-baseline justify-between">
+        <span data-layer className="text-[11px] text-[#737373]">{p.workTitle}</span>
+        <span data-layer className="text-[12px] tracking-[0.3em] text-[#a3a3a3]" aria-hidden="true">
+          ← →
+        </span>
+      </div>
+      {/* a carousel that runs off the right edge, the way a work strip does on a real portfolio */}
+      <div className="mt-3 flex w-[160%] gap-3">
         {p.work.map((w) => (
-          <figure key={w.title} data-layer className="m-0">
+          <figure key={w.title} data-layer className="m-0 w-1/3 flex-none">
             <div className="aspect-[4/3] overflow-hidden rounded-[8px] bg-[#f4f4f4] shadow-[0_0_0_1px_rgb(0_0_0/0.06)]">
-              <Img src={w.src} className="object-top" />
+              <Img src={w.src} className="object-contain p-4" />
             </div>
             <figcaption className="mt-1.5 text-[11px] text-[#404040]">{w.title}</figcaption>
           </figure>
