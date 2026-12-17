@@ -1780,8 +1780,8 @@
   transform: scale(calc(0.7 + var(--mark, 0) * 0.3)) rotate(calc((1 - var(--mark, 0)) * -40deg));
 }
 .gt-mark svg {
-  width: 15vh;
-  height: 15vh;
+  width: min(15vh, 18vw);
+  height: min(15vh, 18vw);
 }
 .gt-caret {
   display: inline-block;

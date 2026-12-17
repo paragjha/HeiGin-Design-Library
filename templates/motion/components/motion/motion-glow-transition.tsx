@@ -202,7 +202,7 @@ export function MotionGlowTransition({ className }: { className?: string }) {
       }
       if (typed.current) {
         const t = cfg.outro.headline;
-        const n = Math.round(seg(p, 0.94, 0.995) * t.length);
+        const n = Math.round(seg(p, 0.93, 0.98) * t.length);
         typed.current.textContent = t.slice(0, n);
       }
     };
@@ -322,7 +322,7 @@ export function MotionGlowTransition({ className }: { className?: string }) {
         </div>
         <div ref={closeUp} className="gt-close pointer-events-none absolute inset-0 opacity-0" aria-hidden="true">
           <div className="gt-phone">
-            <div className="flex items-center justify-between px-[9%] pt-[3.5%] text-[clamp(20px,5.2vh,52px)] font-semibold text-[#111]">
+            <div className="flex items-center justify-between px-[9%] pt-[3.5%] text-[clamp(15px,min(5.2vh,4.6vw),52px)] font-semibold text-[#111]">
               <span>{cfg.outro.time}</span>
               <span className="gt-island" />
               <span className="flex items-center gap-[0.3em]">
@@ -334,7 +334,7 @@ export function MotionGlowTransition({ className }: { className?: string }) {
             <div className="gt-mark mx-auto mt-[6%] w-fit text-[#3b2a1f]">
               <HeiGinMark size={72} />
             </div>
-            <div className="mt-[5%] px-[14%] font-serif text-[clamp(40px,13vh,130px)] leading-none tracking-[-0.03em] text-[#9a9aa3]">
+            <div className="mt-[5%] px-[14%] font-serif text-[clamp(30px,min(13vh,10vw),130px)] leading-none tracking-[-0.03em] text-[#9a9aa3]">
               <span ref={typed} />
               <span className="gt-caret" />
             </div>
