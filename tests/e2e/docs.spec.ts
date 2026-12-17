@@ -355,7 +355,7 @@ test("walk through setup and inspect portfolio, chart and upload previews", asyn
 
   await page.goto("/components/distortion-wave");
   await page.getByRole("button", { name: "Confirm" }).click();
-  await expect(page.getByRole("button", { name: "Start over" }).first()).toBeVisible({ timeout: 5000 });
+  await expect(page.getByText("Arrived", { exact: true })).toBeVisible({ timeout: 5000 });
   expect(errors).toEqual([]);
 });
 
