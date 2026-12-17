@@ -1,0 +1,12 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "types": ["vite/client"],
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["../../templates/sport/*"],
+      "@heigin/ui": ["../../packages/ui/src/index.ts"]
+    }
+  },
+  "include": ["sport/main.tsx", "../../templates/sport", "../../packages/ui/src/env.d.ts"]
+}
