@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { RotateCcw } from "lucide-react";
+import { RotateCcw, User } from "lucide-react";
 import { motionConfig } from "@/lib/motion-config";
 import { cn, prefersReducedMotion } from "@/lib/motion-utils";
 
@@ -72,13 +72,18 @@ function Page() {
         <span data-layer className="text-[11px] text-[#737373]">{p.notesTitle}</span>
         <span data-layer className="text-[11px] text-[#a3a3a3]">{p.notesMeta}</span>
       </div>
-      <div className="relative mt-4 h-[230px]">
+      <div className="relative mt-4 h-[330px]">
         {p.notes.map((n, i) => (
           <figure
             key={n.caption}
             data-layer
-            className="tr-polaroid absolute m-0 w-[38%] bg-[#fbfaf7] p-1.5 pb-6 shadow-[0_10px_24px_-10px_rgb(0_0_0/0.35)]"
-            style={{ left: `${[2, 24, 47, 62][i]}%`, top: `${[6, 30, 0, 26][i]}px`, rotate: `${[-5, 3, -2, 6][i]}deg`, zIndex: [1, 3, 2, 4][i] }}
+            className="tr-polaroid absolute m-0 w-[34%] bg-[#fbfaf7] p-1.5 pb-6 shadow-[0_10px_24px_-10px_rgb(0_0_0/0.35)]"
+            style={{
+              left: `${[0, 27, 62, 8, 38, 66][i % 6]}%`,
+              top: `${[4, 22, 0, 150, 128, 156][i % 6]}px`,
+              rotate: `${[-5, 3, -2, 4, -3, 6][i % 6]}deg`,
+              zIndex: [1, 3, 2, 4, 6, 5][i % 6],
+            }}
           >
             <div className="aspect-[4/3] overflow-hidden">
               <Img src={n.src} />
@@ -98,9 +103,37 @@ function Page() {
         ))}
       </ul>
 
-      <div data-layer className="mt-12 text-[11px] text-[#737373]">{p.quoteTitle}</div>
+      <div className="mt-12 flex items-baseline justify-between">
+        <span data-layer className="text-[11px] text-[#737373]">{p.quoteTitle}</span>
+        <span data-layer className="text-[11px] tabular-nums tracking-[0.12em] text-[#a3a3a3]" aria-hidden="true">
+          {p.quoteCount} ← →
+        </span>
+      </div>
       <blockquote data-layer className="m-0 mt-2 max-w-[460px] text-[14px] leading-[1.5]">{p.quote}</blockquote>
       <div data-layer className="mt-2 text-[11px] text-[#737373]">{p.quoteBy}</div>
+
+      <div className="mt-12 flex items-baseline justify-between">
+        <span data-layer className="text-[11px] text-[#737373]">{p.videosTitle}</span>
+        <span data-layer className="text-[11px] text-[#a3a3a3]">{p.videosLink}</span>
+      </div>
+      <div className="mt-3 grid grid-cols-2 gap-x-3 gap-y-4 sm:grid-cols-3">
+        {p.videos.map((v) => (
+          <figure key={v.title} data-layer className="m-0">
+            <div className="relative aspect-video overflow-hidden rounded-[8px] bg-[#f4f4f4] shadow-[0_0_0_1px_rgb(0_0_0/0.06)]">
+              <Img src={v.src} className="object-top" />
+            </div>
+            <figcaption className="mt-1.5 flex gap-1.5">
+              <span className="mt-px size-4 flex-none overflow-hidden rounded-full">
+                <Img src={p.photo} />
+              </span>
+              <span className="min-w-0">
+                <span className="line-clamp-2 block text-[10.5px] leading-[1.3]">{v.title}</span>
+                <span className="block text-[9.5px] text-[#a3a3a3]">{v.meta}</span>
+              </span>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
 
       <div data-layer className="mt-12 text-[11px] text-[#737373]">{p.contributionsTitle}</div>
       <div data-layer className="mt-1 text-[12px]">{p.contributions}</div>
@@ -135,6 +168,8 @@ export function MotionAgentTour({ className }: { className?: string }) {
   const [sel, setSel] = React.useState<Box | null>(null);
   const [scrollTop, setScrollTop] = React.useState(0);
   const [hint, setHint] = React.useState(false);
+  // Before the first layer the swarm gathers round an empty page and reads it.
+  const [scan, setScan] = React.useState(true);
   const [agents, setAgents] = React.useState<Agent[]>(() => {
     const r = seeded(3);
     return Array.from({ length: cfg.agents }, () => ({ x: 280 + r() * 360, y: 200 + r() * 220 }));
@@ -147,6 +182,7 @@ export function MotionAgentTour({ className }: { className?: string }) {
     viewport.current?.scrollTo({ top: 0 });
     setPlaced(0);
     setSel(null);
+    setScan(true);
   }, []);
 
   React.useEffect(() => {
@@ -172,6 +208,28 @@ export function MotionAgentTour({ className }: { className?: string }) {
       setSel(null);
       const t = setTimeout(reset, 2600);
       return () => clearTimeout(t);
+    }
+    if (placed === 0 && scan) {
+      const cx = vp.clientWidth / 2;
+      const cy = vp.clientHeight / 2;
+      const flock = (seed: number) => {
+        const r = seeded(seed);
+        // two loose flocks on either side of the placeholder, the odd one out wandering
+        setAgents((list) =>
+          list.map((_, i) => {
+            const side = i % 2 ? 1 : -1;
+            return i === 0
+              ? { x: cx + 20 + r() * 60, y: cy + 40 + r() * 40 }
+              : { x: cx + side * (40 + r() * 90), y: cy - 60 * side + (r() - 0.5) * 70 };
+          }),
+        );
+      };
+      flock(5);
+      const ms = 2200 / speed;
+      const t1 = setTimeout(() => flock(9), ms * 0.4);
+      const t2 = setTimeout(() => flock(13), ms * 0.75);
+      const t3 = setTimeout(() => setScan(false), ms);
+      return () => [t1, t2, t3].forEach(clearTimeout);
     }
     if (placed === 0) {
       setHint(true);
@@ -199,7 +257,7 @@ export function MotionAgentTour({ className }: { className?: string }) {
     const t2 = setTimeout(() => reveal(el), ms * 0.6);
     const t3 = setTimeout(() => setPlaced((n) => n + 1), ms);
     return () => [t1, t2, t3].forEach(clearTimeout);
-  }, [running, reduced, placed, total, speed, cfg.step, cfg.agents, reset]);
+  }, [running, reduced, placed, total, speed, cfg.step, cfg.agents, reset, scan]);
 
   const progress = total ? placed / total : 0;
   const shownAvatars = cfg.avatars.slice(0, 5);
@@ -268,13 +326,26 @@ export function MotionAgentTour({ className }: { className?: string }) {
           </div>
         </div>
 
+        {/* the empty page the swarm reads before it builds */}
+        {!reduced && (
+          <div
+            className={cn(
+              "pointer-events-none absolute left-1/2 top-1/2 z-10 grid size-9 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-[9px] bg-[#dcdcde] text-[#a1a1a6] transition-opacity duration-500",
+              scan && placed === 0 ? "opacity-100" : "opacity-0",
+            )}
+            aria-hidden="true"
+          >
+            <User className="size-5" />
+          </div>
+        )}
+
         {/* the toolbar */}
         <div className="absolute bottom-3.5 left-1/2 z-30 -translate-x-1/2">
           <div className={cn("tr-hint absolute bottom-[calc(100%+8px)] right-10 whitespace-nowrap rounded-[7px] bg-[#1d1d1f] px-2.5 py-1.5 text-[10.5px] text-white", hint && "is-on")} aria-hidden="true">
             {cfg.hint}
           </div>
           <div className="flex items-center gap-3 rounded-[11px] bg-[#1d1d1f] py-1.5 pl-2 pr-1.5 text-[11px] text-white shadow-[0_10px_30px_-8px_rgb(0_0_0/0.5)]">
-            <div className="flex" aria-hidden="true">
+            <div className={cn("flex", scan && placed === 0 && running && "hidden")} aria-hidden="true">
               {(shownAvatars.length ? shownAvatars : Array.from({ length: 5 }, (_, i) => ({ src: "", initials: "AGHMT"[i]! }))).map((a, i) => (
                 <span
                   key={i}
@@ -285,15 +356,21 @@ export function MotionAgentTour({ className }: { className?: string }) {
                 </span>
               ))}
             </div>
-            <span className="whitespace-nowrap">
-              <b className="font-medium">{cfg.agents}</b> <span className="text-white/60">{cfg.agentsLabel}</span>
-            </span>
-            <span className="whitespace-nowrap tabular-nums">
-              <b className="font-medium">{placed}</b> <span className="text-white/60">/ {total} {cfg.layersLabel}</span>
-            </span>
-            <span className="relative hidden h-[3px] w-14 overflow-hidden rounded-full bg-white/15 sm:block" aria-hidden="true">
-              <span className="absolute inset-y-0 left-0 rounded-full bg-[#3b82f6] transition-[width] duration-300" style={{ width: `${progress * 100}%` }} />
-            </span>
+            {scan && placed === 0 && running ? (
+              <span className="tr-scanning whitespace-nowrap pl-1 pr-10 text-white/75">{cfg.scanning}</span>
+            ) : (
+              <>
+                <span className="whitespace-nowrap">
+                  <b className="font-medium">{cfg.agents}</b> <span className="text-white/60">{cfg.agentsLabel}</span>
+                </span>
+                <span className="whitespace-nowrap tabular-nums">
+                  <b className="font-medium">{placed}</b> <span className="text-white/60">/ {total} {cfg.layersLabel}</span>
+                </span>
+                <span className="relative hidden h-[3px] w-14 overflow-hidden rounded-full bg-white/15 sm:block" aria-hidden="true">
+                  <span className="absolute inset-y-0 left-0 rounded-full bg-[#3b82f6] transition-[width] duration-300" style={{ width: `${progress * 100}%` }} />
+                </span>
+              </>
+            )}
             <button
               type="button"
               aria-pressed={running}

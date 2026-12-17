@@ -59,7 +59,9 @@ tour.backdrop = asset("covers/landscape.webp");
 tour.avatars = [1, 2, 3, 4, 5].map((n) => ({ src: asset(`people/crew-0${n}.webp`), initials: "" }));
 tour.page.photo = asset("people/crew-01.webp");
 tour.page.work.forEach((w, i) => (w.src = asset(`covers/${["ribbed-magenta", "ember", "ribbed-ember"][i]}.webp`)));
-tour.page.notes.forEach((n, i) => (n.src = asset(`covers/${["landscape", "meadow", "hills", "aurora"][i]}.webp`)));
+tour.page.notes.forEach((n, i) => (n.src = asset(`covers/${["landscape", "meadow", "hills", "aurora", "desk-field", "chair"][i % 6]}.webp`)));
+const reels = ["conversation-list-item", "approval-card", "activity-timeline", "metric-card", "table", "empty-state"];
+tour.page.videos.forEach((v, i) => (v.src = asset(`ui/${reels[i % reels.length]}.webp`)));
 motionConfig.island.sections.forEach((s, i) => (s.src = asset(`covers/${["landscape", "aurora", "hills"][i % 3]}.webp`)));
 
 // Room after a scroll-driven section, so the page can scroll past its last step.
