@@ -1,0 +1,31 @@
+{
+  "name": "agent-status",
+  "category": "ui",
+  "entry": "components/ui/agent-status.tsx",
+  "description": "A 5 × 5 pixel sprite and a short label for what an agent is doing: thinking, searching, writing, running code or waiting on you. The sprite steps at 12 frames a second and a highlight runs along the label. Under reduced motion both hold still.",
+  "exports": [
+    "AgentStatus"
+  ],
+  "types": [
+    "AgentStatusKind",
+    "AgentStatusProps"
+  ],
+  "client": true,
+  "files": [
+    "packages/ui/src/components/ui/agent-status.module.css",
+    "packages/ui/src/components/ui/agent-status.tsx",
+    "packages/ui/src/lib/cn.ts"
+  ],
+  "styles": [
+    "packages/ui/src/styles/tokens.css"
+  ],
+  "internalDependencies": [],
+  "npmDependencies": {
+    "react": ">=18.2.0"
+  },
+  "peerDependencies": {
+    "react": ">=18.2.0"
+  },
+  "install": [],
+  "copyCommand": "node scripts/copy-component.mjs agent-status --dest <your-app>/components/heigin"
+}

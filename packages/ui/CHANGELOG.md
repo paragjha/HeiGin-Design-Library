@@ -4,6 +4,12 @@ All notable changes to `@heigin/ui` are recorded here. This project follows [Sem
 
 ## Unreleased
 
+### Added — 2026-12-17
+
+- `OtpInput` — A one-time code field whose digits grow out of dashes, with a sliding caret, a checking sweep, and error and success states. [Reference](https://vibrant.design/feed/f235hcf-dash-otp-input)
+- `AgentStatus` — Pixel sprites and a short label for what an agent is doing. [Reference](https://vibrant.design/feed/ps5k3ai-pixel-agent-status-icons)
+- `DistortionWave` — A chromatic wave that carries one view into the next; re-exports the MIT-licensed `distortion-waves`. [Reference](https://vibrant.design/feed/80el7l4-distortion-waves-react-library)
+
 ### Added — 2026-12-14
 
 - `OnboardingFlow` — Guided setup with a dark split layout, a step indicator and a centred finish. [Reference](https://vibrant.design/feed/4rv6iwf-supercmd-onboarding-flow)

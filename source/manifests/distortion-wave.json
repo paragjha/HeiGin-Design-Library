@@ -1,0 +1,24 @@
+{
+  "name": "distortion-wave",
+  "category": "ui",
+  "entry": "components/ui/distortion-wave.tsx",
+  "description": "",
+  "exports": [],
+  "types": [],
+  "client": true,
+  "files": [
+    "packages/ui/src/components/ui/distortion-wave.tsx"
+  ],
+  "styles": [
+    "packages/ui/src/styles/tokens.css"
+  ],
+  "internalDependencies": [],
+  "npmDependencies": {
+    "distortion-waves": "^0.1.0"
+  },
+  "peerDependencies": {},
+  "install": [
+    "distortion-waves"
+  ],
+  "copyCommand": "node scripts/copy-component.mjs distortion-wave --dest <your-app>/components/heigin"
+}

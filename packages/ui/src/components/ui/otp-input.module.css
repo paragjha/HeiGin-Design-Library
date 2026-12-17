@@ -1,0 +1,208 @@
+/*
+  One-time code field. Proportions follow the reference: tiles 4:5, a 10px radius, a glyph 45%
+  of the tile's height drawn with a stroke 7.7% of its own height.
+*/
+.root {
+  --otp-w: 44px;
+  --otp-h: 55px;
+  --otp-gap: 9.5px;
+  --otp-tile: var(--hg-color-surface-hover);
+  --otp-caret: var(--hg-color-surface-active);
+  --otp-placeholder: color-mix(in oklab, var(--hg-color-faint) 62%, var(--hg-color-border-strong));
+  --otp-error-bg: color-mix(in oklab, var(--hg-color-danger) 15%, var(--hg-color-surface));
+  --otp-success-bg: color-mix(in oklab, var(--hg-color-success) 22%, var(--hg-color-surface));
+  position: relative;
+  display: inline-flex;
+  color: var(--hg-color-ink);
+}
+
+.field {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: transparent;
+  caret-color: transparent;
+  font-size: 16px; /* no zoom on iOS */
+  letter-spacing: 0;
+  opacity: 0;
+  cursor: text;
+}
+.field:disabled {
+  cursor: not-allowed;
+}
+
+.row {
+  position: relative;
+  display: flex;
+  gap: var(--otp-gap);
+}
+
+.tile {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--otp-w);
+  height: var(--otp-h);
+  color: var(--otp-placeholder);
+  transition: color var(--hg-motion-duration-base) var(--hg-motion-ease-standard);
+}
+/* The tile's fill sits under the caret, the stroke above it. */
+.tile::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: var(--hg-radius-xl);
+  background: var(--otp-tile);
+  transition: background-color var(--hg-motion-duration-slow) var(--hg-motion-ease-standard);
+}
+.tile[data-filled],
+.tile[data-active] {
+  color: var(--hg-color-ink);
+}
+
+.caret {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  width: var(--otp-w);
+  height: var(--otp-h);
+  border-radius: var(--hg-radius-xl);
+  background: var(--otp-caret);
+  opacity: 0;
+  transform: translateX(calc(var(--otp-pos, 0) * (var(--otp-w) + var(--otp-gap))));
+  transition:
+    transform 170ms var(--hg-motion-ease-emphasized),
+    opacity var(--hg-motion-duration-fast) var(--hg-motion-ease-standard);
+}
+.caret[data-visible] {
+  opacity: 1;
+}
+
+.glyph {
+  position: relative;
+  z-index: 2;
+  width: calc(var(--otp-h) * 0.45 * 40 / 64);
+  height: calc(var(--otp-h) * 0.45);
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 4.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Checking: the digits dim and a highlight runs across them. */
+.root[data-status="verifying"] .tile {
+  color: var(--hg-color-faint);
+  animation: sweep 1.25s linear infinite;
+  animation-delay: calc(var(--i) * 0.12s);
+}
+@keyframes sweep {
+  0%,
+  100% {
+    color: var(--hg-color-faint);
+  }
+  9% {
+    color: var(--hg-color-ink);
+  }
+  26% {
+    color: var(--hg-color-faint);
+  }
+}
+
+.root[data-status="error"][data-full] .tile {
+  color: var(--hg-color-danger);
+}
+.root[data-status="error"][data-full] .tile::before {
+  background: var(--otp-error-bg);
+}
+
+.root[data-status="success"] .tile {
+  color: var(--hg-color-success-ink);
+}
+.root[data-status="success"] .tile::before {
+  background: var(--otp-success-bg);
+}
+/*
+  Keyframes, not transitions, because the tiles come out of the checking animation: each tile holds
+  its old look until its own turn, so the colour sweeps left to right instead of flipping at once.
+*/
+.root[data-status="error"][data-full] .tile {
+  animation: otp-error 200ms var(--hg-motion-ease-standard) both;
+  animation-delay: calc(var(--i) * 40ms);
+}
+.root[data-status="error"][data-full] .tile::before {
+  animation: otp-error-bg 200ms var(--hg-motion-ease-standard) both;
+  animation-delay: calc(var(--i) * 40ms);
+}
+.root[data-sweep][data-status="success"] .tile {
+  animation: otp-success 240ms var(--hg-motion-ease-standard) both;
+  animation-delay: calc(var(--i) * 66ms);
+}
+.root[data-sweep][data-status="success"] .tile::before {
+  animation: otp-success-bg 240ms var(--hg-motion-ease-standard) both;
+  animation-delay: calc(var(--i) * 66ms);
+}
+@keyframes otp-error {
+  from {
+    color: var(--hg-color-faint);
+  }
+}
+@keyframes otp-error-bg {
+  from {
+    background-color: var(--otp-tile);
+  }
+}
+@keyframes otp-success {
+  from {
+    color: var(--hg-color-ink);
+  }
+}
+@keyframes otp-success-bg {
+  from {
+    background-color: var(--otp-tile);
+  }
+}
+
+/* Ticks come in, and go out, one slot after another. */
+.root[data-sweep] .tile,
+.root[data-sweep] .tile::before {
+  transition-delay: calc(var(--i) * 66ms);
+  transition-duration: 240ms;
+}
+
+.root[data-disabled] .row {
+  opacity: 0.5;
+}
+
+.status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tile,
+  .tile::before,
+  .caret {
+    transition: none;
+  }
+  .root[data-status="error"][data-full] .tile,
+  .root[data-status="error"][data-full] .tile::before,
+  .root[data-sweep][data-status="success"] .tile,
+  .root[data-sweep][data-status="success"] .tile::before,
+  .root[data-status="verifying"] .tile {
+    animation: none;
+  }
+}

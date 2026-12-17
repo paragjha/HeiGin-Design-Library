@@ -1,0 +1,84 @@
+.root {
+  --hue: var(--hg-color-iris);
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--px) * 4);
+  font-family: var(--hg-font-family-mono);
+  font-size: calc(var(--px) * 3.75);
+  line-height: 1;
+  color: color-mix(in oklab, currentColor 62%, transparent);
+}
+.root[data-status="searching"] {
+  --hue: #4aa8ee;
+}
+.root[data-status="writing"] {
+  --hue: #f3bf4c;
+}
+.root[data-status="running"] {
+  --hue: #2fc7a8;
+}
+.root[data-status="asking"] {
+  --hue: var(--hg-color-orchid);
+}
+
+.sprite {
+  flex: none;
+  width: calc(var(--px) * 5);
+  height: calc(var(--px) * 5);
+}
+/* Pastel, as in the reference: the base shade is already lifted toward white. */
+.sprite rect[data-shade="1"] {
+  fill: var(--hue);
+}
+.sprite rect[data-shade="2"] {
+  fill: color-mix(in oklab, var(--hue) 72%, white);
+}
+.sprite rect[data-shade="3"] {
+  fill: color-mix(in oklab, var(--hue) 38%, white);
+}
+
+/* A highlight runs along the label, a letter at a time. */
+.label > span:not(.sr) {
+  animation: glint 2.4s linear infinite;
+  animation-delay: calc(var(--i) * 70ms);
+  white-space: pre;
+}
+@keyframes glint {
+  0%,
+  14%,
+  100% {
+    color: inherit;
+  }
+  6% {
+    color: var(--hg-color-on-accent);
+  }
+}
+:global(.light) .label > span:not(.sr),
+:global([data-theme="light"]) .label > span:not(.sr) {
+  animation-name: glint-light;
+}
+@keyframes glint-light {
+  0%,
+  14%,
+  100% {
+    color: inherit;
+  }
+  6% {
+    color: var(--hg-color-ink);
+  }
+}
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .label > span:not(.sr) {
+    animation: none;
+  }
+}
