@@ -63,6 +63,15 @@ export const NEW_SINCE: Record<string, string> = {
   "/components/otp-input": "2026-12-17",
   "/components/agent-status": "2026-12-17",
   "/components/distortion-wave": "2026-12-17",
+  // 2026-12-22: HoldDeleteButton, HoldToConfirm, KanbanBoard, AsciiScene, two heroes, two motion sections
+  "/components/hold-delete-button": "2026-12-22",
+  "/components/hold-to-confirm": "2026-12-22",
+  "/components/kanban-board": "2026-12-22",
+  "/components/ascii-scene": "2026-12-22",
+  "/templates/hero-code": "2026-12-22",
+  "/templates/hero-meadow": "2026-12-22",
+  "/templates/motion-particle-mark": "2026-12-22",
+  "/templates/motion-illustrated-footer": "2026-12-22",
 };
 
 export function isNewPath(path: string, now: Date = new Date()): boolean {

@@ -22,6 +22,10 @@ Rendering is **client** when the component ships `"use client"`, and **server** 
 | ImageUpload | proposed | implemented | client | Button, IconButton, Input, Card | A single-image dropzone that brings the photo into focus as the transfer progresses. |
 | OtpInput | proposed | implemented | client | — | A one-time code field whose digits grow out of dashes, with checking, error and success states. |
 | AgentStatus | proposed | implemented | client | — | Pixel sprites and a short label for what an agent is doing. |
+| HoldDeleteButton | proposed | implemented | client | — | Press and hold to delete: the label types itself into the bin, with Undo. |
+| HoldToConfirm | proposed | implemented | client | — | A pixel bar that fills while held, for actions that can't be undone. |
+| AsciiScene | proposed | implemented | client | — | Eleven animated scenes drawn in type, where light and wind change the characters nearby. |
+| KanbanBoard | proposed | implemented | client | Avatar | Columns of cards sorted by pointer, touch or keyboard. |
 | DistortionWave | proposed | implemented | client | — | A chromatic wave that carries one view into the next (wraps distortion-waves). |
 | Button | observed | implemented | client | native `<button>` | Variants primary/secondary/ghost/danger/link; sizes sm/md/lg; loading; touch sizing |
 | IconButton | inferred | implemented | client | Button | Label required |

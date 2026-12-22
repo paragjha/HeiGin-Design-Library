@@ -1,10 +1,11 @@
 import { ArrowRight, ArrowUpRight, ChevronRight, FileImage } from "lucide-react";
-import { DottedChart } from "@heigin/ui";
+import { AsciiScene, DottedChart, HoldDeleteButton } from "@heigin/ui";
 import uiPackage from "../../../../packages/ui/package.json";
 import { PageMeta } from "../components/PageMeta";
 import { Customizer } from "../studio/Customizer";
 import Portfolio from "../examples/portfolio-card/demo";
 import Setup from "../examples/onboarding-flow/demo";
+import Kanban from "../examples/kanban-board/demo";
 import { blocks, components, docPath } from "../studio/library";
 import { CardPreview } from "./ComponentPage";
 
@@ -22,6 +23,9 @@ function Artwork({ slug }: { slug: string }) {
     <div><FileImage size={14} />coupe.webp<span>76%</span></div>
     <i />
   </div>;
+  if (slug === "ascii-scene") return <div className="mini-ascii"><AsciiScene scene="lily" /></div>;
+  if (slug === "kanban-board") return <div className="mini-kanban"><Kanban /></div>;
+  if (slug === "hold-delete-button") return <div><HoldDeleteButton label="Delete pipeline" tone="light" /></div>;
   const doc = [...components, ...blocks].find(d => d.slug === slug);
   return doc ? <div className="mini-live"><CardPreview doc={doc} /></div> : null;
 }
@@ -37,6 +41,16 @@ export function FeatureTile({ slug, title, path, template = false, thumbnail }: 
     <a href={path}>{title}<ArrowUpRight size={16} /></a>
   </div>;
 }
+
+// The latest pieces, picked by hand like the rows below. A template needs a thumbnail in public/changelog-art/previews.
+const fresh = [
+  { slug: "ascii-scene", title: "ASCII scene", path: "/components/ascii-scene" },
+  { slug: "hero-meadow", title: "Pixel meadow", path: "/templates/hero-meadow", template: true },
+  { slug: "kanban-board", title: "Kanban board", path: "/components/kanban-board" },
+  { slug: "hero-code", title: "Figure in light and code", path: "/templates/hero-code", template: true },
+  { slug: "hold-delete-button", title: "Hold delete button", path: "/components/hold-delete-button" },
+  { slug: "motion-particle-mark", title: "Particle mark", path: "/templates/motion-particle-mark", template: true },
+];
 
 const picks = [
   { title: "Featured components", path: "/components", items: ["portfolio-card", "dotted-chart", "image-upload"] },
@@ -58,6 +72,10 @@ export function OverviewPage() {
           </div>
         </div>
         <Customizer />
+      </section>
+      <section className="feature-section">
+        <div className="feature-title"><h2>New</h2></div>
+        <div className="feature-grid">{fresh.map(item => <FeatureTile key={item.slug} {...item} />)}</div>
       </section>
       {picks.map(group => <section className="feature-section" key={group.path}>
         <div className="feature-title"><h2>{group.title}</h2><a href={group.path}>View all <ArrowRight size={16} /></a></div>

@@ -7,6 +7,7 @@ const standalone = new Set([
   "image-upload", "glow-prompt", "dictation", "onboarding-flow", "portfolio-card",
   "thinking-orb", "loader", "type-motion", "storage-scanner", "dotted-chart",
   "deploy-status-card", "segmented-chart", "workflow-canvas", "border-beam", "workspace-switcher",
+  "ascii-scene", "kanban-board", "hold-delete-button", "hold-to-confirm",
 ]);
 const sidebar = new Set(["sidebar-nav", "app-sidebar"]);
 export const components = componentDocs.filter(d => standalone.has(d.slug));
@@ -26,10 +27,10 @@ export const sections = [
 
 // Shared by the gallery, search, sidebar and individual component pages.
 const componentGroups = {
-  "Visuals": ["portfolio-card", "type-motion", "border-beam", "loader", "thinking-orb"],
+  "Visuals": ["portfolio-card", "type-motion", "border-beam", "loader", "thinking-orb", "ascii-scene"],
   "Data & charts": ["dotted-chart", "segmented-chart", "storage-scanner", "activity-terrain", "bento-grid", "metric-card", "uptime-card"],
   "AI & input": ["glow-prompt", "ai-prompt", "ai-input-search", "ai-model-selector", "ai-branches", "ai-loading", "ai-memory", "ai-tool-calls"],
-  "Workflows": ["onboarding-flow", "workflow-canvas", "deploy-status-card", "ai-tool-approval", "ai-connect", "ai-send", "ai-handoff", "ai-code-run", "ai-diff-review", "ai-agent-lanes"],
+  "Workflows": ["onboarding-flow", "workflow-canvas", "kanban-board", "hold-delete-button", "hold-to-confirm", "deploy-status-card", "ai-tool-approval", "ai-connect", "ai-send", "ai-handoff", "ai-code-run", "ai-diff-review", "ai-agent-lanes"],
   "Navigation": ["workspace-switcher", "toolbar", "profile-dropdown", "action-search-bar"],
   "Media": ["image-upload", "synced-transcript", "dictation"],
 };

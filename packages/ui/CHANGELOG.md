@@ -4,6 +4,13 @@ All notable changes to `@heigin/ui` are recorded here. This project follows [Sem
 
 ## Unreleased
 
+### Added — 2026-12-22
+
+- `HoldDeleteButton`: press and hold to delete. The label types itself into the bin while pixels fill the pill, then Undo brings it back. [Reference](https://vibrant.design/feed/y7fnva8-hold-to-delete-button)
+- `HoldToConfirm`: a segmented pixel bar with a countdown, for actions that can't be undone. [Reference](https://vibrant.design/feed/g830j8v-hold-to-delete-confirmation)
+- `KanbanBoard`: a drag board with a leaning card, a sliding drop slot and keyboard moves. [Reference](https://vibrant.design/feed/m3t4yho-smooth-kanban-drag-board)
+- `AsciiScene`: eleven animated scenes drawn in type, where light and wind change the characters nearby. Five are weather and plants (fireworks, snowfall, ginkgo, winter tree, lily). Six are places lit by their subject (night desk, daylight screen, sleeping knight, crossing, evening train, sunlit lake). Give the tree a `progress` from 0 to 1 and it grows with a job such as an import, then lights up. Inspired by reels from leo.code.art and leptoascii on Instagram.
+
 ### Added — 2026-12-17
 
 - `OtpInput` — A one-time code field whose digits grow out of dashes, with a sliding caret, a checking sweep, and error and success states. [Reference](https://vibrant.design/feed/f235hcf-dash-otp-input)

@@ -2,7 +2,7 @@
   "$comment": "Motion sections family. scripts/build-registry.mjs turns every entry in `items` into a registry item at /r/<name>.json; apps/docs/scripts/build-catalog.mjs turns them into /templates/<name> pages. License tier per item lives in source/licenses.json.",
   "family": "motion",
   "title": "Motion sections",
-  "intro": "Nineteen sections built around one motion idea each, in HeiGin's own style: rolling prices, stacking cards, a fly-in hero, a header that folds into a floating pill, a process rail a bead draws as you scroll, a two-panel drawer menu, a hover index, a diagonal gallery, a feature dialog, a scaling photo conveyor, a line-by-line text reveal, a horizon that rises like a sunrise, a pixel wipe, an orbiting photo ring, a gradient footer, a morphing section capsule, a contract lifecycle walkthrough, a page an agent swarm builds and a glowing horizon that opens onto the app. No animation library; each installs on its own.",
+  "intro": "Twenty-one sections built around one motion idea each, in HeiGin's own style: rolling prices, stacking cards, a fly-in hero, a header that folds into a floating pill, a process rail a bead draws as you scroll, a two-panel drawer menu, a hover index, a diagonal gallery, a feature dialog, a scaling photo conveyor, a line-by-line text reveal, a horizon that rises like a sunrise, a pixel wipe, an orbiting photo ring, a gradient footer, a morphing section capsule, a contract lifecycle walkthrough, a page an agent swarm builds, a glowing horizon that opens onto the app, dots that pack into your logo and an engraved landscape footer. No animation library; each installs on its own.",
   "sourceRoot": "templates/motion",
   "liveDemo": null,
   "previewBase": "/preview/motion/index.html",
@@ -470,6 +470,54 @@
       "responsive": "The phone keeps its proportions and sizes to the screen height; the nav links hide below 640px.",
       "replaceable": [
         "Nav, headline, buttons, stats, glow colours and the phone screen content live in lib/motion-config.ts."
+      ]
+    },
+    {
+      "name": "motion-particle-mark",
+      "kind": "section",
+      "title": "Particle mark",
+      "description": "Dashes run round a panel, small dots pack its edge, then stream inward along thin curved trails and settle into your logo as a honeycomb of filled and hollow dots. A replay button runs it again.",
+      "preview": "particles",
+      "client": true,
+      "files": [
+        "templates/motion/components/motion/motion-particle-mark.tsx"
+      ],
+      "npmDependencies": [],
+      "registryDependencies": [
+        "motion-core"
+      ],
+      "configKeys": [
+        "particleMark"
+      ],
+      "responsive": "A single sheet up to 640px wide that scales down to phones; the squares around the copy hide on small screens.",
+      "replaceable": [
+        "Set your logo as one SVG path in particleMark.shape. Solid, simple shapes pack best.",
+        "The colours, copy, facts and the scattered squares live in particleMark. The facts are samples.",
+        "It plays once when it scrolls into view. Under reduced motion it shows the finished logo."
+      ]
+    },
+    {
+      "name": "motion-illustrated-footer",
+      "kind": "section",
+      "title": "Illustrated footer",
+      "description": "A footer over a wide one-colour picture that prints itself from the top down while the text wipes in, with a small flock crossing the sky. Any landscape photo works: it is turned into curved engraved lines in your ink colour with CSS alone.",
+      "preview": "illustrated-footer",
+      "client": true,
+      "files": [
+        "templates/motion/components/motion/motion-illustrated-footer.tsx"
+      ],
+      "npmDependencies": [],
+      "registryDependencies": [
+        "motion-core"
+      ],
+      "configKeys": [
+        "illustratedFooter"
+      ],
+      "responsive": "From 768px the text sits in the sky of the picture; on phones the picture follows the links.",
+      "replaceable": [
+        "Set illustratedFooter.image to a wide picture with an empty sky. The download ships none and draws an engraved fade; the landscape in the preview is not part of the template.",
+        "Turn engrave off when your picture is already one-colour artwork.",
+        "The birds rest off screen and stay still under reduced motion."
       ]
     }
   ]

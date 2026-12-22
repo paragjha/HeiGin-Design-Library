@@ -122,6 +122,17 @@ export function springCurve(zeta: number) {
   };
 }
 
+/**
+ * Pairs each start with a target so that both go round (cx, cy) in the same order: things that travel
+ * from one set to the other flow side by side instead of crossing.
+ */
+export function pairByAngle<A extends { x: number; y: number }, B extends { x: number; y: number }>(starts: A[], targets: B[], cx: number, cy: number): [A, B][] {
+  const round = (a: { x: number; y: number }, b: { x: number; y: number }) => Math.atan2(a.y - cy, a.x - cx) - Math.atan2(b.y - cy, b.x - cx);
+  const from = [...starts].sort(round);
+  const to = [...targets].sort(round);
+  return from.slice(0, to.length).map((a, i) => [a, to[i]!]);
+}
+
 /** Font size that makes a word measured at `measuredWidth` (at `measuredSize`) span `targetWidth` exactly. */
 export const fitFontSize = (targetWidth: number, measuredWidth: number, measuredSize: number) =>
   measuredWidth > 0 ? (measuredSize * targetWidth) / measuredWidth : measuredSize;

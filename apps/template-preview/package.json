@@ -14,6 +14,7 @@
     "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.heroes.json --noEmit && tsc -p tsconfig.motion.json --noEmit && tsc -p tsconfig.launch.json --noEmit && tsc -p tsconfig.dashboard.json --noEmit && tsc -p tsconfig.playful.json --noEmit"
   },
   "dependencies": {
+    "@fontsource-variable/space-grotesk": "^5.3.1",
     "@heigin/ui": "*",
     "@tailwindcss/vite": "^4.2.1",
     "clsx": "^2.1.1",

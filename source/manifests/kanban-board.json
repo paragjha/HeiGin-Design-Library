@@ -1,0 +1,38 @@
+{
+  "name": "kanban-board",
+  "category": "crm",
+  "entry": "components/crm/kanban-board.tsx",
+  "description": "A board you sort by dragging. The card lifts, leans into the movement and trails the pointer while a hatched slot slides to where it will land and the other cards make room. Works with touch (press, then drag) and with the keyboard (Space, arrows, Space).",
+  "exports": [
+    "KanbanBoard"
+  ],
+  "types": [
+    "KanbanBoardProps",
+    "KanbanCard",
+    "KanbanColumn",
+    "KanbanMove"
+  ],
+  "client": true,
+  "files": [
+    "packages/ui/src/components/crm/kanban-board.module.css",
+    "packages/ui/src/components/crm/kanban-board.tsx",
+    "packages/ui/src/components/crm/kanban-move.ts",
+    "packages/ui/src/components/ui/avatar.module.css",
+    "packages/ui/src/components/ui/avatar.tsx",
+    "packages/ui/src/lib/cn.ts"
+  ],
+  "styles": [
+    "packages/ui/src/styles/tokens.css"
+  ],
+  "internalDependencies": [
+    "avatar"
+  ],
+  "npmDependencies": {
+    "react": ">=18.2.0"
+  },
+  "peerDependencies": {
+    "react": ">=18.2.0"
+  },
+  "install": [],
+  "copyCommand": "node scripts/copy-component.mjs kanban-board --dest <your-app>/components/heigin"
+}

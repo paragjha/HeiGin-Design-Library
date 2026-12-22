@@ -359,6 +359,87 @@ test("walk through setup and inspect portfolio, chart and upload previews", asyn
   expect(errors).toEqual([]);
 });
 
+test("hold to delete, hold to confirm and drag a card", async ({ page }) => {
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+
+  await page.goto("/components/hold-delete-button");
+  const pill = page.getByRole("button", { name: "Delete pipeline" }).first();
+  await pill.click({ delay: 300 });
+  await expect(page.getByRole("button", { name: "Undo" })).toHaveCount(0);
+  await pill.click({ delay: 1800 });
+  await page.getByRole("button", { name: "Undo" }).click();
+  await expect(page.getByRole("button", { name: "Undo" })).toHaveCount(0);
+
+  await page.goto("/components/hold-to-confirm");
+  await page.getByRole("button", { name: "Hold to delete workspace" }).click({ delay: 2000 });
+  await expect(page.getByRole("status").filter({ hasText: "Workspace deleted" })).toBeAttached();
+
+  await page.goto("/components/kanban-board");
+  const card = page.getByRole("button", { name: /Late invoice replies/ });
+  const review = page.getByRole("region", { name: /Review/ });
+  await card.scrollIntoViewIfNeeded();
+  const from = (await card.boundingBox())!;
+  const to = (await review.boundingBox())!;
+  await page.mouse.move(from.x + 40, from.y + 20);
+  await page.mouse.down();
+  await page.mouse.move(to.x + 60, to.y + 70, { steps: 12 });
+  await expect(review.getByRole("listitem")).toHaveCount(3);
+  await page.mouse.up();
+  await expect(review.getByRole("button", { name: /Late invoice replies/ })).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test("each ASCII scene draws and keeps moving", async ({ page }) => {
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  // a row of characters must be as wide as the canvas, whatever spacing the page's own text has, or they slide off their colours
+  await page.addInitScript(() => {
+    const { fillText } = CanvasRenderingContext2D.prototype;
+    CanvasRenderingContext2D.prototype.fillText = function (text, x, y) {
+      if (this.canvas.isConnected && text.length > 60) document.documentElement.dataset.drift = String(Math.abs(this.measureText(text).width - this.canvas.width));
+      fillText.call(this, text, x, y);
+    };
+  });
+  await page.goto("/components/ascii-scene");
+  const canvas = page.locator('[role="img"] canvas');
+  for (const [tab, label] of [["Fireworks", /Fireworks/], ["Snowfall", /street lamp/], ["Ginkgo", /ginkgo/], ["Winter tree", /fir tree/], ["Lily", /butterfly/], ["Night desk", /glowing computer/], ["Daylight screen", /dark meadow/], ["Sleeping knight", /knight asleep/], ["Crossing", /pedestrian signal/], ["Evening train", /train window/], ["Sunlit lake", /glittering/]] as const) {
+    await page.getByRole("tab", { name: tab }).click();
+    await expect(page.getByRole("img", { name: label })).toBeVisible();
+    const before = await canvas.screenshot();
+    await expect.poll(async () => (await canvas.screenshot()).equals(before)).toBe(false);
+    expect(Number(await page.locator("html").getAttribute("data-drift"))).toBeLessThan(1);
+  }
+  expect(errors).toEqual([]);
+});
+
+test("the import tree reports progress, finishes, and can be cancelled", async ({ page }) => {
+  await page.goto("/components/ascii-scene");
+  const bar = page.getByRole("progressbar", { name: "Import of spring-leads.csv" });
+  await page.getByRole("button", { name: "Start import" }).click();
+  await expect(bar).not.toHaveAttribute("aria-valuenow", "0");
+  await page.getByRole("button", { name: "Cancel" }).click();
+  await expect(bar).toHaveAttribute("aria-valuenow", "0");
+  await page.getByRole("button", { name: "Start import" }).click();
+  await expect(page.getByText("Import complete")).toBeVisible({ timeout: 20_000 });
+  await expect(bar).toHaveAttribute("aria-valuenow", "100");
+});
+
+test("the import tree is drawn at the import's progress, even with motion off", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/components/ascii-scene");
+  const bar = page.getByRole("progressbar", { name: "Import of spring-leads.csv" });
+  await bar.scrollIntoViewIfNeeded();
+  const picture = () => bar.locator("canvas").evaluate((el) => (el as HTMLCanvasElement).toDataURL());
+  const bare = await picture();
+  await page.getByRole("button", { name: "Start import" }).click();
+  await expect(bar).not.toHaveAttribute("aria-valuenow", "0");
+  expect(await picture()).not.toBe(bare);
+  await page.getByRole("button", { name: "Cancel" }).click();
+  await expect(bar).toHaveAttribute("aria-valuenow", "0");
+  expect(await picture()).toBe(bare);
+});
+
 test("View on GitHub stays in the top bar and links to the repository", async ({ page }) => {
   for (const route of ["/", "/components/button"]) {
     await page.goto(route);
