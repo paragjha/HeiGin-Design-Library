@@ -130,6 +130,32 @@
     ],
     "extends": []
   },
+  "AsciiScene": {
+    "description": "A small world drawn in type, where every character is lit by the ones around it. Fills its parent; give it an aria-label if it carries meaning.",
+    "props": [
+      {
+        "name": "scene",
+        "type": "AsciiSceneName",
+        "required": true,
+        "defaultValue": null,
+        "description": "Which scene plays."
+      },
+      {
+        "name": "progress",
+        "type": "number",
+        "required": false,
+        "defaultValue": null,
+        "description": "For `tree`: how much of a job is done, 0 to 1. The tree stands that tall behind a line of frost, then lights up at 1. With an aria-label it is announced as a progress bar."
+      }
+    ],
+    "extends": [
+      "AriaAttributes",
+      "Attributes",
+      "DOMAttributes",
+      "HTMLAttributes",
+      "RefAttributes"
+    ]
+  },
   "getInitials": {
     "description": "Up to two initials from a name: \"Asha Rao\" -> \"AR\", \"northwind\" -> \"N\".",
     "props": [],
@@ -493,7 +519,7 @@
       },
       {
         "name": "padding",
-        "type": "\"sm\" | \"md\" | \"lg\" | \"none\"",
+        "type": "\"none\" | \"sm\" | \"md\" | \"lg\"",
         "required": false,
         "defaultValue": "md",
         "description": "Inner padding. `none` lets tables and lists run edge to edge."
@@ -1416,6 +1442,137 @@
       "RefAttributes"
     ]
   },
+  "HoldDeleteButton": {
+    "description": "A delete button you press and hold. The label types itself away, each letter hopping into the\nopen bin while pixels fill the pill from below; hold to the end and it folds into a small bin\nwith an Undo. Let go early and the label types itself back.",
+    "props": [
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": ""
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "required": false,
+        "defaultValue": null,
+        "description": ""
+      },
+      {
+        "name": "doneMessage",
+        "type": "string",
+        "required": false,
+        "defaultValue": "Deleted. Undo is available.",
+        "description": "What a screen reader hears once the hold completes. Default \"Deleted. Undo is available.\""
+      },
+      {
+        "name": "holdMs",
+        "type": "number",
+        "required": false,
+        "defaultValue": "1400",
+        "description": "How long to hold, in ms. Default 1400."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": false,
+        "defaultValue": "Delete",
+        "description": "What the button says, and what gets typed away while it is held. Default \"Delete\"."
+      },
+      {
+        "name": "onDelete",
+        "type": "(() => void)",
+        "required": false,
+        "defaultValue": null,
+        "description": "Called when the hold completes."
+      },
+      {
+        "name": "onUndo",
+        "type": "(() => void)",
+        "required": false,
+        "defaultValue": null,
+        "description": "Called when Undo is pressed. Undo stays on screen until then, so remove the button yourself once undo no longer applies."
+      },
+      {
+        "name": "tone",
+        "type": "\"light\" | \"dark\"",
+        "required": false,
+        "defaultValue": "dark",
+        "description": "`dark` pill for light pages (default), `light` pill for dark pages."
+      },
+      {
+        "name": "undoLabel",
+        "type": "string",
+        "required": false,
+        "defaultValue": "Undo",
+        "description": ""
+      }
+    ],
+    "extends": []
+  },
+  "HoldToConfirm": {
+    "description": "A button for actions that can't be undone: hold it and a bar of pixels fills segment by segment\nwhile the label counts down. Let go early and it drains; hold to the end and a wave turns it solid.",
+    "props": [
+      {
+        "name": "label",
+        "type": "string",
+        "required": true,
+        "defaultValue": null,
+        "description": "What the button says at rest. Say that it needs a hold: \"Hold to delete workspace\"."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": ""
+      },
+      {
+        "name": "countdown",
+        "type": "((seconds: string) => string)",
+        "required": false,
+        "defaultValue": "(s) => `Deleting in ${s} s`",
+        "description": "What it says while held; gets the seconds left. Default \"Deleting in 1.2 s\"."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "required": false,
+        "defaultValue": null,
+        "description": ""
+      },
+      {
+        "name": "doneLabel",
+        "type": "string",
+        "required": false,
+        "defaultValue": "Done",
+        "description": "What it says once the hold completes. Default \"Done\"."
+      },
+      {
+        "name": "holdMs",
+        "type": "number",
+        "required": false,
+        "defaultValue": "1600",
+        "description": "How long to hold, in ms. Default 1600."
+      },
+      {
+        "name": "onConfirm",
+        "type": "(() => void)",
+        "required": false,
+        "defaultValue": null,
+        "description": "Called when the hold completes."
+      },
+      {
+        "name": "resetMs",
+        "type": "number",
+        "required": false,
+        "defaultValue": null,
+        "description": "Go back to the start this long after completing, in ms. Leave unset to stay done."
+      }
+    ],
+    "extends": []
+  },
   "IconButton": {
     "description": "Square, icon-only button. `label` becomes the accessible name. Defaults to the `ghost` variant.",
     "props": [
@@ -2291,7 +2448,7 @@
       },
       {
         "name": "shape",
-        "type": "\"circle\" | \"text\" | \"rect\"",
+        "type": "\"text\" | \"circle\" | \"rect\"",
         "required": false,
         "defaultValue": "rect",
         "description": "`circle` for avatars, `text` for a line of copy."
@@ -3780,6 +3937,40 @@
         "type": "string",
         "required": false,
         "defaultValue": "Search",
+        "description": ""
+      }
+    ],
+    "extends": []
+  },
+  "KanbanBoard": {
+    "description": "A board you sort by dragging. The card lifts, leans into the movement and trails the pointer\nwhile a hatched slot slides to where it will land and the other cards make room. Works with\ntouch (press, then drag) and with the keyboard (Space, arrows, Space).",
+    "props": [
+      {
+        "name": "columns",
+        "type": "KanbanColumn[]",
+        "required": true,
+        "defaultValue": null,
+        "description": ""
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": true,
+        "defaultValue": null,
+        "description": "Accessible name of the board."
+      },
+      {
+        "name": "onColumnsChange",
+        "type": "(columns: KanbanColumn[], move: KanbanMove) => void",
+        "required": true,
+        "defaultValue": null,
+        "description": "Called once per finished move, with the new columns and what moved."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
         "description": ""
       }
     ],

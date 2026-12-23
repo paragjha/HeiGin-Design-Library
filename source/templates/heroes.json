@@ -2,7 +2,7 @@
   "$comment": "Hero sections family. scripts/build-registry.mjs turns every entry in `items` into a registry item at /r/<name>.json; apps/docs/scripts/build-catalog.mjs turns them into /templates/<name> pages. License tier per item lives in source/licenses.json.",
   "family": "heroes",
   "title": "Hero sections",
-  "intro": "Six hero sections with HeiGin's own brand: a studio portfolio wall, a light hero with a live agent panel, a dark dashboard that settles, an AI finance intelligence browser over twilight hills, a Swiss-margin workflow hero over misty green ridges, and a sharp-cornered Swiss voice agent hero over procedural blue Bayer-dithered pixel mountains. Each installs on its own.",
+  "intro": "Eight hero sections with HeiGin's own brand: a studio portfolio wall, a light hero with a live agent panel, a dark dashboard that settles, an AI finance intelligence browser over twilight hills, a Swiss-margin workflow hero over misty green ridges, a sharp-cornered Swiss voice agent hero over procedural blue Bayer-dithered pixel mountains, a figure drawn in light and typed characters, and a pixel meadow that moves with the wind. Each installs on its own.",
   "sourceRoot": "templates/heroes",
   "liveDemo": null,
   "previewBase": "/preview/heroes/index.html",
@@ -33,6 +33,7 @@
         "templates/heroes/lib/heroes-utils.ts",
         "templates/heroes/styles/heroes.css",
         "templates/heroes/components/heroes/brand.tsx",
+        "templates/heroes/components/heroes/pixel-type.tsx",
         "templates/heroes/components/heroes/service-logos.tsx"
       ],
       "npmDependencies": [
@@ -204,6 +205,57 @@
       "replaceable": [
         "The blue dithered alpine scenery is drawn procedurally on a single canvas (no image files required); it pauses off screen and paints a static frame under prefers-reduced-motion.",
         "Voice options, spoken sample presets, trust partners and the lower statement copy all live in voice."
+      ]
+    },
+    {
+      "name": "hero-code",
+      "kind": "section",
+      "title": "Figure in light and code",
+      "description": "A dark hero with someone standing in a blue haze: a soft silhouette whose face catches light that runs from orange through lime to blue, with characters typed over whatever is bright. The scene is computed from a cut-out portrait and drifts slowly. Copy sits on one side, three numbers in pixel type on the other.",
+      "preview": "code",
+      "client": true,
+      "files": [
+        "templates/heroes/components/heroes/hero-code.tsx"
+      ],
+      "npmDependencies": [
+        "@fontsource-variable/space-grotesk"
+      ],
+      "registryDependencies": [
+        "heroes-core"
+      ],
+      "configKeys": [
+        "code"
+      ],
+      "responsive": "The copy and the numbers sit either side of the figure from 768px. On phones the figure moves up, the copy and numbers stack under it, and the nav links hide.",
+      "replaceable": [
+        "The figure is your own cut-out portrait, set in code.portrait: a PNG or WebP with a transparent background. Without one, the light glows on its own. The portrait in the preview is a stock photo and is not in the download.",
+        "The three numbers in code.stats are samples. Replace them with your own.",
+        "The scene pauses off screen and holds still under reduced motion."
+      ]
+    },
+    {
+      "name": "hero-meadow",
+      "kind": "section",
+      "title": "Pixel meadow",
+      "description": "A bright hero over a meadow drawn pixel by pixel on a canvas: a dithered sky, drifting clouds, thousands of blades of grass leaning with the wind and a grid of small characters flickering in the air. Four scenes: someone looking at the clouds on a clear day, empty hills at golden hour, and two closer views from behind, in a long shirt and in a belted robe. The PixelMeadow background also works on its own.",
+      "preview": "meadow",
+      "client": true,
+      "files": [
+        "templates/heroes/components/heroes/hero-meadow.tsx"
+      ],
+      "npmDependencies": [
+        "@fontsource-variable/space-grotesk"
+      ],
+      "registryDependencies": [
+        "heroes-core"
+      ],
+      "configKeys": [
+        "meadow"
+      ],
+      "responsive": "The meadow redraws to fit any size. On phones the clouds sit lower so the copy stays readable, and the nav links hide.",
+      "replaceable": [
+        "meadow.scene picks day, golden, shirt or robe, and meadow.pixel sets how big one pixel is.",
+        "No image files: the sky, grass, clouds and figure are all drawn in code. It pauses off screen and holds still under reduced motion."
       ]
     }
   ]

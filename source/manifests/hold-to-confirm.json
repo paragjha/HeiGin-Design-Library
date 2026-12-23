@@ -1,0 +1,31 @@
+{
+  "name": "hold-to-confirm",
+  "category": "ui",
+  "entry": "components/ui/hold-to-confirm.tsx",
+  "description": "A button for actions that can't be undone: hold it and a bar of pixels fills segment by segment while the label counts down. Let go early and it drains; hold to the end and a wave turns it solid.",
+  "exports": [
+    "HoldToConfirm"
+  ],
+  "types": [
+    "HoldToConfirmProps"
+  ],
+  "client": true,
+  "files": [
+    "packages/ui/src/components/ui/hold-to-confirm.module.css",
+    "packages/ui/src/components/ui/hold-to-confirm.tsx",
+    "packages/ui/src/components/ui/use-hold.ts",
+    "packages/ui/src/lib/cn.ts"
+  ],
+  "styles": [
+    "packages/ui/src/styles/tokens.css"
+  ],
+  "internalDependencies": [],
+  "npmDependencies": {
+    "react": ">=18.2.0"
+  },
+  "peerDependencies": {
+    "react": ">=18.2.0"
+  },
+  "install": [],
+  "copyCommand": "node scripts/copy-component.mjs hold-to-confirm --dest <your-app>/components/heigin"
+}

@@ -19,6 +19,8 @@ import { MotionMorphingIsland } from "@/components/motion/motion-morphing-island
 import { MotionContractLifecycle } from "@/components/motion/motion-contract-lifecycle";
 import { MotionAgentTour } from "@/components/motion/motion-agent-tour";
 import { MotionGlowTransition } from "@/components/motion/motion-glow-transition";
+import { MotionParticleMark } from "@/components/motion/motion-particle-mark";
+import { MotionIllustratedFooter } from "@/components/motion/motion-illustrated-footer";
 import { motionConfig } from "@/lib/motion-config";
 import "./motion.css";
 
@@ -63,6 +65,7 @@ tour.page.notes.forEach((n, i) => (n.src = asset(`covers/${["landscape", "meadow
 const reels = ["conversation-list-item", "approval-card", "activity-timeline", "metric-card", "table", "empty-state"];
 tour.page.videos.forEach((v, i) => (v.src = asset(`ui/${reels[i % reels.length]}.webp`)));
 motionConfig.island.sections.forEach((s, i) => (s.src = asset(`covers/${["landscape", "aurora", "hills"][i % 3]}.webp`)));
+motionConfig.illustratedFooter.image = asset("covers/hills.webp");
 
 // Room after a scroll-driven section, so the page can scroll past its last step.
 const Tail = () => <div className="h-[40vh]" aria-hidden="true" />;
@@ -149,6 +152,8 @@ const SECTIONS: Record<string, () => ReactElement> = {
       <MotionTextReveal />
     </>
   ),
+  particles: () => <MotionParticleMark />,
+  "illustrated-footer": () => <MotionIllustratedFooter />,
 };
 
 function Preview() {
@@ -174,6 +179,8 @@ function Preview() {
       <MotionAgentTour />
       <MotionGlowTransition />
       <MotionMorphingIsland />
+      <MotionParticleMark />
+      <MotionIllustratedFooter />
       <MotionGradientFooter />
     </>
   );

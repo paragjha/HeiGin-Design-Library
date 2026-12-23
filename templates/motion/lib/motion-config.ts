@@ -544,6 +544,72 @@ export const motionConfig = {
       ],
     },
   },
+
+  /** Dots that line a panel's edge, stream inward and pack into a logo. */
+  particleMark: {
+    /**
+     * The logo, as one SVG path in a `size` by `size` box. With `stroke`, the path is a line that wide;
+     * leave it undefined for a filled shape, where a path inside another cuts a hole. Solid, simple shapes pack best.
+     */
+    shape: {
+      size: 64,
+      path: "M14 0H50A14 14 0 0 1 64 14V50A14 14 0 0 1 50 64H14A14 14 0 0 1 0 50V14A14 14 0 0 1 14 0ZM35.4 12H42V38.7H35.4ZM22 25.3H28.6V52H22Z",
+      stroke: undefined as number | undefined,
+    },
+    colors: { ink: "#4361ee", panel: "#f2f2f2", dot: "#ffffff" },
+    replay: "Replay",
+    title: "Every channel, one inbox",
+    text: "Email, WhatsApp, Instagram and web chat arrive from every side. HeiGin packs them into one place your whole team can work from.",
+    /** Sample facts. Replace them with your own before you publish. */
+    facts: [
+      { label: "Channels", value: "6" },
+      { label: "Set-up", value: "1 day" },
+    ],
+    /** Small squares scattered over the sheet: % from the left, % from the top, filled or not. */
+    squares: [
+      [9, 14, true],
+      [78, 12, false],
+      [94, 39, true],
+      [16, 53, false],
+      [68, 61, false],
+      [41, 70, true],
+      [6, 73, false],
+      [74, 75, false],
+      [68, 92, true],
+      [88, 92, false],
+    ] as [number, number, boolean][],
+  },
+
+  /** A footer over a one-colour illustration, with birds crossing the sky. */
+  illustratedFooter: {
+    /** A wide picture (16:9 works best) with an empty sky at the top. Leave unset for a plain engraved fade. */
+    image: undefined as string | undefined,
+    /** Prints a photo as fine engraved lines in the ink colour. Turn off for finished one-colour artwork. */
+    engrave: true,
+    colors: { ink: "#5146b8", paper: "#fbfcf1" },
+    text: "The CRM where people and agents share the work. Every message answered, every deal kept warm.",
+    note: "HeiGin © 2026, made for busy teams",
+    columns: [
+      {
+        label: "Menu",
+        links: [
+          { label: "Product", href: "#product" },
+          { label: "Agents", href: "#agents" },
+          { label: "Customers", href: "#customers" },
+          { label: "Careers", href: "#careers" },
+        ],
+      },
+      {
+        label: "Legal",
+        links: [
+          { label: "Terms of Service", href: "#terms" },
+          { label: "Privacy Policy", href: "#privacy" },
+          { label: "Cookie Policy", href: "#cookies" },
+          { label: "Security", href: "#security" },
+        ],
+      },
+    ],
+  },
 };
 
 export type MotionConfig = typeof motionConfig;

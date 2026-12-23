@@ -185,6 +185,43 @@ export const heroesConfig = {
     statementBold:
       "Connect with 40+ platforms including Salesforce, HubSpot, Slack, Zapier, AWS, OpenAI, Azure, Twilio, Google Workspace, and more.",
   },
+
+  /** Dark hero with a figure drawn in light and typed characters. */
+  code: {
+    /**
+     * A cut-out portrait: PNG or WebP with a transparent background, head and shoulders. It is blurred to a
+     * dark shape with a lit face. Leave unset for the light without a figure. From another host, it needs CORS.
+     */
+    portrait: undefined as string | undefined,
+    nav: [
+      { label: "Home", href: "#home" },
+      { label: "Product", href: "#product" },
+      { label: "Pricing", href: "#pricing" },
+    ],
+    news: { badge: "New", label: "Agent approvals are here", href: "#approvals" },
+    title: [{ text: "Built where agents" }, { text: "meet", dim: true }, { text: "judgement." }] as { text: string; dim?: boolean }[],
+    text: "HeiGin drafts the reply, updates the deal and books the call. You decide what goes out.",
+    action: "Start with your inbox",
+    /** Sample numbers. Replace them with your own before you publish. */
+    stats: [
+      { value: "92%", label: "Replies drafted for you" },
+      { value: "3x", label: "More follow-ups sent" },
+      { value: "< 48 hrs", label: "From sign-up to first agent" },
+    ],
+  },
+
+  /** Bright hero over a meadow drawn in pixels. */
+  meadow: {
+    /**
+     * `day` has a tall cloud bank and someone looking at it; `golden` is empty hills with the sun low;
+     * `shirt` and `robe` stand closer, waist-deep in long grass.
+     */
+    scene: "day" as "day" | "golden" | "shirt" | "robe",
+    /** Size of one pixel, in px. Bigger is chunkier and lighter to draw. */
+    pixel: 3,
+    title: "Leave the inbox running.",
+    text: "Agents answer, file and follow up while you're out. Anything that needs you will still be there.",
+  },
 };
 
 export type HeroesConfig = typeof heroesConfig;

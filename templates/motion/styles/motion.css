@@ -1826,3 +1826,310 @@
     0 0 0 1px rgb(255 255 255 / 0.85),
     0 0 18px 2px color-mix(in srgb, var(--gt-core) 60%, transparent);
 }
+
+/* ---------- Particle mark ---------- */
+
+.mo-pm {
+  padding: clamp(24px, 6vw, 72px) var(--mo-margin);
+  background: #fff;
+  color: #14141c;
+}
+.mo-pm-sheet {
+  position: relative;
+  max-width: 640px;
+  margin: 0 auto;
+}
+.mo-pm-panel {
+  position: relative;
+  aspect-ratio: 1;
+  background: var(--mo-pm-panel);
+}
+.mo-pm-panel canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.mo-pm-bar {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: clamp(24px, 5.5%, 36px);
+  font-size: 14px;
+}
+.mo-pm-bar button {
+  min-height: 32px;
+  padding: 0 6px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: 12px var(--hg-font-family-mono, ui-monospace, monospace);
+  cursor: pointer;
+}
+.mo-pm-bar button:hover {
+  color: var(--mo-pm-ink);
+}
+.mo-pm-bar button:focus-visible {
+  outline: 2px solid var(--mo-pm-ink);
+}
+.mo-pm-copy {
+  padding: clamp(64px, 15%, 108px) clamp(24px, 6.5%, 44px) 32px;
+}
+.mo-pm-copy h2 {
+  margin: 0 0 14px;
+  font-size: 22px;
+  font-weight: 450;
+  letter-spacing: -0.015em;
+}
+.mo-pm-copy p {
+  max-width: 44ch;
+  margin: 0;
+  font: 13px/1.6 var(--hg-font-family-mono, ui-monospace, monospace);
+}
+.mo-pm-copy dl {
+  display: flex;
+  gap: 48px;
+  margin: 52px 0 0;
+  color: var(--mo-pm-ink);
+  font: 13px var(--hg-font-family-mono, ui-monospace, monospace);
+}
+.mo-pm-copy dl > div {
+  display: flex;
+  gap: 1ch;
+}
+.mo-pm-copy dt::after {
+  content: ":";
+}
+.mo-pm-copy dd {
+  margin: 0;
+}
+.mo-pm-square {
+  position: absolute;
+  width: clamp(12px, 3.2%, 20px);
+  aspect-ratio: 1.15;
+  border: 1px solid color-mix(in srgb, var(--mo-pm-ink) 40%, transparent);
+  background: #fff;
+}
+.mo-pm-square[data-solid="true"] {
+  border-color: var(--mo-pm-ink);
+  background: var(--mo-pm-ink);
+}
+
+/* ---------- Illustrated footer ---------- */
+
+.mo-if {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--mo-if-paper);
+  color: var(--mo-if-ink);
+  font-family: ui-serif, Georgia, "Times New Roman", serif;
+}
+.mo-if-text {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 40px;
+  padding: clamp(32px, 5.4vw, 96px) clamp(20px, 3.2vw, 64px) 0;
+}
+.mo-if-about {
+  max-width: 390px;
+}
+.mo-if-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: inherit;
+  font-size: 24px;
+  text-decoration: none;
+}
+.mo-if-brand svg {
+  --hg-color-accent: currentColor;
+  --hg-color-on-accent: var(--mo-if-paper);
+}
+.mo-if-about p,
+.mo-if h3 {
+  opacity: 0.82;
+}
+.mo-if-about p {
+  margin: 14px 0 18px;
+  font-size: 15px;
+  line-height: 1.55;
+  text-wrap: balance;
+}
+.mo-if-about small {
+  font-size: 13px;
+  font-weight: 600;
+}
+.mo-if nav {
+  display: flex;
+  gap: clamp(40px, 5vw, 96px);
+}
+.mo-if h3 {
+  margin: 0 0 16px;
+  font-size: 13px;
+  font-weight: 400;
+}
+.mo-if ul {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 16px;
+}
+.mo-if li a {
+  color: inherit;
+  text-decoration: none;
+}
+.mo-if li a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.mo-if a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+/* Text wipes in from the left. The inset goes past the box so focus rings are not cut. */
+.mo-if-in {
+  clip-path: inset(-8px 100% -8px -8px);
+}
+.mo-if[data-shown="true"] .mo-if-in {
+  clip-path: inset(-8px);
+  transition: clip-path 0.95s cubic-bezier(0.45, 0, 0.3, 1) 0.45s;
+}
+.mo-if-scene {
+  position: relative;
+  aspect-ratio: 4 / 3;
+}
+/* The picture prints from the top down behind a soft edge. */
+.mo-if-art {
+  position: absolute;
+  inset: 0;
+  isolation: isolate;
+  mix-blend-mode: multiply;
+  mask: linear-gradient(#000 45%, transparent 55%) 0 100% / 100% 230% no-repeat;
+}
+.mo-if[data-shown="true"] .mo-if-art {
+  mask-position: 0 0;
+  transition: mask-position 0.9s cubic-bezier(0.4, 0.1, 0.4, 1) 0.1s;
+}
+.mo-if-print {
+  position: absolute;
+  inset: 0;
+}
+.mo-if-print > * {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 100%;
+}
+.mo-if-print > span {
+  background: linear-gradient(#fff 35%, #333);
+}
+/* Engraving: average the photo with a field of soft lines, then push the contrast until each line is as wide as the photo is dark. */
+.mo-if-art[data-engrave="true"] .mo-if-print {
+  background: #fff;
+  filter: brightness(1.22) contrast(6); /* the lift leaves a pale sky clean */
+}
+.mo-if-art[data-engrave="true"] .mo-if-print > * {
+  filter: grayscale(1) brightness(1.32) contrast(1.25);
+}
+.mo-if-art[data-engrave="true"] .mo-if-print::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-radial-gradient(circle at -40% 210%, #000 0, #fff 2.75px, #000 5.5px);
+  opacity: 0.5;
+}
+.mo-if-art[data-engrave="true"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--mo-if-ink);
+  mix-blend-mode: screen;
+}
+.mo-if-flock {
+  position: absolute;
+  top: 9%;
+  left: 0;
+  width: 100%;
+  animation: mo-if-fly 17s linear -1.4s infinite paused;
+}
+.mo-if-far {
+  top: 4%;
+  animation-duration: 27s;
+  animation-delay: -9s;
+}
+.mo-if-flock svg {
+  position: absolute;
+  overflow: visible;
+  fill: currentColor;
+}
+.mo-if-wing {
+  transform-origin: 20px 15px;
+  animation: mo-if-flap 0.5s ease-in-out var(--beat) infinite alternate paused;
+}
+.mo-if-wing-far {
+  opacity: 0.55;
+}
+.mo-if[data-live] .mo-if-flock,
+.mo-if[data-live] .mo-if-wing {
+  animation-play-state: running;
+}
+@keyframes mo-if-fly {
+  from {
+    transform: translateX(-14%);
+  }
+  50% {
+    transform: translate(43%, -14px);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+@keyframes mo-if-flap {
+  to {
+    transform: scaleY(-0.62);
+  }
+}
+@media (min-width: 768px) {
+  .mo-if {
+    min-height: max(560px, 56vw);
+  }
+  .mo-if-scene {
+    position: absolute;
+    inset: 0;
+    aspect-ratio: auto;
+  }
+  .mo-if-flock {
+    top: max(32%, 240px); /* clear of the text */
+  }
+  .mo-if-far {
+    top: max(27%, 212px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mo-pm-bar button {
+    display: none; /* nothing plays, so nothing to replay */
+  }
+  .mo-if-in,
+  .mo-if-art {
+    transition: none !important;
+  }
+  .mo-if-flock {
+    transform: translateX(46%);
+    animation: none;
+  }
+  .mo-if-far {
+    transform: translateX(58%);
+  }
+  .mo-if-wing {
+    animation: none;
+  }
+}

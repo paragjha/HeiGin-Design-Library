@@ -1,0 +1,16 @@
+.scene {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #000;
+}
+
+.scene canvas {
+  letter-spacing: normal; /* text drawn on a canvas inherits the page's spacing, which would slide the characters off their colours */
+  word-spacing: normal;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}

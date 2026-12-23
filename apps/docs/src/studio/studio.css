@@ -112,6 +112,10 @@
 .art-approval-card { background:#e6eef2; }
 .art-metric-card { background:url(/changelog-art/desk-field.webp) center/cover; }
 .art-agent-task-trail { background:#e8e6e2; }
+.mini-ascii { width:110%; height:110%; }
+.art-kanban-board { background:url(/changelog-art/alpenglow.webp) center/cover; }
+.mini-kanban { width:252%; scale:.36; overflow:hidden; border-radius:16px; background:var(--docs-bg); box-shadow:0 30px 60px -20px #0008; }
+.art-hold-delete-button,.art-hold-to-confirm { background:#0e0e0f; }
 .library-footer { margin-top:72px; border-top:1px solid var(--docs-border); gap:24px; padding:34px 0; }
 .library-footer strong { margin-right:auto; }
 

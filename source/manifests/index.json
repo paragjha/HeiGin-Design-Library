@@ -23,6 +23,13 @@
       ]
     },
     {
+      "name": "ascii-scene",
+      "category": "ui",
+      "client": true,
+      "internalDependencies": [],
+      "install": []
+    },
+    {
       "name": "avatar",
       "category": "ui",
       "client": true,
@@ -178,6 +185,20 @@
       "name": "heigin-mark",
       "category": "ui",
       "client": false,
+      "internalDependencies": [],
+      "install": []
+    },
+    {
+      "name": "hold-delete-button",
+      "category": "ui",
+      "client": true,
+      "internalDependencies": [],
+      "install": []
+    },
+    {
+      "name": "hold-to-confirm",
+      "category": "ui",
+      "client": true,
       "internalDependencies": [],
       "install": []
     },
@@ -609,6 +630,15 @@
       "install": [
         "lucide-react"
       ]
+    },
+    {
+      "name": "kanban-board",
+      "category": "crm",
+      "client": true,
+      "internalDependencies": [
+        "avatar"
+      ],
+      "install": []
     },
     {
       "name": "metric-card",

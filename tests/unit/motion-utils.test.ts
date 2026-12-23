@@ -7,6 +7,7 @@ import {
   expoOut,
   fitFontSize,
   odometerColumns,
+  pairByAngle,
   seeded,
   springCurve,
 } from "../../templates/motion/lib/motion-utils";
@@ -19,6 +20,19 @@ describe("seeded", () => {
     expect(Array.from({ length: 50 }, () => b())).toEqual(xs);
     expect(xs.every((x) => x >= 0 && x < 1)).toBe(true);
     expect(seeded(8)()).not.toBe(xs[0]);
+  });
+});
+
+describe("pairByAngle", () => {
+  it("sends each start to the target on its own side, and uses every target once", () => {
+    const ring = (r: number, n: number) => Array.from({ length: n }, (_, i) => ({ x: r * Math.cos(i * 2.4), y: r * Math.sin(i * 2.4) }));
+    const pairs = pairByAngle(ring(100, 40), ring(10, 40), 0, 0);
+    expect(new Set(pairs.map(([, b]) => b)).size).toBe(40);
+    for (const [a, b] of pairs) expect(Math.atan2(a.y, a.x)).toBeCloseTo(Math.atan2(b.y, b.x), 5);
+  });
+
+  it("drops the starts that have no target", () => {
+    expect(pairByAngle([{ x: 1, y: 0 }, { x: 0, y: 1 }], [{ x: 5, y: 5 }], 0, 0)).toHaveLength(1);
   });
 });
 
