@@ -10,7 +10,7 @@ All notable changes to `@heigin/ui` are recorded here. This project follows [Sem
 - Browse Components, Blocks and Templates separately. The Components gallery groups all 37 examples by use and includes light and dark previews for 22 Kokonut UI components.
 - The upload and onboarding demos now use changelog photography. Onboarding starts with Parag Jha.
 
-### Added — 2026-12-22
+### Added — 2026-12-23
 
 - `HoldDeleteButton`: press and hold to delete. The label types itself into the bin while pixels fill the pill, then Undo brings it back. [Reference](https://vibrant.design/feed/y7fnva8-hold-to-delete-button)
 - `HoldToConfirm`: a segmented pixel bar with a countdown, for actions that can't be undone. [Reference](https://vibrant.design/feed/g830j8v-hold-to-delete-confirmation)
@@ -18,6 +18,7 @@ All notable changes to `@heigin/ui` are recorded here. This project follows [Sem
 - `AsciiScene`: eleven animated scenes drawn in type, where light and wind change the characters nearby. Five are weather and plants (fireworks, snowfall, ginkgo, winter tree, lily). Six are places lit by their subject (night desk, daylight screen, sleeping knight, crossing, evening train, sunlit lake). Give the tree a `progress` from 0 to 1 and it grows with a job such as an import, then lights up. Inspired by reels from leo.code.art and leptoascii on Instagram.
 - Two more hero sections in `templates/heroes`: `hero-code` (a dark hero with a figure drawn in light and typed characters from a cut-out portrait; [reference](https://vibrant.design/feed/tuuzp16-code-meets-imagination-hero)) and `hero-meadow` (a pixel meadow in four scenes with wind, clouds and flickering characters, drawn in code with no images; [reference](https://vibrant.design/feed/5yerfxx-digital-meadow-4k-backgrounds)). `heroes-utils` gains `noise2`, `smoothstep` and `playScene`. Both are tier `pro`. Their pixel headlines are Space Grotesk (OFL-1.1) redrawn in square cells by an SVG filter, `PixelType`.
 - Two more motion sections in `templates/motion`: `motion-particle-mark` (dots stream in from a panel's edge and pack into your logo; [reference](https://vibrant.design/feed/zq3ekab-torentio-ai-brand-identity)) and `motion-illustrated-footer` (a landscape printed as engraved lines, with a flock crossing it; [reference](https://vibrant.design/feed/vdgvowu-monochrome-japanese-temple-landscape)). `motion-utils` gains `pairByAngle`. Both are tier `pro`.
+- The docs home page has a New section, and the four components above are in the Components gallery.
 
 ### Added — 2026-12-17
 - A new `playful` template family: a landing page for a quirky team to-do app in six items (`playful-core`, `playful-hero`, `playful-splits`, `playful-brand-system`, `playful-closing`, `playful-page`). A warped wordmark generated from `brand.name` and a seed, letters that part for a phone with live screens (your streak, demo day, the crew leaderboard), feature rows, a brand-system strip (generative logo slider, a phone you turn over, icons that become 3D gizmos, a stick-figure scene run by a timeline) and an orange close round the team board. All tier `pro`. Layout and motion after this [branding reference](https://vibrant.design/feed/pnd9gw7-ronda-sports-app-branding).

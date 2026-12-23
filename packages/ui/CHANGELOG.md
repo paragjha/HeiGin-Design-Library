@@ -4,7 +4,7 @@ All notable changes to `@heigin/ui` are recorded here. This project follows [Sem
 
 ## Unreleased
 
-### Added — 2026-12-22
+### Added — 2026-12-23
 
 - `HoldDeleteButton`: press and hold to delete. The label types itself into the bin while pixels fill the pill, then Undo brings it back. [Reference](https://vibrant.design/feed/y7fnva8-hold-to-delete-button)
 - `HoldToConfirm`: a segmented pixel bar with a countdown, for actions that can't be undone. [Reference](https://vibrant.design/feed/g830j8v-hold-to-delete-confirmation)
