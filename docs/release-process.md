@@ -30,6 +30,8 @@ git tag ui-v0.2.0
 
 ### Publishing
 
+Push the tag as soon as the version bump is on `main`. The docs changelog shows an install command for the new version from that moment, and it fails until npm has it (0.4.0 was bumped but never tagged, so it was never published).
+
 Push a `ui-vX.Y.Z` tag. The `Publish @heigin/ui` workflow verifies and publishes with `--access public` using the `NPM_TOKEN` secret. Then create a GitHub release from the tag, with the CHANGELOG section as notes. See [npm-setup.md](npm-setup.md).
 
 ## Source-copy updates

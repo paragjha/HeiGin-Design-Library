@@ -12,7 +12,7 @@
   "requirements": [
     "React 18.2 or newer",
     "Tailwind CSS v4",
-    "@heigin/ui 0.4.0 or newer (for AppSidebar and the stacked WorkspaceSwitcher)",
+    "@heigin/ui 0.5.0 or newer (for AppSidebar and the stacked WorkspaceSwitcher)",
     "lucide-react for icons",
     "A \"@/\" import alias pointing at your source root (the shadcn default)"
   ],

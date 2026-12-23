@@ -4,6 +4,10 @@ All notable changes to `@heigin/ui` are recorded here. This project follows [Sem
 
 ## Unreleased
 
+## 0.5.0 — 2026-12-23
+
+0.4.0 was never published to npm; its changes are included here.
+
 ### Changed — 2026-12-15
 
 - HeiGin UI now groups reusable primitives under Design System. Choose a primary color and typeface, preview the result and download the React source and theme as a ZIP.
@@ -55,6 +59,8 @@ All notable changes to `@heigin/ui` are recorded here. This project follows [Sem
 - `WorkspaceSwitcher` stacked variant: shows the workspace name over the caption, borderless, without the mark. For use inside the sidebar.
 - Dashboard template (`source/templates/dashboard.json`, `templates/dashboard`): an app frame (DashboardShell) with the two-level AppSidebar, a workspace switcher over the user's avatar, the assistant's pages, recent chats grouped by day, an upgrade card at the foot, and a left drawer on phones; plus an assistant home page (DashboardHome) with a greeting, recently viewed files, a meeting to summarize with attendees, suggested tasks, a searchable and sortable task list, and an ask bar pinned to the foot. Light only (the dark tokens are not in `@heigin/ui` yet). The portraits in the preview are greyscale Pexels stock photos, not in the download. Tier `pro`, gated like the other templates, and not on sale.
 
+## 0.3.0 — 2026-11-26
+
 ### Added — 2026-11-26
 
 - `StorageScanner` in `@heigin/ui` (Data display): the space used, a colourful dot-matrix bar with a segment per category, a category legend and a footer that suggests what to clear. It scans with a glowing leading edge, clears with sparks off the shrinking segment, and lights a segment when its category is hovered, focused or picked. Docs page with a live example that scans a sample workspace, deletes old exports and empties the trash. Ships in `@heigin/ui` 0.3.0, which also carries `SectionIndex`.
@@ -72,6 +78,8 @@ All notable changes to `@heigin/ui` are recorded here. This project follows [Sem
 ### Added — 2026-11-21
 
 - Motion section templates (`source/templates/motion.json`, `templates/motion`): eleven sections built around one motion idea each, written from scratch on HeiGin tokens with no animation library (CSS transitions, the Web Animations API and `requestAnimationFrame`). They are rolling pricing, stacking cards, a fly-in hero, a floating navbar, a process rail, a drawer menu, a hover index, a diagonal gallery, a feature dialog, a scale slider and a text reveal. Each installs on its own with a shared `motion-core` (content config, easing curves, stylesheet). The first five landed on 2026-11-20 and the other six on 2026-11-21. All are tier `pro`, gated like the other templates, and not on sale. Image slots ship empty and draw gradients; the photos and HeiGin screenshots in the preview are not in the download. The template preview app now also builds `/preview/motion/`.
+
+## 0.2.0 — 2026-11-18
 
 ### Added — 2026-11-18
 

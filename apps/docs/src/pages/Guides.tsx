@@ -240,6 +240,22 @@ interface ChangelogEntry {
 
 const CHANGELOG: ChangelogEntry[] = [
   {
+    pkg: "@heigin/ui",
+    version: "0.5.0",
+    name: "big-batch",
+    date: "Dec 23, 2026",
+    dateTime: "2026-12-23",
+    image: "ribbed-magenta",
+    preview: { src: "kanban-board", alt: "The Kanban board component: four columns from To do to Done, with cards for calls, content, integrations and agent work", href: "/components/kanban-board" },
+    improvements: [
+      "Eighteen new components since 0.3.0. For visuals: ASCII scene, Border beam, Distortion wave and Portfolio card. For data: Dotted chart, Segmented chart, Deploy status card and Workflow canvas. For input: Glow prompt, Dictation, OTP input, Image upload, Hold delete button and Hold to confirm. For workflows: Kanban board, Onboarding flow, Agent status and App sidebar.",
+      "Workspace switcher has a stacked variant that shows the workspace name over the caption, borderless.",
+      "Six new colour tokens, night, paper, sky, iris, orchid and apricot, for dark artwork panels and charts.",
+      "Nothing was removed or renamed, so updating from 0.3.0 needs no code changes. There is one new dependency, the MIT-licensed distortion-waves.",
+      "Version 0.4.0 was never published to npm. App sidebar and the stacked Workspace switcher, first listed under it, are in this release.",
+    ],
+  },
+  {
     pkg: "ui.heigin.com",
     version: "2026.12.23",
     name: "scenes-in-type",
@@ -253,7 +269,7 @@ const CHANGELOG: ChangelogEntry[] = [
       "New component, Kanban board: the card you lift leans into the movement, a hatched slot slides to where it will land and the rest make room. It works with a mouse, by touch and from the keyboard.",
       "Two more hero templates: a dark hero with a figure drawn in light and typed characters, and a pixel meadow in four scenes, drawn in code with no images.",
       "Two more motion sections: a particle mark, where dots stream in from the panel's edge and pack into your logo, and an illustrated footer, where a landscape is printed as engraved lines while a flock crosses it. The numbers in the previews are sample content. Like the other templates, these four are paid and not on sale yet.",
-      "The home page has a New section, and all four components are in the Components gallery. They ship in the next @heigin/ui release.",
+      "The home page has a New section, and all four components are in the Components gallery. They are in @heigin/ui 0.5.0.",
     ],
   },
   {
@@ -335,7 +351,7 @@ const CHANGELOG: ChangelogEntry[] = [
   },
   {
     pkg: "ui.heigin.com",
-    version: "2026.11.28",
+    version: "2026.11.28.2",
     name: "five-more-motions",
     date: "Nov 28, 2026",
     dateTime: "2026-11-28",
@@ -351,15 +367,15 @@ const CHANGELOG: ChangelogEntry[] = [
     ],
   },
   {
-    pkg: "@heigin/ui",
-    version: "0.4.0",
+    pkg: "ui.heigin.com",
+    version: "2026.11.28",
     name: "dashboard",
     date: "Nov 28, 2026",
     dateTime: "2026-11-28",
     image: "wave-grain",
     improvements: [
       "New component, App sidebar: a two-level sidebar with an icon rail for top-level areas and a collapsible panel for the current area's pages. The rail links have tooltips and the panel has tree-structured groups with optional counts and add buttons. It collapses to leave the rail visible and uses inert on the hidden panel to block focus. Renders as two navs with aria-labels and aria-current on the active link.",
-      "Workspace switcher now accepts a stacked variant that shows the workspace name over the caption, borderless, without the mark.",
+      "Workspace switcher now accepts a stacked variant that shows the workspace name over the caption, borderless, without the mark. Both are in @heigin/ui 0.5.0.",
       "New dashboard template: an app frame (DashboardShell) with the two-level sidebar, a workspace switcher, an upgrade card and a drawer on phones, plus an assistant home page (DashboardHome) with a greeting, recently viewed files, a meeting to summarize, suggested tasks, a searchable and sortable task list, and an ask bar.",
     ],
   },

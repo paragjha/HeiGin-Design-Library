@@ -165,8 +165,8 @@ export function AppSidebar({
         </ul>
       </nav>
 
-      {/* Collapsed, the panel is inert: hidden from Tab and screen readers while it slides shut. */}
-      <div id={panelId} className={styles.panelSlot} inert={collapsed}>
+      {/* Collapsed, the panel is inert: hidden from Tab and screen readers while it slides shut. A string, because React 18 drops `inert={true}`. */}
+      <div id={panelId} className={styles.panelSlot} inert={(collapsed ? "inert" : undefined) as boolean | undefined}>
         <div className={styles.panel}>
           {header && <div className={styles.header}>{header}</div>}
           <nav aria-label={label} className={styles.groups}>

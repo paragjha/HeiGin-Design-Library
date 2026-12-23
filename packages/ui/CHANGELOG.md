@@ -4,6 +4,10 @@ All notable changes to `@heigin/ui` are recorded here. This project follows [Sem
 
 ## Unreleased
 
+## 0.5.0 — 2026-12-23
+
+Eighteen new components since 0.3.0, a new `WorkspaceSwitcher` variant and six colour tokens. Nothing was removed or renamed. 0.4.0 was never published to npm; its changes are included here.
+
 ### Added — 2026-12-23
 
 - `HoldDeleteButton`: press and hold to delete. The label types itself into the bin while pixels fill the pill, then Undo brings it back. [Reference](https://vibrant.design/feed/y7fnva8-hold-to-delete-button)
@@ -24,7 +28,7 @@ All notable changes to `@heigin/ui` are recorded here. This project follows [Sem
 - `DottedChart` — A halftone chart with an iridescent sweep across area, line, bar, pie and radar views. [Reference](https://vibrant.design/feed/83g55ty-glowing-dotted-analytics-chart)
 - `ImageUpload` — A single-image dropzone that brings the photo into focus as the transfer progresses. [Reference](https://vibrant.design/feed/dgz0al6-image-upload-progress-animation)
 
-### Added
+### Added — 2026-12-09
 
 - `DeployStatusCard`: stacked dark terminal deployment cards with an animated LED dot-matrix progress bar canvas, monospace logs, failure glow state, depth-layered ancestor strips and `Deployed` duration pills.
 - `SegmentedChart`: dark glowing spline time-series chart with diamond milestone lines, hover crosshair + white date capsule, replay animation and sharp-cornered drag range selection with live percentage delta readouts.
@@ -33,12 +37,15 @@ All notable changes to `@heigin/ui` are recorded here. This project follows [Sem
 - `GlowPrompt`: a dark prompt bar with a rainbow pixel equalizer glowing along its lower edge. The glow idles in a slow wave, jumps while you type and races while `working`, when the send button turns into a stop button (`onStop`). Enter sends (`onSubmit`), Shift+Enter adds a line, and the text box grows to 220px. Controlled or uncontrolled. `leading` and `trailing` hold controls on the glow, and `hint` / `hintActions` fill a strip tucked under the card. `GlowPromptChip` is the translucent pill for those controls (round when icon-only). A hidden status line announces the work; the canvases pause off screen and hold still under reduced motion.
 - `Dictation`: speech to text in the same style. Press the microphone and the equalizer follows your voice (Web Audio levels, spread on a log scale), words appear as they're recognised (browser speech recognition), and each finished phrase goes to `onTranscript`. The microphone is asked for only on the first press. It says so when the browser can't dictate, the microphone is blocked, or the speech service can't be reached.
 
-## 0.4.0 — 2026-11-28
-
-### Added
+### Added — 2026-11-28
 
 - `AppSidebar`: a two-level sidebar with an icon rail for top-level areas and a collapsible panel for the current area's pages. The rail links carry tooltips; the panel has groups with optional counts and add buttons. It collapses to leave the rail, uses `inert` on the hidden panel, and renders as two `<nav>` elements with `aria-current` on the active link.
 - `WorkspaceSwitcher` now takes `variant="stacked"`, which shows the name over the caption, borderless.
+
+### Tokens and dependencies
+
+- Six new colour tokens: `night`, `paper`, `sky`, `iris`, `orchid` and `apricot`. The dark artwork panels, `DottedChart` and `PortfolioCard` use them.
+- `distortion-waves` (MIT) is a new dependency, for `DistortionWave`.
 
 ## 0.3.0 — 2026-11-26
 
