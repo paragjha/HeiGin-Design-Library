@@ -9,10 +9,12 @@ export interface CodePanelProps {
   component: string;
   /** Usage example source (a real, compiled example file). */
   usage: string;
+  /** A single named export chosen in the preview. */
+  selectedExport?: string;
 }
 
 /** Usage / Source / Install panel with working copy controls, driven by the generated manifest. */
-export function CodePanel({ component, usage }: CodePanelProps) {
+export function CodePanel({ component, usage, selectedExport }: CodePanelProps) {
   const manifest = getManifest(component);
   const [file, setFile] = React.useState(manifest?.entry ?? "");
   if (!manifest) return <p>Missing manifest for {component}. Run npm run manifests.</p>;
@@ -21,7 +23,7 @@ export function CodePanel({ component, usage }: CodePanelProps) {
   const source = getSource(file) ?? "";
   // Components first (PascalCase), then hooks/helpers; internal style exports are skipped.
   const mainExports = manifest.exports.filter((e) => !e.endsWith("Styles") && e !== "DialogHeader").sort((a, b) => Number(/^[a-z]/.test(a)) - Number(/^[a-z]/.test(b)));
-  const importStatement = `import { ${mainExports.slice(0, 4).join(", ")} } from "${PACKAGE_NAME}";`;
+  const importStatement = `import { ${selectedExport ?? mainExports.slice(0, 4).join(", ")} } from "${PACKAGE_NAME}";`;
   const installDeps = manifest.install.length ? `npm install ${manifest.install.join(" ")}` : "";
 
   return (

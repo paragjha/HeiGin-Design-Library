@@ -538,9 +538,9 @@
       "configKeys": [
         "watercolorFooter"
       ],
-      "responsive": "The scene scales to the available width up to 762px. The link keeps a 44px touch target.",
+      "responsive": "The full painting appears on phones. Wider layouts crop the sky and foreground while keeping the laptop and bag in view.",
       "replaceable": [
-        "Set watercolorFooter.brand, headline, detail, action and href in motion-config.ts.",
+        "Set brand.name and watercolorFooter.headline, detail, action and href in motion-config.ts.",
         "The generated painting is included. The figure and grass pause off screen and respect reduced motion."
       ]
     }

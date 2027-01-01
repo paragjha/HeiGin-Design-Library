@@ -518,13 +518,33 @@ test("space terminal and watercolor footer respect reduced motion and resume", a
   await page.goto("/components/space-loader");
   const loaders = page.getByRole("progressbar");
   await expect(loaders).toHaveCount(6);
+  for (const scene of ["Moon", "Saturn", "Eclipse", "Comet", "Landing", "Black hole"]) {
+    const pick = page.getByRole("button", { name: "Select " + scene + " loader" });
+    await pick.click();
+    await expect(pick).toHaveAttribute("aria-pressed", "true");
+    const name = scene === "Black hole" ? "BlackHoleLoader" : scene + "Loader";
+    await expect(page.locator(".example .inline-code")).toContainText("import { " + name + " }");
+    await expect(page.locator(".code-panel .inline-code").first()).toContainText(name);
+  }
+  await page.getByRole("button", { name: "Show code" }).click();
+  await expect(page.locator(".example pre").first()).toContainText("<BlackHoleLoader />");
   await expect(loaders.first()).toHaveAttribute("aria-valuenow", "51");
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await expect(loaders.first()).not.toHaveAttribute("aria-valuenow", "51");
 
   await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/templates/motion-watercolor-footer");
+  const preview = page.getByTitle("Watercolor footer preview");
+  await preview.scrollIntoViewIfNeeded();
+  for (const width of [390, 820, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    await expect.poll(() => preview.evaluate((frame: HTMLIFrameElement) => {
+      const footer = frame.contentDocument?.querySelector("footer");
+      return footer ? Math.abs(frame.clientHeight - footer.getBoundingClientRect().height) : Infinity;
+    })).toBeLessThan(2);
+  }
   await page.goto("/preview/motion/index.html?section=watercolor-footer");
-  await expect(page.getByRole("contentinfo").getByRole("link", { name: /learn more/i })).toBeVisible();
+  await expect(page.getByRole("contentinfo").getByRole("link", { name: /explore heigin/i })).toBeVisible();
   const canvas = page.locator("footer canvas");
   await canvas.scrollIntoViewIfNeeded();
   await expect.poll(() => canvas.evaluate((node: HTMLCanvasElement) =>

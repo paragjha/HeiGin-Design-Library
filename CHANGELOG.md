@@ -6,6 +6,8 @@ All notable changes to `@heigin/ui` are recorded here. This project follows [Sem
 
 ### Added — 2027-01-01
 
+- Select any of the six space loaders to copy its named import and a matching example. The terminal preview adapts to the available width.
+- The watercolor footer now uses HeiGin branding, a blue satchel and swaying grass. Its preview grows with the artwork and copy.
 - Space loader tracks progress with six dot-matrix scenes and individual completion effects. [CLI reference](https://vibrant.design/feed/apf8kd4-cli-space-loader-set)
 - Watercolor footer adds an animated meadow, editable copy and a call to action to the motion templates. [Jog reference](https://vibrant.design/feed/9mqjudp-jog-watercolor-landing)
 

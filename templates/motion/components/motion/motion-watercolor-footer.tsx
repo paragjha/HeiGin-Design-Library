@@ -1,11 +1,33 @@
 "use client";
 
 import * as React from "react";
+import { HeiGinMark } from "@heigin/ui";
 import { motionConfig } from "@/lib/motion-config";
 import { meadow } from "./watercolor-meadow";
 
+type Blade = { x: number; y: number; height: number };
+
+// Sample the painted greens once so the breeze follows the edges of the light.
+function meadowBlades(image: HTMLImageElement) {
+  const sample = document.createElement("canvas");
+  sample.width = sample.height = 381;
+  const ctx = sample.getContext("2d");
+  if (!ctx) return [];
+  ctx.drawImage(image, 0, 0, 381, 381);
+  const pixels = ctx.getImageData(0, 0, 381, 381).data;
+  const blades: Blade[] = [];
+  for (let i = 1; i <= 5400; i++) {
+    const x = (i * 137.31) % 762;
+    const y = 80 + (i * 193.73) % 620;
+    const offset = (Math.floor(y / 2) * 381 + Math.floor(x / 2)) * 4;
+    if (pixels[offset]! > 145 && pixels[offset + 1]! > 170 && pixels[offset + 2]! < 177)
+      blades.push({ x, y, height: 6 + (i * 7.19) % 10 });
+  }
+  return blades;
+}
+
 // Coordinates are in the 762-unit square painting. The wrists lift before the elbows straighten.
-function paint(ctx: CanvasRenderingContext2D, seconds: number) {
+function paint(ctx: CanvasRenderingContext2D, seconds: number, blades: Blade[]) {
   ctx.setTransform(2, 0, 0, 2, 0, 0);
   ctx.clearRect(0, 0, 762, 762);
   const t = seconds % 7.93;
@@ -25,12 +47,19 @@ function paint(ctx: CanvasRenderingContext2D, seconds: number) {
     ctx.stroke(new Path2D(shape));
   };
 
-  // Short gusts catch individual blades in the light.
-  for (let i=0; i<450; i++) {
-    const x = 153 + (i*137.31)%573;
-    const y = 450 - (x-153)*.38 + 51*Math.sin(i*48);
-    const wind = Math.sin(3*seconds + x*.025 + y*.01);
-    stroke(`M${x} ${y} q0 -5 ${wind*5} -9`, i%3 ? "#838b361f" : "#fffddc6b", 1);
+  const colors = ["#77973555", "#fffedc92", "#b2c64288"];
+  for (const [layer, color] of colors.entries()) {
+    ctx.beginPath();
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 1.1;
+    for (let i = layer; i < blades.length; i += colors.length) {
+      const { x, y, height } = blades[i]!;
+      const gust = Math.sin(seconds * 2.35 - x * .021 - y * .009);
+      const lean = height * (.2 + .37 * gust + .15 * Math.sin(seconds * 3.6 - y * .06));
+      ctx.moveTo(x, y);
+      ctx.quadraticCurveTo(x + lean * .18, y - height * .58, x + lean, y - height);
+    }
+    ctx.stroke();
   }
   ctx.save();
   ctx.translate(449, 346);
@@ -77,11 +106,15 @@ function paint(ctx: CanvasRenderingContext2D, seconds: number) {
 
 export function MotionWatercolorFooter({ className }: { className?: string }) {
   const ref = React.useRef<HTMLCanvasElement>(null);
+  const painting = React.useRef<HTMLImageElement>(null);
+  const { brand } = motionConfig;
   const cfg = motionConfig.watercolorFooter;
   React.useEffect(() => {
     const canvas = ref.current;
     const ctx = canvas?.getContext("2d");
-    if (!canvas || !ctx) return;
+    const image = painting.current;
+    if (!canvas || !ctx || !image) return;
+    let blades: Blade[] = [];
     const media = matchMedia("(prefers-reduced-motion: reduce)");
     let timer: number;
     let visible = false;
@@ -89,7 +122,7 @@ export function MotionWatercolorFooter({ className }: { className?: string }) {
     const draw = () => {
       window.clearTimeout(timer);
       if (!visible || document.hidden) return;
-      paint(ctx, media.matches ? 0 : (performance.now()-start)/1000);
+      paint(ctx, media.matches ? 0 : (performance.now()-start)/1000, blades);
       if (!media.matches) timer = window.setTimeout(draw, 65);
     };
     const observer = new IntersectionObserver(([entry]) => {
@@ -97,10 +130,17 @@ export function MotionWatercolorFooter({ className }: { className?: string }) {
       start = performance.now();
       draw();
     });
+    function prepare() {
+      if (image?.naturalWidth) blades = meadowBlades(image);
+      draw();
+    }
+    if (image.complete) prepare();
+    else image.addEventListener("load", prepare);
     observer.observe(canvas);
     media.addEventListener("change", draw);
     document.addEventListener("visibilitychange", draw);
     return () => {
+      image.removeEventListener("load", prepare);
       observer.disconnect();
       window.clearTimeout(timer);
       media.removeEventListener("change", draw);
@@ -111,28 +151,25 @@ export function MotionWatercolorFooter({ className }: { className?: string }) {
   return (
     <footer className={className} style={{ background: "#231f1b", color: "#fffcf5", textAlign: "center" }}>
       <div className="mo-meadow">
-        <div aria-hidden="true" style={{ position: "relative" }}>
-          <img src={meadow} alt="" width="1254" height="1254" />
+        <div className="mo-meadow-art" aria-hidden="true">
+          <img ref={painting} src={meadow} alt="" width="1254" height="1254" />
           <canvas ref={ref} width="1524" height="1524" />
         </div>
         <div className="mo-meadow-brand">
-          <svg aria-hidden="true" viewBox="0 0 36 32" width="34" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round">
-            <path d="M32 28 Q20 28 28 17 Q37 14 31 7 L25 3 Q21 1 17 7 Q0 16 3 26 Q4 29 20 28 Q17 13 4 26 M23 8h.5"/>
-          </svg>
-          {cfg.brand}
+          {brand.logoSrc ? <img src={brand.logoSrc} alt="" width={32} height={32} /> : <HeiGinMark tile={false} size={32} />}
+          {brand.name}
         </div>
-        <p>{cfg.headline}<br/>{cfg.detail}</p>
+        <p>{cfg.headline}<br />{cfg.detail}</p>
         <a href={cfg.href}>{cfg.action}</a>
       </div>
       <style>{`
-        .mo-meadow {container-type:inline-size;max-width:762px;margin:auto;font-family:"DM Sans Variable","Avenir Next",sans-serif}
-        .mo-meadow img,.mo-meadow canvas {width:100%;height:auto;display:block}
-        .mo-meadow img {mask-image:linear-gradient(black 92%,transparent)}
-        .mo-meadow canvas {position:absolute;inset:0}
-        .mo-meadow-brand {display:flex;align-items:center;justify-content:center;gap:1.2cqi;font-size:5.25cqi;font-weight:700;letter-spacing:-.045em;line-height:1.2;margin-top:2.7cqi}
-        .mo-meadow-brand svg {width:4.7cqi}
-        .mo-meadow p {margin:2.7cqi auto 5.7cqi;font-size:5.25cqi;line-height:1.09;letter-spacing:-.026em;text-wrap:balance;max-width:94%;transform:scaleX(1.065)}
-        .mo-meadow a {display:inline-flex;align-items:center;justify-content:center;min-height:max(44px,6.4cqi);padding:0 1.85cqi;border:1.3px solid;border-radius:1cqi;color:inherit;text-decoration:none;font-size:max(12px,2.18cqi);text-transform:uppercase;margin-bottom:6.6cqi}
+        .mo-meadow {container-type:inline-size;font-family:var(--hg-font-family-sans,system-ui,sans-serif)}
+        .mo-meadow-art {position:relative;height:min(100cqi,clamp(400px,45cqi,740px));overflow:hidden;mask-image:linear-gradient(black 84%,transparent)}
+        .mo-meadow-art img,.mo-meadow-art canvas {position:absolute;left:0;top:48%;transform:translateY(-48%);width:100%;height:auto;display:block}
+        .mo-meadow-brand {display:flex;align-items:center;justify-content:center;gap:8px;font-size:clamp(23px,3cqi,36px);font-weight:700;letter-spacing:-.045em;line-height:1.2;margin-top:clamp(12px,2cqi,30px)}
+        .mo-meadow-brand :is(svg,img) {width:1em;height:1em;object-fit:contain}
+        .mo-meadow p {margin:clamp(14px,1.8cqi,24px) 16px clamp(22px,2.6cqi,34px);font-size:clamp(20px,3.2cqi,42px);line-height:1.14;letter-spacing:-.035em;text-wrap:balance}
+        .mo-meadow a {display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border:1px solid;border-radius:7px;color:inherit;text-decoration:none;font-size:14px;text-transform:uppercase;margin-bottom:clamp(28px,4cqi,64px)}
         .mo-meadow a:is(:hover,:focus-visible) {background:#fffcf5;color:#231f1b}
       `}</style>
     </footer>
