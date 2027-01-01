@@ -1,0 +1,30 @@
+{
+  "name": "space-loader",
+  "category": "ui",
+  "entry": "components/ui/space-loader.tsx",
+  "description": "A dot-matrix space journey with a distinct finish for each scene.",
+  "exports": [
+    "SpaceLoader"
+  ],
+  "types": [
+    "SpaceLoaderProps",
+    "SpaceScene"
+  ],
+  "client": true,
+  "files": [
+    "packages/ui/src/components/ui/space-dots.ts",
+    "packages/ui/src/components/ui/space-loader.tsx"
+  ],
+  "styles": [
+    "packages/ui/src/styles/tokens.css"
+  ],
+  "internalDependencies": [],
+  "npmDependencies": {
+    "react": ">=18.2.0"
+  },
+  "peerDependencies": {
+    "react": ">=18.2.0"
+  },
+  "install": [],
+  "copyCommand": "node scripts/copy-component.mjs space-loader --dest <your-app>/components/heigin"
+}

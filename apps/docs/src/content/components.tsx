@@ -975,6 +975,22 @@ export const componentDocs: ComponentDocEntry[] = [
     responsive: "Sizes the wave to the element.",
   },
   {
+    slug: "space-loader",
+    title: "Space loader",
+    group: "Data display",
+    manifest: "space-loader",
+    propsFor: ["SpaceLoader"],
+    description: "Six dot-matrix scenes for a running job. Pass a percentage to track real work, or omit it for a continuous loop.",
+    evidence: "proposed",
+    evidenceNote: "Inspired by the CLI Space Loader Set on Vibrant.",
+    states: ["Moon", "Eclipse", "Saturn", "Black hole", "Comet", "Landing", "done"],
+    examples: [
+      { file: "demo", title: "Space terminal", description: "Six journeys on one clock. Each finishes at 100% and holds before the next run." },
+    ],
+    a11y: ["Each progress bar exposes its label and percentage. Reduced motion holds a still pose while the value remains readable."],
+    responsive: "The dot grid and text scale together with the available width.",
+  },
+  {
     slug: "ascii-scene",
     title: "ASCII scene",
     group: "Data display",

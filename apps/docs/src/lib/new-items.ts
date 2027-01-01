@@ -6,6 +6,8 @@
 export const NEW_WINDOW_DAYS = 7;
 
 export const NEW_SINCE: Record<string, string> = {
+  "/components/space-loader": "2027-01-01",
+  "/templates/motion-watercolor-footer": "2027-01-01",
   // 2026-11-21: six more motion sections
   "/templates/motion-drawer-menu": "2026-11-21",
   "/templates/motion-hover-index": "2026-11-21",

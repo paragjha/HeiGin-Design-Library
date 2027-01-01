@@ -240,6 +240,19 @@ interface ChangelogEntry {
 
 const CHANGELOG: ChangelogEntry[] = [
   {
+    pkg: "ui.heigin.com",
+    version: "2027.01.01",
+    name: "space-and-meadow",
+    date: "Jan 1, 2027",
+    dateTime: "2027-01-01",
+    image: "desk-field",
+    preview: { src: "space-loader", alt: "The six space loaders halfway through a job in a terminal", href: "/components/space-loader" },
+    improvements: [
+      "Space loader follows a job from start to finish with six dot-matrix scenes, from a waxing moon to a rocket landing.",
+      "Watercolor footer pairs a meadow illustration with an editable message and link. The figure types, stretches and returns to work.",
+    ],
+  },
+  {
     pkg: "@heigin/ui",
     version: "0.5.0",
     name: "big-batch",

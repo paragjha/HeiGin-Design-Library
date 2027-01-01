@@ -20,6 +20,7 @@ import { MotionContractLifecycle } from "@/components/motion/motion-contract-lif
 import { MotionAgentTour } from "@/components/motion/motion-agent-tour";
 import { MotionGlowTransition } from "@/components/motion/motion-glow-transition";
 import { MotionParticleMark } from "@/components/motion/motion-particle-mark";
+import { MotionWatercolorFooter } from "@/components/motion/motion-watercolor-footer";
 import { MotionIllustratedFooter } from "@/components/motion/motion-illustrated-footer";
 import { motionConfig } from "@/lib/motion-config";
 import "./motion.css";
@@ -154,6 +155,7 @@ const SECTIONS: Record<string, () => ReactElement> = {
   ),
   particles: () => <MotionParticleMark />,
   "illustrated-footer": () => <MotionIllustratedFooter />,
+  "watercolor-footer": () => <MotionWatercolorFooter />,
 };
 
 function Preview() {
@@ -181,6 +183,7 @@ function Preview() {
       <MotionMorphingIsland />
       <MotionParticleMark />
       <MotionIllustratedFooter />
+      <MotionWatercolorFooter />
       <MotionGradientFooter />
     </>
   );

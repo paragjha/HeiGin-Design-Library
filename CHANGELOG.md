@@ -4,6 +4,11 @@ All notable changes to `@heigin/ui` are recorded here. This project follows [Sem
 
 ## Unreleased
 
+### Added — 2027-01-01
+
+- Space loader tracks progress with six dot-matrix scenes and individual completion effects. [CLI reference](https://vibrant.design/feed/apf8kd4-cli-space-loader-set)
+- Watercolor footer adds an animated meadow, editable copy and a call to action to the motion templates. [Jog reference](https://vibrant.design/feed/9mqjudp-jog-watercolor-landing)
+
 ## 0.5.0 — 2026-12-23
 
 0.4.0 was never published to npm; its changes are included here.

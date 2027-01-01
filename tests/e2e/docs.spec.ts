@@ -512,3 +512,27 @@ test("the component gallery mixes sources by use and provides light and dark pre
   await expect(page).toHaveURL(/\/components\/metric-card$/);
   await expect(page.getByTestId("kokonut-page-metric-card")).toBeVisible();
 });
+
+test("space terminal and watercolor footer respect reduced motion and resume", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/components/space-loader");
+  const loaders = page.getByRole("progressbar");
+  await expect(loaders).toHaveCount(6);
+  await expect(loaders.first()).toHaveAttribute("aria-valuenow", "51");
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await expect(loaders.first()).not.toHaveAttribute("aria-valuenow", "51");
+
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/preview/motion/index.html?section=watercolor-footer");
+  await expect(page.getByRole("contentinfo").getByRole("link", { name: /learn more/i })).toBeVisible();
+  const canvas = page.locator("footer canvas");
+  await canvas.scrollIntoViewIfNeeded();
+  await expect.poll(() => canvas.evaluate((node: HTMLCanvasElement) =>
+    node.getContext("2d")!.getImageData(948, 716, 1, 1).data[3])).toBeGreaterThan(0);
+  const frame = () => canvas.evaluate((node: HTMLCanvasElement) => node.toDataURL());
+  const still = await frame();
+  await page.waitForTimeout(200);
+  expect((await frame()) === still).toBe(true);
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await expect.poll(async () => (await frame()) === still).toBe(false);
+});

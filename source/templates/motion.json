@@ -2,7 +2,7 @@
   "$comment": "Motion sections family. scripts/build-registry.mjs turns every entry in `items` into a registry item at /r/<name>.json; apps/docs/scripts/build-catalog.mjs turns them into /templates/<name> pages. License tier per item lives in source/licenses.json.",
   "family": "motion",
   "title": "Motion sections",
-  "intro": "Twenty-one sections built around one motion idea each, in HeiGin's own style: rolling prices, stacking cards, a fly-in hero, a header that folds into a floating pill, a process rail a bead draws as you scroll, a two-panel drawer menu, a hover index, a diagonal gallery, a feature dialog, a scaling photo conveyor, a line-by-line text reveal, a horizon that rises like a sunrise, a pixel wipe, an orbiting photo ring, a gradient footer, a morphing section capsule, a contract lifecycle walkthrough, a page an agent swarm builds, a glowing horizon that opens onto the app, dots that pack into your logo and an engraved landscape footer. No animation library; each installs on its own.",
+  "intro": "Twenty-two sections built around one motion idea each, in HeiGin's own style: rolling prices, stacking cards, a fly-in hero, a header that folds into a floating pill, a process rail a bead draws as you scroll, a two-panel drawer menu, a hover index, a diagonal gallery, a feature dialog, a scaling photo conveyor, a line-by-line text reveal, a horizon that rises like a sunrise, a pixel wipe, an orbiting photo ring, a gradient footer, a morphing section capsule, a contract lifecycle walkthrough, a page an agent swarm builds, a glowing horizon that opens onto the app, dots that pack into your logo, an engraved landscape footer and a watercolor meadow. No animation library; each installs on its own.",
   "sourceRoot": "templates/motion",
   "liveDemo": null,
   "previewBase": "/preview/motion/index.html",
@@ -518,6 +518,30 @@
         "Set illustratedFooter.image to a wide picture with an empty sky. The download ships none and draws an engraved fade; the landscape in the preview is not part of the template.",
         "Turn engrave off when your picture is already one-colour artwork.",
         "The birds rest off screen and stay still under reduced motion."
+      ]
+    },
+    {
+      "name": "motion-watercolor-footer",
+      "kind": "section",
+      "title": "Watercolor footer",
+      "description": "A quiet meadow in dappled light. A laptop user pauses to stretch, then gets back to work above a short message and a single link.",
+      "preview": "watercolor-footer",
+      "client": true,
+      "files": [
+        "templates/motion/components/motion/motion-watercolor-footer.tsx",
+        "templates/motion/components/motion/watercolor-meadow.ts"
+      ],
+      "npmDependencies": [],
+      "registryDependencies": [
+        "motion-core"
+      ],
+      "configKeys": [
+        "watercolorFooter"
+      ],
+      "responsive": "The scene scales to the available width up to 762px. The link keeps a 44px touch target.",
+      "replaceable": [
+        "Set watercolorFooter.brand, headline, detail, action and href in motion-config.ts.",
+        "The generated painting is included. The figure and grass pause off screen and respect reduced motion."
       ]
     }
   ]

@@ -2467,6 +2467,40 @@
       "HTMLAttributes"
     ]
   },
+  "SpaceLoader": {
+    "description": "A dot-matrix space journey with a distinct finish for each scene.",
+    "props": [
+      {
+        "name": "scene",
+        "type": "\"Moon\" | \"Eclipse\" | \"Saturn\" | \"Black hole\" | \"Comet\" | \"Landing\"",
+        "required": true,
+        "defaultValue": null,
+        "description": ""
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": ""
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": ""
+      },
+      {
+        "name": "value",
+        "type": "number",
+        "required": false,
+        "defaultValue": null,
+        "description": "Percentage from 0 to 100. Omit for an indeterminate loop."
+      }
+    ],
+    "extends": []
+  },
   "Spinner": {
     "description": "Indeterminate loading indicator. Uses `currentColor`, so it inherits the text colour.",
     "props": [

@@ -378,6 +378,13 @@
       "install": []
     },
     {
+      "name": "space-loader",
+      "category": "ui",
+      "client": true,
+      "internalDependencies": [],
+      "install": []
+    },
+    {
       "name": "spinner",
       "category": "ui",
       "client": false,

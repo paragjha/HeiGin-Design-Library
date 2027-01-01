@@ -580,6 +580,14 @@ export const motionConfig = {
     ] as [number, number, boolean][],
   },
 
+  watercolorFooter: {
+    brand: "Jog",
+    headline: "Stay in your flow. Leave the,",
+    detail: "building, and busywork to Jog.",
+    action: "Learn more",
+    href: "/",
+  },
+
   /** A footer over a one-colour illustration, with birds crossing the sky. */
   illustratedFooter: {
     /** A wide picture (16:9 works best) with an empty sky at the top. Leave unset for a plain engraved fade. */

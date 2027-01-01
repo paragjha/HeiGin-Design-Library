@@ -20,6 +20,7 @@ export * from "./components/ui/otp-input";
 export * from "./components/ui/hold-delete-button";
 export * from "./components/ui/hold-to-confirm";
 export * from "./components/ui/ascii-scene";
+export * from "./components/ui/space-loader";
 export * from "./components/ui/search-input";
 export * from "./components/ui/select";
 export * from "./components/ui/native-select";
