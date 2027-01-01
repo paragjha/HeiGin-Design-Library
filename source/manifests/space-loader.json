@@ -4,6 +4,12 @@
   "entry": "components/ui/space-loader.tsx",
   "description": "A dot-matrix space journey with a distinct finish for each scene.",
   "exports": [
+    "BlackHoleLoader",
+    "CometLoader",
+    "EclipseLoader",
+    "LandingLoader",
+    "MoonLoader",
+    "SaturnLoader",
     "SpaceLoader"
   ],
   "types": [

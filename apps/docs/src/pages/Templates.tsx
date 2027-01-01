@@ -1,3 +1,4 @@
+import { useEffect, useRef } from "react";
 import { Badge } from "@heigin/ui";
 import { CopyButton } from "../components/CopyButton";
 import { PageMeta } from "../components/PageMeta";
@@ -42,12 +43,28 @@ function applyPreviewBrand(frame: HTMLIFrameElement) {
 }
 
 function Preview({ item, height }: { item: TemplateItem; height: number }) {
+  const resize = useRef<ResizeObserver | null>(null);
+  useEffect(() => () => resize.current?.disconnect(), [item.previewUrl]);
+  const watercolor = item.name === "motion-watercolor-footer";
   if (!item.previewUrl) return null;
   return (
     <>
       <iframe
         src={item.previewUrl}
-        onLoad={event => applyPreviewBrand(event.currentTarget)}
+        onLoad={event => {
+          const frame = event.currentTarget;
+          applyPreviewBrand(frame);
+          if (!watercolor) return;
+          // The iframe can load before React mounts the footer. Observe its permanent root.
+          const footer = frame.contentDocument?.getElementById("root");
+          if (!footer) return;
+          resize.current?.disconnect();
+          resize.current = new ResizeObserver(() => {
+            const height = footer.getBoundingClientRect().height;
+            if (height) frame.style.height = Math.ceil(height) + 2 + "px";
+          });
+          resize.current.observe(footer);
+        }}
         title={`${item.title} preview`}
         loading="lazy"
         style={{
@@ -60,7 +77,7 @@ function Preview({ item, height }: { item: TemplateItem; height: number }) {
         }}
       />
       <p className="muted small" style={{ marginTop: "var(--hg-space-2)" }}>
-        {item.previewNote}{" "}
+        {watercolor ? "The painting is included with the footer." : item.previewNote}{" "}
         <a href={item.previewUrl} target="_blank" rel="noopener noreferrer">
           Open the preview in a new tab
         </a>

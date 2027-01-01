@@ -246,10 +246,10 @@ const CHANGELOG: ChangelogEntry[] = [
     date: "Jan 1, 2027",
     dateTime: "2027-01-01",
     image: "desk-field",
-    preview: { src: "space-loader", alt: "The six space loaders halfway through a job in a terminal", href: "/components/space-loader" },
+    preview: { src: "space-loader", alt: "Six space loaders in the terminal with Saturn selected", href: "/components/space-loader" },
     improvements: [
-      "Space loader follows a job from start to finish with six dot-matrix scenes, from a waxing moon to a rocket landing.",
-      "Watercolor footer pairs a meadow illustration with an editable message and link. The figure types, stretches and returns to work.",
+      "Choose one of six space loaders in the terminal to copy its individual import and example.",
+      "The responsive HeiGin footer shows a laptop user stretching beside a blue bag as the grass sways.",
     ],
   },
   {

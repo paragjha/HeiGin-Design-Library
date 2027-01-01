@@ -2501,6 +2501,168 @@
     ],
     "extends": []
   },
+  "MoonLoader": {
+    "description": "",
+    "props": [
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": ""
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": ""
+      },
+      {
+        "name": "value",
+        "type": "number",
+        "required": false,
+        "defaultValue": null,
+        "description": "Percentage from 0 to 100. Omit for an indeterminate loop."
+      }
+    ],
+    "extends": []
+  },
+  "EclipseLoader": {
+    "description": "",
+    "props": [
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": ""
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": ""
+      },
+      {
+        "name": "value",
+        "type": "number",
+        "required": false,
+        "defaultValue": null,
+        "description": "Percentage from 0 to 100. Omit for an indeterminate loop."
+      }
+    ],
+    "extends": []
+  },
+  "SaturnLoader": {
+    "description": "",
+    "props": [
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": ""
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": ""
+      },
+      {
+        "name": "value",
+        "type": "number",
+        "required": false,
+        "defaultValue": null,
+        "description": "Percentage from 0 to 100. Omit for an indeterminate loop."
+      }
+    ],
+    "extends": []
+  },
+  "BlackHoleLoader": {
+    "description": "",
+    "props": [
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": ""
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": ""
+      },
+      {
+        "name": "value",
+        "type": "number",
+        "required": false,
+        "defaultValue": null,
+        "description": "Percentage from 0 to 100. Omit for an indeterminate loop."
+      }
+    ],
+    "extends": []
+  },
+  "CometLoader": {
+    "description": "",
+    "props": [
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": ""
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": ""
+      },
+      {
+        "name": "value",
+        "type": "number",
+        "required": false,
+        "defaultValue": null,
+        "description": "Percentage from 0 to 100. Omit for an indeterminate loop."
+      }
+    ],
+    "extends": []
+  },
+  "LandingLoader": {
+    "description": "",
+    "props": [
+      {
+        "name": "className",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": ""
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": false,
+        "defaultValue": null,
+        "description": ""
+      },
+      {
+        "name": "value",
+        "type": "number",
+        "required": false,
+        "defaultValue": null,
+        "description": "Percentage from 0 to 100. Omit for an indeterminate loop."
+      }
+    ],
+    "extends": []
+  },
   "Spinner": {
     "description": "Indeterminate loading indicator. Uses `currentColor`, so it inherits the text colour.",
     "props": [

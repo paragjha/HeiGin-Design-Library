@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "dev:heroes": "vite --config vite.heroes.config.ts",
+    "build:motion": "vite build --config vite.motion.config.ts",
     "dev:motion": "vite --config vite.motion.config.ts",
     "dev:launch": "vite --config vite.launch.config.ts",
     "dev:dashboard": "vite --config vite.dashboard.config.ts",

@@ -1,7 +1,6 @@
 /**
  * Everything the motion sections say, link to and show. Edit this file to make them yours:
- * components read from here and hold no copy. Image lists ship empty, so the download contains
- * no artwork; empty slots draw a soft gradient until you add your own photos or screenshots.
+ * components read from here and hold no copy. The watercolor meadow is bundled. Empty photo slots draw a gradient.
  */
 export const motionConfig = {
   brand: {
@@ -581,11 +580,10 @@ export const motionConfig = {
   },
 
   watercolorFooter: {
-    brand: "Jog",
-    headline: "Stay in your flow. Leave the,",
-    detail: "building, and busywork to Jog.",
-    action: "Learn more",
-    href: "/",
+    headline: "Stay in your flow.",
+    detail: "Leave the busywork to HeiGin.",
+    action: "Explore HeiGin",
+    href: "https://heigin.com",
   },
 
   /** A footer over a one-colour illustration, with birds crossing the sky. */

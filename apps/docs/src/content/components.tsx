@@ -985,7 +985,7 @@ export const componentDocs: ComponentDocEntry[] = [
     evidenceNote: "Inspired by the CLI Space Loader Set on Vibrant.",
     states: ["Moon", "Eclipse", "Saturn", "Black hole", "Comet", "Landing", "done"],
     examples: [
-      { file: "demo", title: "Space terminal", description: "Six journeys on one clock. Each finishes at 100% and holds before the next run." },
+      { file: "demo", title: "Space terminal", description: "Select a loader to update the import and example code." },
     ],
     a11y: ["Each progress bar exposes its label and percentage. Reduced motion holds a still pose while the value remains readable."],
     responsive: "The dot grid and text scale together with the available width.",

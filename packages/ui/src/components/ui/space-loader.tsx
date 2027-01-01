@@ -59,7 +59,7 @@ export function SpaceLoader({ scene, value, label = scene, className }: SpaceLoa
     <div className={className} role="progressbar" aria-label={label} aria-valuenow={percent}
       style={{ display: "flex", alignItems: "center", gap: "5%", width: "100%", containerType: "inline-size", background: "#262626", color: "#fff" }}>
       <canvas aria-hidden="true" ref={canvas} width={480} height={128} style={{ width: "68%", height: "auto" }} />
-      <span style={{ font: "4cqi/1.16 Consolas, monospace", overflowWrap: "anywhere" }}>
+      <span style={{ font: "max(12px, 4cqi)/1.16 Consolas, monospace", overflowWrap: "anywhere" }}>
         {label}
         <span style={{ display: "block", color: percent === 100 ? "#50ed74" : "#aaa" }}>
           {percent === 100 ? "✔ done" : percent === undefined ? "…" : Math.floor(percent) + "%"}
@@ -67,4 +67,30 @@ export function SpaceLoader({ scene, value, label = scene, className }: SpaceLoa
       </span>
     </div>
   );
+}
+
+type SceneProps = Omit<SpaceLoaderProps, "scene">;
+
+export function MoonLoader(props: SceneProps) {
+  return <SpaceLoader {...props} scene="Moon" />;
+}
+
+export function EclipseLoader(props: SceneProps) {
+  return <SpaceLoader {...props} scene="Eclipse" />;
+}
+
+export function SaturnLoader(props: SceneProps) {
+  return <SpaceLoader {...props} scene="Saturn" />;
+}
+
+export function BlackHoleLoader(props: SceneProps) {
+  return <SpaceLoader {...props} scene="Black hole" />;
+}
+
+export function CometLoader(props: SceneProps) {
+  return <SpaceLoader {...props} scene="Comet" />;
+}
+
+export function LandingLoader(props: SceneProps) {
+  return <SpaceLoader {...props} scene="Landing" />;
 }

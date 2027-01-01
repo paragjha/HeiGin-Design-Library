@@ -1,5 +1,6 @@
 import * as React from "react";
-import { Badge } from "@heigin/ui";
+import { Badge, type SpaceScene } from "@heigin/ui";
+import { SpaceSelection, sceneExports } from "../lib/space-selection";
 import { CodeBlock } from "../components/CodeBlock";
 import { CodePanel } from "../components/CodePanel";
 import { CopyButton } from "../components/CopyButton";
@@ -51,8 +52,9 @@ function useLazyExample(slug: string, file: string) {
   return { Demo, code, missing: !exampleModules[key] };
 }
 
-function Example({ slug, file, title, description }: { slug: string; file: string; title: string; description?: string }) {
-  const { Demo, code, missing } = useLazyExample(slug, file);
+function Example({ slug, file, title, description, snippet }: { snippet?: string; slug: string; file: string; title: string; description?: string }) {
+  const { Demo, code: source, missing } = useLazyExample(slug, file);
+  const code = snippet ?? source;
   const [showCode, setShowCode] = React.useState(false);
   if (missing) return <p role="alert">Missing example {`../examples/${slug}/${file}.tsx`}</p>;
   return (
@@ -76,12 +78,23 @@ function Example({ slug, file, title, description }: { slug: string; file: strin
           {Demo ? <Demo /> : null}
         </DemoBoundary>
       </div>
+      {snippet && (
+        <div className="code-panel__head">
+          <code className="inline-code">{snippet.split("\n")[0]}</code>
+          <CopyButton key={snippet} text={snippet.split("\n")[0]!} label="Copy import" testId="copy-selected-import" />
+        </div>
+      )}
       {showCode && <CodeBlock code={code} label={`${title} code`} />}
     </section>
   );
 }
 
 export function ComponentPage({ doc }: { doc: ComponentDocEntry }) {
+  const [scene, select] = React.useState<SpaceScene>("Moon");
+  const selectedExport = doc.slug === "space-loader" ? sceneExports[scene] : undefined;
+  const snippet = selectedExport
+    ? `import { ${selectedExport} } from "${PACKAGE_NAME}";\n\nexport default function Loading() {\n  return <${selectedExport} />;\n}`
+    : undefined;
   const firstExample = doc.examples[0];
   const firstKey = firstExample ? `../examples/${doc.slug}/${firstExample.file}.tsx` : null;
   const [usage, setUsage] = React.useState("");
@@ -142,13 +155,15 @@ export function ComponentPage({ doc }: { doc: ComponentDocEntry }) {
       <section aria-labelledby="examples-h">
         <h2 id="examples-h">Examples</h2>
         {doc.examples.map((ex) => (
-          <Example key={ex.file} slug={doc.slug} {...ex} />
+          <SpaceSelection.Provider key={ex.file} value={{ scene, select }}>
+            <Example slug={doc.slug} {...ex} snippet={snippet} />
+          </SpaceSelection.Provider>
         ))}
       </section>
 
       <section aria-labelledby="code-h">
         <h2 id="code-h">Code</h2>
-        <CodePanel component={doc.manifest} usage={usage} />
+        <CodePanel component={doc.manifest} usage={snippet ?? usage} selectedExport={selectedExport} />
       </section>
 
       <section aria-labelledby="states-h">
